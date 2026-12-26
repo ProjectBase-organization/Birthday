@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 Birthday UI Samples — Live Interactive Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Kantumruy+Pro:wght@400;600;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", "Kantumruy Pro", system-ui, sans-serif;
+      background: #101116;
+      color: #f4f4f6;
+      min-height: 100vh;
+    }
+
+    /* ---------- Top Studio Toolbar ---------- */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16, 17, 22, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 20px;
+    }
+    .studio-bar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .studio-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .studio-badge {
+      background: linear-gradient(135deg, #ff7aa2, #ffb48a);
+      color: #2b1019;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .studio-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6d7df;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #14151b;
+      border-color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18);
+    }
+    .studio-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .viewport-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6d7df;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .viewport-btn.active {
+      background: rgba(255, 138, 174, 0.2);
+      border-color: #ff8aae;
+      color: #ffd5e3;
+    }
+    .back-link {
+      font-size: 12px;
+      color: #a4a7b5;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-link:hover { color: #fff; border-color: rgba(255,255,255,0.22); }
+
+    /* ---------- Gallery Container ---------- */
+    .stage-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+    .intro-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .intro-banner p {
+      font-size: 14px;
+      color: #c5c7d4;
+      line-height: 1.5;
+    }
+    .intro-banner strong { color: #fff; }
+
+    .samples-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .sample-shell {
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #171921;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: all 0.3s ease;
+    }
+    .sample-shell.is-hidden { display: none; }
+
+    .sample-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sample-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sample-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .sample-meta h2 { font-size: 16px; font-weight: 700; }
+    .sample-meta p { font-size: 13px; color: #a8abb8; }
+    .sample-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 138, 174, 0.16);
+      color: #ffadc7;
+      border: 1px solid rgba(255, 138, 174, 0.35);
+    }
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Preview Canvas Frame */
+    .preview-frame-outer {
+      padding: 22px;
+      display: flex;
+      justify-content: center;
+      background: #0d0e13;
+    }
+    .preview-canvas {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: max-width 0.35s ease;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    body.mobile-mode .preview-canvas {
+      max-width: 410px;
+      border: 8px solid #232634;
+      border-radius: 36px;
+    }
+    body.mobile-mode .two-col,
+    body.mobile-mode .mag-spread,
+    body.mobile-mode .scrap-spread,
+    body.mobile-mode .glass-grid,
+    body.mobile-mode .sakura-grid,
+    body.mobile-mode .film-grid,
+    body.mobile-mode .coquette-grid,
+    body.mobile-mode .sunset-grid,
+    body.mobile-mode .vinyl-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* ---------- Shared Interactive 9:16 Video Mockup ---------- */
+    .reel-screen {
+      position: relative;
+      width: 100%;
+      max-width: 265px;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(170deg, #ffe5ec 0%, #fff0e2 50%, #fce3f1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 14px 16px;
+      color: #6b263b;
+      box-shadow: 0 18px 40px rgba(107, 38, 59, 0.2);
+      user-select: none;
+    }
+    .reel-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(190, 95, 125, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #6b263b;
+      z-index: 2;
+    }
+    .reel-card {
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(107, 38, 59, 0.12);
+      z-index: 2;
+      position: relative;
+    }
+    .reel-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 14px;
+      border-radius: 3px;
+      background: #f5c36c;
+      opacity: 0.9;
+    }
+    .reel-emoji { font-size: 38px; line-height: 1.1; margin-bottom: 6px; }
+    .reel-script {
+      font-family: "Pacifico", cursive;
+      font-size: 20px;
+      color: #e25f89;
+      margin-bottom: 4px;
+    }
+    .reel-khmer {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b263b;
+      margin-bottom: 8px;
+    }
+    .reel-mini-pill {
+      display: inline-block;
+      background: #ffeaf1;
+      color: #a63d61;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .reel-photo-sim {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      position: relative;
+      overflow: hidden;
+    }
+    .reel-photo-sim span.badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255,255,255,0.88);
+      color: #5b2638;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .reel-caption {
+      font-family: "Caveat", cursive;
+      font-size: 16px;
+      font-weight: 700;
+      color: #7d3049;
+    }
+    .reel-sub {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 10.5px;
+      line-height: 1.45;
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(84, 24, 44, 0.85), 0 0 8px rgba(84, 24, 44, 0.6);
+      z-index: 2;
+      padding: 0 4px;
+    }
+    .reel-play-badge {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(69, 20, 38, 0.25) 100%);
+      pointer-events: none;
+    }
+    .floating-b {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0.72;
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+    .floating-b.b1 { top: 16%; left: 8%; animation-delay: 0s; }
+    .floating-b.b2 { top: 22%; right: 8%; animation-delay: 1.2s; }
+    .floating-b.b3 { bottom: 20%; left: 10%; animation-delay: 2.1s; }
+    .floating-b.b4 { bottom: 18%; right: 10%; animation-delay: 0.6s; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .scene-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .scene-chip {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      font-family: inherit;
+    }
+    .scene-chip:hover { transform: translateY(-1px); }
+
+    /* =========================================================================
+       SAMPLE 1: PASTEL STORYBOOK & CINEMA FRAME
+       ========================================================================= */
+    .s1 {
+      background:
+        radial-gradient(circle at 12% 14%, #ffdbe7 0%, transparent 42%),
+        radial-gradient(circle at 88% 20%, #ffebd2 0%, transparent 44%),
+        linear-gradient(180deg, #fff8f5 0%, #ffeff5 55%, #fff9f2 100%);
+      color: #542636;
+      font-family: "Quicksand", "Kantumruy Pro", sans-serif;
+      padding: 24px 28px 32px;
+    }
+    .s1-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 95, 137, 0.18);
+      border-radius: 999px;
+      padding: 8px 18px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .s1-brand { font-family: "Pacifico", cursive; color: #e25f89; font-size: 17px; }
+    .s1-links { display: flex; gap: 14px; font-size: 12.5px; font-weight: 700; color: #7e4b5c; flex-wrap: wrap; }
+    .s1-links span.active { color: #e25f89; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .s1-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid rgba(226, 95, 137, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #a63d61;
+      box-shadow: 0 6px 16px rgba(226, 95, 137, 0.1);
+      margin-bottom: 14px;
+    }
+    .s1 h3 {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(32px, 4vw, 46px);
+      color: #e25f89;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .s1-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6b263b;
+      margin-bottom: 12px;
+    }
+    .s1-desc {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #7c5261;
+      margin-bottom: 18px;
+      max-width: 480px;
+    }
+    .s1-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .s1-btn-primary {
+      background: linear-gradient(135deg, #ee6e96, #f59886);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 10px 22px rgba(238, 110, 150, 0.32);
+    }
+    .s1-btn-soft {
+      background: #fff;
+      color: #7d364f;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(226, 95, 137, 0.24);
+    }
+    .s1-mini-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .s1-mini-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 95, 137, 0.16);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .s1-mini-card .ic { font-size: 20px; margin-bottom: 4px; }
+    .s1-mini-card .lb { font-size: 11.5px; font-weight: 700; color: #6b263b; }
+    .s1-video-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .s1-phone-halo {
+      padding: 12px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 22px 50px rgba(226, 95, 137, 0.22);
+    }
+    .s1 .scene-chip {
+      background: #fff;
+      color: #7d364f;
+      border: 1px solid rgba(226, 95, 137, 0.24);
+    }
+    .s1 .scene-chip.active {
+      background: #e25f89;
+      color: #fff;
+      border-color: #e25f89;
+    }
+
+    /* =========================================================================
+       SAMPLE 2: COZY SCRAPBOOK & POLAROID JOURNAL
+       ========================================================================= */
+    .s2 {
+      background-color: #f9f2e6;
+      background-image:
+        radial-gradient(rgba(160, 120, 95, 0.14) 1px, transparent 1px),
+        linear-gradient(180deg, #faf4ea 0%, #f4e8d8 100%);
+      background-size: 20px 20px, 100% 100%;
+      color: #462f35;
+      padding: 28px;
+      font-family: "Quicksand", "Kantumruy Pro", sans-serif;
+    }
+    .scrap-spread {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: center;
+      background: #fffdf8;
+      border: 1px solid #e6d8c3;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(92, 62, 46, 0.12);
+      position: relative;
+    }
+    .scrap-polaroid-video {
+      background: #fff;
+      padding: 14px 14px 20px;
+      border-radius: 6px;
+      box-shadow: 0 14px 30px rgba(74, 49, 38, 0.16);
+      transform: rotate(-1.6deg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .washi {
+      position: absolute;
+      width: 74px;
+      height: 20px;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      background: rgba(242, 166, 185, 0.72);
+      border-left: 2px dashed rgba(255,255,255,0.6);
+      border-right: 2px dashed rgba(255,255,255,0.6);
+    }
+    .scrap-hand {
+      font-family: "Caveat", cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: #8c4558;
+      margin-top: 10px;
+    }
+    .s2-eyebrow {
+      font-family: "Caveat", cursive;
+      font-size: 22px;
+      color: #c25d76;
+      font-weight: 700;
+    }
+    .s2 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.08;
+      color: #462f35;
+      margin: 4px 0 8px;
+    }
+    .s2-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #9e475f;
+      margin-bottom: 14px;
+    }
+    .sticky-notes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .sticky {
+      padding: 14px;
+      border-radius: 4px 12px 12px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      box-shadow: 0 6px 14px rgba(80, 56, 40, 0.09);
+    }
+    .sticky.pink { background: #ffe8ee; transform: rotate(-1deg); }
+    .sticky.butter { background: #fff5d6; transform: rotate(1.2deg); }
+    .sticky strong { display: block; font-family: "Caveat", cursive; font-size: 18px; color: #7a3447; }
+    .wax-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #f8e6ea;
+      color: #6b263b;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .wax-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e97595, #a93253);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+    .s2 .scene-chip {
+      background: #f5eadb;
+      color: #6b463d;
+    }
+    .s2 .scene-chip.active {
+      background: #c9627b;
+      color: #fff;
+    }
+
+    /* =========================================================================
+       SAMPLE 3: DREAMY STARLIGHT CINEMA (MIDNIGHT ROSE & GOLD)
+       ========================================================================= */
+    .s3 {
+      background:
+        radial-gradient(circle at 75% 30%, rgba(244, 143, 177, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(245, 208, 138, 0.16) 0%, transparent 45%),
+        linear-gradient(160deg, #120d1d 0%, #1d1530 55%, #140f21 100%);
+      color: #f8eff4;
+      padding: 28px 30px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .s3::before {
+      content: "✦     ✧         ✦       ✧           ✦";
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      right: 24px;
+      font-size: 12px;
+      letter-spacing: 14px;
+      color: rgba(245, 208, 138, 0.45);
+      pointer-events: none;
+    }
+    .s3-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f5d08a;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .s3 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4.4vw, 50px);
+      font-weight: 600;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #fff5f8, #f7b2ca, #f5d08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .s3-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 17px;
+      color: #f6c4d6;
+      margin-bottom: 14px;
+    }
+    .s3-desc {
+      font-size: 14px;
+      color: #c8bdd4;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      max-width: 470px;
+    }
+    .s3-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .s3-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 208, 138, 0.22);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .s3-glass strong { display: block; color: #f5d08a; font-size: 13px; margin-bottom: 4px; }
+    .s3-glass span { font-size: 12px; color: #d7cce3; }
+    .s3-cta {
+      background: linear-gradient(135deg, #f48fb1, #f5c37a);
+      color: #1c1226;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 0 28px rgba(244, 143, 177, 0.4);
+    }
+    .s3-theater-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .s3-aura {
+      padding: 10px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(244, 143, 177, 0.38), rgba(245, 208, 138, 0.28));
+      box-shadow: 0 0 60px rgba(244, 143, 177, 0.34), 0 0 90px rgba(245, 208, 138, 0.16);
+    }
+    .s3 .scene-chip {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ebd9e5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .s3 .scene-chip.active {
+      background: #f5d08a;
+      color: #1b1227;
+      border-color: #f5d08a;
+    }
+
+    /* =========================================================================
+       SAMPLE 4: MODERN GLASSMORPHISM & INTERACTIVE STORY PLAYER
+       ========================================================================= */
+    .s4 {
+      background:
+        radial-gradient(circle at 10% 10%, #ffd6e8 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, #dce8ff 0%, transparent 45%),
+        radial-gradient(circle at 60% 90%, #ffe6c8 0%, transparent 50%),
+        #fbfaff;
+      color: #262038;
+      padding: 24px 28px 30px;
+    }
+    .glass-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .ios-story-shell {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 18px 44px rgba(85, 65, 130, 0.12);
+    }
+    .story-bars {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+    .story-bar {
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(84, 52, 95, 0.16);
+      overflow: hidden;
+    }
+    .story-bar.filled { background: #e86b99; }
+    .bento-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .bento-card {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(72, 54, 110, 0.07);
+    }
+    .bento-card.wide { grid-column: 1 / -1; }
+    .bento-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(232, 107, 153, 0.14);
+      color: #c24273;
+      margin-bottom: 8px;
+    }
+    .bento-card h3 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #262038;
+      margin-bottom: 4px;
+    }
+    .bento-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #d65585;
+      margin-bottom: 8px;
+    }
+    .bento-card p { font-size: 13px; color: #5b5370; line-height: 1.55; }
+    .dock-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .dock-pill {
+      display: inline-flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b3d63;
+      box-shadow: 0 10px 26px rgba(72, 54, 110, 0.1);
+    }
+    .dock-pill span.active { color: #d65585; }
+    .s4 .scene-chip {
+      background: rgba(255, 255, 255, 0.85);
+      color: #4f4169;
+    }
+    .s4 .scene-chip.active {
+      background: #262038;
+      color: #fff;
+    }
+
+    /* =========================================================================
+       SAMPLE 5: EDITORIAL LUXURY MAGAZINE ("SPECIAL EDITION")
+       ========================================================================= */
+    .s5 {
+      background: #fcf9f5;
+      color: #3a1924;
+      padding: 26px 32px 34px;
+      font-family: "Plus Jakarta Sans", "Kantumruy Pro", sans-serif;
+    }
+    .mag-masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid #3a1924;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mag-masthead .issue {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8f5668;
+      font-weight: 700;
+    }
+    .mag-masthead .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .mag-spread {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .mag-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9e4360;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .s5 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 4.8vw, 54px);
+      font-weight: 600;
+      line-height: 0.98;
+      color: #3a1924;
+      margin-bottom: 12px;
+    }
+    .s5 h3 em { font-style: italic; color: #a93f60; }
+    .mag-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #7c3048;
+      margin-bottom: 16px;
+    }
+    .mag-quote {
+      border-left: 2px solid #c9869b;
+      padding-left: 16px;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.45;
+      color: #633443;
+      margin-bottom: 20px;
+    }
+    .mag-index {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      border-top: 1px solid rgba(58, 25, 36, 0.16);
+      padding-top: 14px;
+      font-size: 12px;
+    }
+    .mag-index div strong { color: #9e4360; margin-right: 6px; }
+    .mag-video-frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+      background: #f5ede6;
+      border: 1px solid #e3d2c8;
+      border-radius: 6px;
+    }
+    .mag-caption-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7f5260;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .s5 .scene-chip {
+      background: #efe2da;
+      color: #5b2838;
+    }
+    .s5 .scene-chip.active {
+      background: #3a1924;
+      color: #fcf9f5;
+    }
+
+    /* =========================================================================
+       SAMPLE 6: SAKURA BLOSSOM & KYOTO GARDEN
+       ========================================================================= */
+    .s6 {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 198, 220, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 86% 85%, rgba(255, 226, 236, 0.7) 0%, transparent 48%),
+        linear-gradient(180deg, #fff9fb 0%, #fff2f6 55%, #fffafc 100%);
+      color: #5b2c3f;
+      padding: 28px 30px 34px;
+      position: relative;
+      overflow: hidden;
+      font-family: "Quicksand", "Kantumruy Pro", sans-serif;
+    }
+    .sakura-petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0.6;
+      animation: petalDrift 6s ease-in-out infinite;
+    }
+    .petal.p1 { top: 10%; left: 6%; animation-delay: 0s; }
+    .petal.p2 { top: 16%; right: 12%; animation-delay: 1.5s; }
+    .petal.p3 { bottom: 18%; left: 44%; animation-delay: 2.8s; }
+    .petal.p4 { bottom: 10%; right: 6%; animation-delay: 0.8s; }
+    @keyframes petalDrift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(8px, 10px) rotate(16deg); }
+    }
+    .sakura-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .sakura-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(235, 137, 173, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b44a72;
+      margin-bottom: 14px;
+    }
+    .s6 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4.4vw, 48px);
+      line-height: 1.08;
+      color: #5b2c3f;
+      margin-bottom: 6px;
+    }
+    .s6-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #c85b84;
+      margin-bottom: 14px;
+    }
+    .s6-desc {
+      font-size: 14px;
+      color: #7c5263;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+    .sakura-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sakura-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(235, 137, 173, 0.24);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(180, 74, 114, 0.06);
+    }
+    .sakura-card strong { display: block; font-size: 12.5px; color: #b44a72; margin-bottom: 3px; }
+    .sakura-card span { font-size: 12px; color: #7c5263; }
+    .sakura-arch {
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,235,242,0.85));
+      border: 2px solid #f6bfd3;
+      border-radius: 150px 150px 26px 26px;
+      padding: 18px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 44px rgba(196, 94, 132, 0.16);
+    }
+    .s6 .scene-chip { background: #fff; color: #9c4264; border: 1px solid #f3bfd2; }
+    .s6 .scene-chip.active { background: #d6658f; color: #fff; border-color: #d6658f; }
+
+    /* =========================================================================
+       SAMPLE 7: VINTAGE 35MM FILM STRIP & KODAK CAMERA ROLL
+       ========================================================================= */
+    .s7 {
+      background: linear-gradient(180deg, #f4ece0 0%, #ebe0cf 100%);
+      color: #29211e;
+      padding: 26px 28px 32px;
+      font-family: "Plus Jakarta Sans", "Kantumruy Pro", sans-serif;
+    }
+    .film-grid {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .film-strip-outer {
+      background: #1c1918;
+      border-radius: 14px;
+      padding: 14px 26px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 22px 46px rgba(34, 24, 18, 0.28);
+    }
+    .film-strip-outer::before,
+    .film-strip-outer::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      width: 11px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(244, 236, 224, 0.85) 0 12px,
+        transparent 12px 24px
+      );
+      border-radius: 2px;
+    }
+    .film-strip-outer::before { left: 8px; }
+    .film-strip-outer::after { right: 8px; }
+    .film-hud {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #f3a451;
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+    .film-rec { color: #ff6248; font-weight: 700; }
+    .film-stamp {
+      display: inline-block;
+      background: #29211e;
+      color: #f5b668;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .s7 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4.2vw, 46px);
+      line-height: 1.05;
+      color: #29211e;
+      margin-bottom: 6px;
+    }
+    .s7-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #b8562b;
+      margin-bottom: 12px;
+    }
+    .s7-desc { font-size: 13.5px; color: #5b4c45; line-height: 1.65; margin-bottom: 16px; }
+    .contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #231e1c;
+      padding: 12px;
+      border-radius: 10px;
+      color: #f4ece0;
+    }
+    .contact-cell {
+      background: #302825;
+      border: 1px solid rgba(243, 164, 81, 0.25);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11.5px;
+    }
+    .contact-cell span {
+      display: block;
+      font-family: ui-monospace, monospace;
+      color: #f3a451;
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+    .s7 .scene-chip { background: #e3d4c0; color: #3d2e26; }
+    .s7 .scene-chip.active { background: #d46b34; color: #fff; }
+
+    /* =========================================================================
+       SAMPLE 8: COQUETTE RIBBON & KAWAII STICKER POP (Y2K PASTEL)
+       ========================================================================= */
+    .s8 {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(rgba(255, 130, 180, 0.2) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, #fff5fa 0%, #f2f8ff 50%, #fffbe8 100%);
+      background-size: 18px 18px, 100% 100%;
+      color: #5b2243;
+      padding: 26px 28px 32px;
+      font-family: "Quicksand", "Kantumruy Pro", sans-serif;
+    }
+    .coquette-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sticker {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 2px solid #fff;
+      box-shadow: 0 5px 12px rgba(212, 86, 146, 0.16);
+    }
+    .st-pink { background: #ff8dc2; color: #fff; transform: rotate(-2deg); }
+    .st-blue { background: #9bd0ff; color: #1b3d63; transform: rotate(2deg); }
+    .st-yellow { background: #ffe47a; color: #664a00; transform: rotate(-1deg); }
+    .s8 h3 {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(32px, 4.2vw, 46px);
+      color: #ff5ca1;
+      text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(255, 92, 161, 0.18);
+      margin-bottom: 6px;
+    }
+    .s8-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #6b264e;
+      margin-bottom: 12px;
+    }
+    .kawaii-box {
+      background: #fff;
+      border: 2px dashed #ff9ec9;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(255, 118, 179, 0.12);
+    }
+    .kawaii-box p { font-size: 13.5px; color: #7a4563; line-height: 1.65; }
+    .kawaii-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .kpill {
+      background: #fff;
+      border: 1.5px solid #ffd0e5;
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7c2e59;
+    }
+    .bow-frame {
+      position: relative;
+      background: #fff;
+      border: 3px solid #ffa7cf;
+      border-radius: 30px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 16px 36px rgba(255, 92, 161, 0.2), 6px 6px 0 #ffe47a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bow-badge {
+      position: absolute;
+      top: -15px;
+      background: #ff69ab;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 14px rgba(255, 105, 171, 0.35);
+    }
+    .s8 .scene-chip { background: #fff; color: #a33870; border: 1.5px solid #ffb8d9; }
+    .s8 .scene-chip.active { background: #ff5ca1; color: #fff; border-color: #ff5ca1; }
+
+    /* =========================================================================
+       SAMPLE 9: SUNSET BEACH GOLDEN HOUR (MOMENT 01 INSPIRED)
+       ========================================================================= */
+    .s9 {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(255, 189, 128, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(132, 211, 222, 0.35) 0%, transparent 45%),
+        linear-gradient(180deg, #fff5ea 0%, #ffebe0 52%, #eef8f9 100%);
+      color: #462c27;
+      padding: 28px 30px 34px;
+      font-family: "Quicksand", "Kantumruy Pro", sans-serif;
+    }
+    .sunset-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .sun-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff9966, #ff6e7f);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .s9 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4.4vw, 48px);
+      line-height: 1.06;
+      color: #462c27;
+      margin-bottom: 6px;
+    }
+    .s9 h3 span { color: #e26d53; font-style: italic; }
+    .s9-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #2f7d8c;
+      margin-bottom: 12px;
+    }
+    .s9-desc { font-size: 14px; color: #6d4f48; line-height: 1.7; margin-bottom: 18px; }
+    .wave-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .wave-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(242, 132, 102, 0.25);
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .wave-card strong { display: block; color: #d8654b; font-size: 13px; margin-bottom: 4px; }
+    .wave-card span { font-size: 12px; color: #6d4f48; }
+    .sunset-postcard {
+      background: linear-gradient(160deg, #fffaf4, #ffe8d6);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 22px 48px rgba(226, 109, 83, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .s9 .scene-chip { background: rgba(255,255,255,0.85); color: #7a4437; border: 1px solid rgba(226,109,83,0.28); }
+    .s9 .scene-chip.active { background: #2f7d8c; color: #fff; border-color: #2f7d8c; }
+
+    /* =========================================================================
+       SAMPLE 10: VINYL MUSIC BOX & INTERACTIVE LOVE TIMELINE
+       ========================================================================= */
+    .s10 {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(201, 151, 91, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(182, 86, 110, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #fcf5f0 0%, #f6eae5 100%);
+      color: #3a2028;
+      padding: 28px 30px 34px;
+      font-family: "Plus Jakarta Sans", "Kantumruy Pro", sans-serif;
+    }
+    .vinyl-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .vinyl-player-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fffdfb;
+      border: 1px solid rgba(182, 86, 110, 0.2);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(58, 32, 40, 0.08);
+    }
+    .vinyl-disc {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #f3a6ba 0 11px, #2c1e22 12px 14px, #3b2a30 15px 22px, #24181b 23px 30px);
+      display: grid;
+      place-items: center;
+      animation: spinSlow 7s linear infinite;
+      box-shadow: 0 6px 14px rgba(44, 30, 34, 0.25);
+    }
+    .vinyl-disc::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-info small {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #b6566e;
+      font-weight: 700;
+    }
+    .vinyl-info strong { font-size: 14.5px; color: #3a2028; }
+    .vinyl-info span { display: block; font-size: 12px; color: #7e5c66; }
+    .s10 h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+    .s10-kh {
+      font-family: "Kantumruy Pro", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #b6566e;
+      margin-bottom: 16px;
+    }
+    .love-timeline {
+      border-left: 2px solid #d9a7b3;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tl-item {
+      position: relative;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(182, 86, 110, 0.15);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #b6566e;
+      border: 2px solid #fcf5f0;
+    }
+    .tl-item strong { color: #9c3f57; margin-right: 6px; }
+    .vinyl-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fffdfb;
+      border: 1px solid rgba(201, 151, 91, 0.35);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(58, 32, 40, 0.1);
+    }
+    .s10 .scene-chip { background: #f2e2dc; color: #693644; }
+    .s10 .scene-chip.active { background: #b6566e; color: #fff; }
+
+    @media (max-width: 860px) {
+      .two-col, .scrap-spread, .glass-grid, .mag-spread,
+      .sakura-grid, .film-grid, .coquette-grid, .sunset-grid, .vinyl-grid {
+        grid-template-columns: 1fr;
+      }
+      .s1-mini-strip, .kawaii-pills { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Controls -->
+  <header class="studio-bar">
+    <div class="studio-bar-inner">
+      <div class="studio-title">
+        <span class="studio-badge">10 LIVE STYLES</span>
+        <h1>Birthday UI Samples</h1>
+      </div>
+
+      <nav class="studio-tabs" aria-label="Filter UI samples">
+        <button class="tab-btn active" data-filter="new">✨ New (6–10)</button>
+        <button class="tab-btn" data-filter="old">Original (1–5)</button>
+        <button class="tab-btn" data-filter="all">Show All 10</button>
+        <button class="tab-btn" data-filter="6">6. Sakura</button>
+        <button class="tab-btn" data-filter="7">7. 35mm Film</button>
+        <button class="tab-btn" data-filter="8">8. Coquette</button>
+        <button class="tab-btn" data-filter="9">9. Sunset Beach</button>
+        <button class="tab-btn" data-filter="10">10. Vinyl Timeline</button>
+      </nav>
+
+      <div class="studio-actions">
+        <button class="viewport-btn active" id="btn-desktop">🖥 Desktop</button>
+        <button class="viewport-btn" id="btn-mobile">📱 Mobile</button>
+        <a class="back-link" href="index.html">← Current Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="intro-banner">
+      <p>
+        <strong>Showing the 5 NEW styles (6–10) first!</strong> Use the top bar to switch to <strong>Original (1–5)</strong> or <strong>Show All 10</strong>, test <strong>Desktop / Mobile</strong>, and click <strong>Moment 01–04</strong> under any video preview. Tell me which number (<strong>1–10</strong>) you love!
+      </p>
+    </div>
+
+    <div class="samples-stack">
+
+      <!-- ================================================================
+           SAMPLE 1: PASTEL STORYBOOK & CINEMA FRAME
+           ================================================================ -->
+      <section class="sample-shell" data-sample="1">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">1</span>
+            <div>
+              <h2>Pastel Storybook &amp; Cinema Frame</h2>
+              <p>Matches your video's exact pastel balloons, blush-peach glow &amp; Khmer + English style</p>
+            </div>
+            <span class="sample-tag">★ Recommended</span>
+          </div>
+          <div class="swatches" title="Color Palette">
+            <span class="swatch" style="background:#fff6f2"></span>
+            <span class="swatch" style="background:#ff8fab"></span>
+            <span class="swatch" style="background:#ffd4a8"></span>
+            <span class="swatch" style="background:#6b263b"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s1">
+            <div class="s1-nav">
+              <span class="s1-brand">Happy Birthday ✨</span>
+              <div class="s1-links">
+                <span class="active">Video Film</span>
+                <span>Cake 🎂</span>
+                <span>Memories 📸</span>
+                <span>Wishes 💌</span>
+                <span>Letter ♥</span>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <span class="s1-pill">✨ SPECIAL DAY • ថ្ងៃពិសេស ✨</span>
+                <h3>Happy Birthday!</h3>
+                <p class="s1-kh">រីករាយថ្ងៃកំណើតណា!</p>
+                <p class="s1-desc">
+                  Today is the most special day for the most special person. Press play on your birthday film, make a wish on the cake, and open every little surprise waiting for you.
+                </p>
+                <div class="s1-btns">
+                  <button class="s1-btn-primary" type="button">▶ Watch Birthday Film</button>
+                  <button class="s1-btn-soft" type="button">🎂 Blow Out Candles</button>
+                </div>
+                <div class="s1-mini-strip">
+                  <div class="s1-mini-card"><div class="ic">🎬</div><div class="lb">9:16 Film + Auto Audio</div></div>
+                  <div class="s1-mini-card"><div class="ic">📸</div><div class="lb">Taped Polaroids</div></div>
+                  <div class="s1-mini-card"><div class="ic">💌</div><div class="lb">Khmer + EN Notes</div></div>
+                </div>
+              </div>
+
+              <div class="s1-video-col">
+                <div class="s1-phone-halo">
+                  <div class="reel-screen" data-reel></div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 2: COZY HANDMADE SCRAPBOOK & POLAROID JOURNAL
+           ================================================================ -->
+      <section class="sample-shell" data-sample="2">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">2</span>
+            <div>
+              <h2>Cozy Handmade Scrapbook &amp; Polaroid Journal</h2>
+              <p>Warm textured cream paper, pastel washi tape, handwritten notes &amp; moving Polaroid film</p>
+            </div>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#faf3e8"></span>
+            <span class="swatch" style="background:#d9778a"></span>
+            <span class="swatch" style="background:#f5c36c"></span>
+            <span class="swatch" style="background:#462f35"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s2">
+            <div class="scrap-spread">
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="scrap-polaroid-video">
+                  <span class="washi"></span>
+                  <div class="reel-screen" data-reel style="border-radius:10px;"></div>
+                  <div class="scrap-hand">Our Birthday Reel ♥ 0:41</div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+
+              <div>
+                <div class="s2-eyebrow">Chapter 01 • For Someone So Special</div>
+                <h3>A Little Keepsake Journal Made Just for You</h3>
+                <p class="s2-kh">រីករាយថ្ងៃកំណើតណា! សូមឲ្យរាល់ថ្ងៃពោរពេញដោយសុភមង្គល</p>
+                <div class="sticky-notes">
+                  <div class="sticky pink">
+                    <strong>Moment 01 • Sunshine</strong>
+                    Always shining like sunshine — your smile lights up every single day.
+                  </div>
+                  <div class="sticky butter">
+                    <strong>Moment 02 • Too Cute</strong>
+                    Even when grumpy, still the cutest person in the whole world!
+                  </div>
+                </div>
+                <div class="wax-pill">
+                  <span class="wax-dot">♥</span>
+                  <span>Scroll down for Interactive Cake &amp; Wax-Sealed Letter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 3: DREAMY STARLIGHT CINEMA (MIDNIGHT ROSE & GOLD)
+           ================================================================ -->
+      <section class="sample-shell" data-sample="3">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">3</span>
+            <div>
+              <h2>Dreamy Starlight Cinema (Dark Romantic Mode)</h2>
+              <p>Private midnight theater glow, twilight plum &amp; champagne gold with glowing candles</p>
+            </div>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#161122"></span>
+            <span class="swatch" style="background:#f48fb1"></span>
+            <span class="swatch" style="background:#f5d08a"></span>
+            <span class="swatch" style="background:#fff5f8"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s3">
+            <div class="two-col">
+              <div>
+                <div class="s3-eyebrow">✦ Private Birthday Screening ✦</div>
+                <h3>Under the Stars, Celebrating You</h3>
+                <p class="s3-kh">រីករាយថ្ងៃកំណើតណា • ថ្ងៃពិសេសបំផុត</p>
+                <p class="s3-desc">
+                  Dim the lights and press play. The vertical birthday film glows with soft ambient cinema lighting while interactive candles and midnight fireworks wait below.
+                </p>
+                <div class="s3-cards">
+                  <div class="s3-glass">
+                    <strong>🕯️ Glowing Candlelight</strong>
+                    <span>Flames illuminate the dark stage and launch fireworks when blown out.</span>
+                  </div>
+                  <div class="s3-glass">
+                    <strong>🎵 Smart Audio Fade</strong>
+                    <span>Music box gently pauses automatically whenever your video plays.</span>
+                  </div>
+                </div>
+                <button class="s3-cta" type="button">✨ Start the Screening</button>
+              </div>
+
+              <div class="s3-theater-wrap">
+                <div class="s3-aura">
+                  <div class="reel-screen" data-reel></div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 4: MODERN GLASSMORPHISM & INTERACTIVE STORY PLAYER
+           ================================================================ -->
+      <section class="sample-shell" data-sample="4">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">4</span>
+            <div>
+              <h2>Modern Glassmorphism &amp; Interactive Story Player</h2>
+              <p>Clean iOS-inspired frosted glass, Bento memory cards &amp; Instagram-style vertical story frame</p>
+            </div>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#fbfaff"></span>
+            <span class="swatch" style="background:#ffd6e8"></span>
+            <span class="swatch" style="background:#dce8ff"></span>
+            <span class="swatch" style="background:#262038"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s4">
+            <div class="glass-grid">
+              <div class="ios-story-shell">
+                <div class="story-bars" data-story-bars>
+                  <div class="story-bar filled"></div>
+                  <div class="story-bar"></div>
+                  <div class="story-bar"></div>
+                  <div class="story-bar"></div>
+                  <div class="story-bar"></div>
+                </div>
+                <div class="reel-screen" data-reel></div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+
+              <div class="bento-col">
+                <div class="bento-card wide">
+                  <span class="bento-chip">✨ BIRTHDAY EDITION</span>
+                  <h3>Happy Birthday, Special One</h3>
+                  <div class="bento-kh">រីករាយថ្ងៃកំណើតណា! សូមមានសុខភាពល្អ និងសុភមង្គល</div>
+                  <p>
+                    Clean frosted-glass Bento layout that feels like a custom-built mobile birthday app. Tap through story moments, flip frosted wish tiles, and blow out the candles.
+                  </p>
+                </div>
+                <div class="bento-card">
+                  <span class="bento-chip">🎂 Interactive</span>
+                  <h4 style="font-size:16px;margin-bottom:4px;">Make a Wish Cake</h4>
+                  <p>Tap each flame or blow them all out with confetti bursts.</p>
+                </div>
+                <div class="bento-card">
+                  <span class="bento-chip">📸 Bento Gallery</span>
+                  <h4 style="font-size:16px;margin-bottom:4px;">4+ Favorite Moments</h4>
+                  <p>Sunshine beach, cute grumpy face, late-night calls &amp; sweet smiles.</p>
+                </div>
+                <div class="bento-card wide" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                  <div>
+                    <strong style="font-size:14px;">💌 Sealed Personal Letter</strong>
+                    <p style="font-size:12px;">Break the wax seal at the finale for your personal message.</p>
+                  </div>
+                  <span class="bento-chip" style="margin:0;">Open Envelope →</span>
+                </div>
+              </div>
+            </div>
+            <div class="dock-bar">
+              <div class="dock-pill">
+                <span class="active">🎬 Story</span>
+                <span>•</span>
+                <span>🎂 Cake</span>
+                <span>•</span>
+                <span>📸 Moments</span>
+                <span>•</span>
+                <span>💌 Letter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 5: EDITORIAL LUXURY MAGAZINE
+           ================================================================ -->
+      <section class="sample-shell" data-sample="5">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">5</span>
+            <div>
+              <h2>Editorial Luxury Magazine ("Special Edition")</h2>
+              <p>Timeless warm ivory, deep burgundy serif headlines &amp; high-fashion Cover Film spread</p>
+            </div>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#fcf9f5"></span>
+            <span class="swatch" style="background:#f5ede6"></span>
+            <span class="swatch" style="background:#c9869b"></span>
+            <span class="swatch" style="background:#3a1924"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s5">
+            <div class="mag-masthead">
+              <span class="issue">ISSUE NO. 01 • SPECIAL DAY</span>
+              <span class="logo">HER CELEBRATION</span>
+              <span class="issue">BIRTHDAY EDITION</span>
+            </div>
+
+            <div class="mag-spread">
+              <div>
+                <div class="mag-kicker">Cover Feature Film • 0:41</div>
+                <h3>Happy <em>Birthday,</em><br />Always Shining.</h3>
+                <p class="mag-kh">រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត</p>
+                <blockquote class="mag-quote">
+                  “Wishing you endless joy, quiet warmth, good health, and every single dream your heart holds close.”
+                </blockquote>
+                <div class="mag-index">
+                  <div><strong>01</strong>Sunshine by the Ocean</div>
+                  <div><strong>02</strong>Too Cute (Even Grumpy)</div>
+                  <div><strong>03</strong>Favorite Video Call</div>
+                  <div><strong>04</strong>Sweet Wishes &amp; Letter</div>
+                </div>
+              </div>
+
+              <div class="mag-video-frame">
+                <div class="reel-screen" data-reel style="border-radius:12px;"></div>
+                <div class="mag-caption-bar">
+                  <span>FIG. 01 — BIRTHDAY TRIBUTE</span>
+                  <span>9:16 VERTICAL FILM</span>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 6: SAKURA BLOSSOM & KYOTO GARDEN
+           ================================================================ -->
+      <section class="sample-shell" data-sample="6">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">6</span>
+            <div>
+              <h2>Sakura Blossom &amp; Dreamy Garden</h2>
+              <p>Soft cherry blossom petals, arched window video frame &amp; serene poetic pastel elegance</p>
+            </div>
+            <span class="sample-tag">NEW</span>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#fff7fa"></span>
+            <span class="swatch" style="background:#f6bfd3"></span>
+            <span class="swatch" style="background:#d6658f"></span>
+            <span class="swatch" style="background:#5b2c3f"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s6">
+            <div class="sakura-petals" aria-hidden="true">
+              <span class="petal p1">🌸</span>
+              <span class="petal p2">🌸</span>
+              <span class="petal p3">✿</span>
+              <span class="petal p4">🌸</span>
+            </div>
+            <div class="sakura-grid">
+              <div>
+                <span class="sakura-ribbon">🌸 SAKURA EDITION • ថ្ងៃកំណើតដ៏ផ្អែមល្ហែម</span>
+                <h3>May Your Days Bloom Like Spring</h3>
+                <p class="s6-kh">រីករាយថ្ងៃកំណើតណា! សូមឲ្យស្នាមញញឹមភ្លឺចែងចាំងជារៀងរហូត</p>
+                <p class="s6-desc">
+                  Gentle falling cherry blossoms, serene breathing room, and an arched window housing your 9:16 birthday film—soft, graceful, and deeply romantic.
+                </p>
+                <div class="sakura-cards">
+                  <div class="sakura-card">
+                    <strong>🌸 Falling Petals Canvas</strong>
+                    <span>Drifting pink petals across the cake, gallery &amp; letter.</span>
+                  </div>
+                  <div class="sakura-card">
+                    <strong>🕯️ Wishes Under Blossoms</strong>
+                    <span>Blow out the candles to release a flurry of sakura petals.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="sakura-arch">
+                  <div class="reel-screen" data-reel style="border-radius:120px 120px 18px 18px;"></div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 7: VINTAGE 35MM FILM STRIP & KODAK CAMERA ROLL
+           ================================================================ -->
+      <section class="sample-shell" data-sample="7">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">7</span>
+            <div>
+              <h2>Vintage 35mm Film Strip &amp; Retro Camera Roll</h2>
+              <p>Warm analog Kodak palette, cinema sprocket holes, REC timestamp &amp; contact-sheet memories</p>
+            </div>
+            <span class="sample-tag">NEW</span>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#f4ece0"></span>
+            <span class="swatch" style="background:#f3a451"></span>
+            <span class="swatch" style="background:#d46b34"></span>
+            <span class="swatch" style="background:#1c1918"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s7">
+            <div class="film-grid">
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="film-strip-outer">
+                  <div class="film-hud">
+                    <span class="film-rec">● REC 00:41</span>
+                    <span>KODAK 400 • 9:16</span>
+                  </div>
+                  <div class="reel-screen" data-reel style="border-radius:8px;"></div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+
+              <div>
+                <span class="film-stamp">REEL NO. 01 // SPECIAL DAY</span>
+                <h3>Captured on Film, Kept Forever</h3>
+                <p class="s7-kh">រីករាយថ្ងៃកំណើតណា! រាល់ពេលវេលាជាមួយអូនគឺមានតម្លៃបំផុត</p>
+                <p class="s7-desc">
+                  Nostalgic analog warmth where your vertical video sits inside a 35mm cinema strip and your photos appear like a real photographer's contact sheet.
+                </p>
+                <div class="contact-sheet">
+                  <div class="contact-cell"><span>FRAME 01A</span>Sunshine Beach Smile ☀️</div>
+                  <div class="contact-cell"><span>FRAME 02A</span>Cutest Grumpy Face 👓</div>
+                  <div class="contact-cell"><span>FRAME 03A</span>Favorite Video Call 📱</div>
+                  <div class="contact-cell"><span>FRAME 04A</span>Sweet Wishes &amp; Love 💖</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 8: COQUETTE RIBBON & KAWAII STICKER POP
+           ================================================================ -->
+      <section class="sample-shell" data-sample="8">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">8</span>
+            <div>
+              <h2>Coquette Ribbon &amp; Cute Sticker Pop</h2>
+              <p>Playful pastel pink-blue-yellow aesthetic, ribbon bow frame, cute stickers &amp; bubbly charm</p>
+            </div>
+            <span class="sample-tag">NEW</span>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#fff5fa"></span>
+            <span class="swatch" style="background:#ff5ca1"></span>
+            <span class="swatch" style="background:#9bd0ff"></span>
+            <span class="swatch" style="background:#ffe47a"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s8">
+            <div class="coquette-grid">
+              <div>
+                <div class="sticker-row">
+                  <span class="sticker st-pink">🎀 BIRTHDAY GIRL</span>
+                  <span class="sticker st-blue">✨ SO CUTE!</span>
+                  <span class="sticker st-yellow">🎂 MAKE A WISH</span>
+                </div>
+                <h3>Happy Birthday!</h3>
+                <p class="s8-kh">រីករាយថ្ងៃកំណើតណា! ទោះធ្វើមុខខឹងក៏នៅតែគួរឱ្យស្រឡាញ់ 💗</p>
+                <div class="kawaii-box">
+                  <p>
+                    Super cute, playful, and full of joy! Dotted pastel cards, ribbon borders, sticker badges, and bouncy animations that match her adorable personality.
+                  </p>
+                </div>
+                <div class="kawaii-pills">
+                  <div class="kpill">🎀 Cute Ribbon Frame</div>
+                  <div class="kpill">🎂 Bouncy Cake</div>
+                  <div class="kpill">💌 Sticker Flip Cards</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bow-frame">
+                  <span class="bow-badge">🎀 FOR YOU 🎀</span>
+                  <div class="reel-screen" data-reel></div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 9: SUNSET BEACH GOLDEN HOUR
+           ================================================================ -->
+      <section class="sample-shell" data-sample="9">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">9</span>
+            <div>
+              <h2>Sunset Beach Golden Hour</h2>
+              <p>Inspired by Moment 01 (beach photo) — warm golden apricot sunbeams, ocean teal &amp; sandy cream</p>
+            </div>
+            <span class="sample-tag">NEW</span>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#fff5ea"></span>
+            <span class="swatch" style="background:#ff9966"></span>
+            <span class="swatch" style="background:#e26d53"></span>
+            <span class="swatch" style="background:#2f7d8c"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s9">
+            <div class="sunset-grid">
+              <div>
+                <span class="sun-tag">☀️ ALWAYS SHINING LIKE SUNSHINE</span>
+                <h3>Golden Hour, <span>Just Like Your Smile</span></h3>
+                <p class="s9-kh">សូមឲ្យស្នាមញញឹមរបស់អូន ស្រស់ស្អាត និងភ្លឺចែងចាំងដូចថ្ងៃនេះ!</p>
+                <p class="s9-desc">
+                  Warm sunset glow meets breezy ocean blue—bright, sunny, and uplifting. Your vertical video glows inside a sunlit coastal postcard frame.
+                </p>
+                <div class="wave-cards">
+                  <div class="wave-card">
+                    <strong>🌅 Sun-Kissed Palette</strong>
+                    <span>Warm coral gradients &amp; soft sea-glass accents that feel effortless.</span>
+                  </div>
+                  <div class="wave-card">
+                    <strong>🌊 Breezy Memory Flow</strong>
+                    <span>Smooth wave dividers connecting Video, Cake, Photos &amp; Letter.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="sunset-postcard">
+                  <div class="reel-screen" data-reel></div>
+                </div>
+                <div class="scene-switcher" data-switcher></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SAMPLE 10: VINYL MUSIC BOX & INTERACTIVE LOVE TIMELINE
+           ================================================================ -->
+      <section class="sample-shell" data-sample="10">
+        <div class="sample-header">
+          <div class="sample-meta">
+            <span class="sample-num">10</span>
+            <div>
+              <h2>Vinyl Music Box &amp; Love Story Timeline</h2>
+              <p>Spinning pastel vinyl record player, antique rose-gold palette &amp; interactive chapter timeline</p>
+            </div>
+            <span class="sample-tag">NEW</span>
+          </div>
+          <div class="swatches">
+            <span class="swatch" style="background:#fcf5f0"></span>
+            <span class="swatch" style="background:#b6566e"></span>
+            <span class="swatch" style="background:#c9975b"></span>
+            <span class="swatch" style="background:#3a2028"></span>
+          </div>
+        </div>
+        <div class="preview-frame-outer">
+          <div class="preview-canvas s10">
+            <div class="vinyl-grid">
+              <div>
+                <div class="vinyl-player-card">
+                  <div class="vinyl-disc" aria-hidden="true"></div>
+                  <div class="vinyl-info">
+                    <small>♪ Now Playing • Birthday Track</small>
+                    <strong>Special Day Voiceover &amp; Piano</strong>
+                    <span>Auto-syncs with your 0:41 birthday video</span>
+                  </div>
+                </div>
+
+                <h3>Our Birthday Story, Track by Track</h3>
+                <p class="s10-kh">រីករាយថ្ងៃកំណើតម្តងទៀតណា! សូមឱ្យរាល់ថ្ងៃពោរពេញដោយសុភមង្គល</p>
+
+                <div class="love-timeline">
+                  <div class="tl-item"><strong>0:00</strong>Special Day Title Card &amp; Wish</div>
+                  <div class="tl-item"><strong>0:07</strong>Moment 01 — Always Shining Like Sunshine</div>
+                  <div class="tl-item"><strong>0:15</strong>Moment 02 — Even When Grumpy, Still the Cutest</div>
+                  <div class="tl-item"><strong>0:21</strong>Moment 03 — Every Call With You Is My Favorite</div>
+                  <div class="tl-item"><strong>0:26</strong>Moment 04 — Endless Joy, Health &amp; Love</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="vinyl-stage">
+                  <div class="reel-screen" data-reel></div>
+                  <div class="scene-switcher" data-switcher></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const SCENES = [
+      {
+        id: "intro",
+        label: "Intro",
+        badge: "✨ SPECIAL DAY ✨",
+        isIntro: true,
+        emoji: "🎂",
+        script: "Happy Birthday!",
+        khmer: "រីករាយថ្ងៃកំណើតណា!",
+        pill: "💗 To someone so special 💗",
+        sub: "រីករាយថ្ងៃកំណើតណា! ថ្ងៃនេះជាថ្ងៃពិសេសបំផុត សម្រាប់មនុស្សពិសេសបំផុត!"
+      },
+      {
+        id: "m1",
+        label: "01 Sunshine",
+        badge: "❤️ MOMENT 01 • SUNSHINE ✨",
+        tape: "#f2be5c",
+        bg: "linear-gradient(180deg, #8fd3f4 0%, #c2e9fb 52%, #f6e2b3 100%)",
+        emoji: "🌊☀️",
+        tag: "Beach Smile",
+        caption: "Always shining like sunshine",
+        sub: "សូមឲ្យស្នាមញញឹមរបស់អូន ស្រស់ស្អាត និងភ្លឺចែងចាំងដូចថ្ងៃនេះជារៀងរហូត!"
+      },
+      {
+        id: "m2",
+        label: "02 Too Cute",
+        badge: "💗 MOMENT 02 • TOO CUTE ✨",
+        tape: "#f7a8c4",
+        bg: "linear-gradient(160deg, #f9d5df 0%, #f3b8c8 100%)",
+        emoji: "👓😠💗",
+        tag: "Cute Grumpy",
+        caption: "Even when grumpy, still the cutest",
+        sub: "ទោះពេលខ្លះធ្វើមុខខឹងបន្តិច ក៏នៅតែគួរឱ្យស្រឡាញ់ជាងគេដែរ!"
+      },
+      {
+        id: "m3",
+        label: "03 Call",
+        badge: "💜 MOMENT 03 • FAVORITE CALL ✨",
+        tape: "#c9a8f5",
+        bg: "linear-gradient(160deg, #dfd4ff 0%, #f5d8f0 100%)",
+        emoji: "📱💬",
+        tag: "Video Call",
+        caption: "Every call with you is my favorite",
+        sub: "រាល់ពេលដែលយើងបាននិយាយគ្នា គឺជាពេលវេលាដែលសប្បាយចិត្តបំផុត!"
+      },
+      {
+        id: "m4",
+        label: "04 Wishes",
+        badge: "💖 MOMENT 04 • SWEET WISHES ✨",
+        tape: "#f6999c",
+        bg: "linear-gradient(160deg, #d7f3df 0%, #ffe2d6 100%)",
+        emoji: "🕶️🌿✨",
+        tag: "Sweet Smile",
+        caption: "Wishing you endless joy & love",
+        sub: "សូមជូនពរឲ្យអូនមានសុខភាពល្អ សំណាងល្អ និងសម្រេចគ្រប់បំណងប្រាថ្នា!"
+      }
+    ];
+
+    function renderReel(el, sceneIndex) {
+      const s = SCENES[sceneIndex];
+      const innerCard = s.isIntro
+        ? `<div class="reel-card">
+             <div class="reel-emoji">${s.emoji}</div>
+             <div class="reel-script">${s.script}</div>
+             <div class="reel-khmer">${s.khmer}</div>
+             <span class="reel-mini-pill">${s.pill}</span>
+           </div>`
+        : `<div class="reel-card" style="padding:10px 10px 12px;">
+             <span class="reel-tape" style="background:${s.tape}"></span>
+             <div class="reel-photo-sim" style="background:${s.bg}">
+               <span>${s.emoji}</span>
+               <span class="badge">${s.tag}</span>
+             </div>
+             <div class="reel-caption">${s.caption}</div>
+           </div>`;
+
+      el.innerHTML = `
+        <span class="floating-b b1">🎈</span>
+        <span class="floating-b b2">💗</span>
+        <span class="floating-b b3">✨</span>
+        <span class="floating-b b4">🎈</span>
+        <div class="reel-pill">${s.badge}</div>
+        ${innerCard}
+        <div class="reel-sub">${s.sub}</div>
+        <div class="reel-play-badge"></div>
+      `;
+    }
+
+    document.querySelectorAll(".sample-shell").forEach((shell) => {
+      const reel = shell.querySelector("[data-reel]");
+      const switcher = shell.querySelector("[data-switcher]");
+      const storyBars = shell.querySelector("[data-story-bars]");
+      let activeIdx = 0;
+
+      function update(idx) {
+        activeIdx = idx;
+        renderReel(reel, idx);
+        switcher.querySelectorAll(".scene-chip").forEach((b, i) => {
+          b.classList.toggle("active", i === idx);
+        });
+        if (storyBars) {
+          storyBars.querySelectorAll(".story-bar").forEach((bar, i) => {
+            bar.classList.toggle("filled", i <= idx);
+          });
+        }
+      }
+
+      SCENES.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scene-chip" + (i === 0 ? " active" : "");
+        btn.textContent = s.label;
+        btn.addEventListener("click", () => update(i));
+        switcher.appendChild(btn);
+      });
+
+      reel.addEventListener("click", () => update((activeIdx + 1) % SCENES.length));
+      update(0);
+    });
+
+    // Sample Filter Tabs
+    const tabs = document.querySelectorAll(".tab-btn");
+    const shells = document.querySelectorAll(".sample-shell");
+    function applyFilter(target) {
+      shells.forEach((sh) => {
+        const n = Number(sh.dataset.sample);
+        let visible = true;
+        if (target === "new") visible = n >= 6;
+        else if (target === "old") visible = n <= 5;
+        else if (target !== "all") visible = sh.dataset.sample === target;
+        sh.classList.toggle("is-hidden", !visible);
+      });
+    }
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        applyFilter(tab.dataset.filter);
+      });
+    });
+    // Default to showing the 5 brand-new styles (6–10)
+    applyFilter("new");
+
+    // Desktop / Mobile Viewport Toggle
+    const btnDesktop = document.getElementById("btn-desktop");
+    const btnMobile = document.getElementById("btn-mobile");
+    btnDesktop.addEventListener("click", () => {
+      document.body.classList.remove("mobile-mode");
+      btnDesktop.classList.add("active");
+      btnMobile.classList.remove("active");
+    });
+    btnMobile.addEventListener("click", () => {
+      document.body.classList.add("mobile-mode");
+      btnMobile.classList.add("active");
+      btnDesktop.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
