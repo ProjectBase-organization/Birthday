@@ -1,0 +1,88 @@
+# =============================================================================
+#  Local Assets, Datasets, Secrets & Documentation Exclusions (.gitignore)
+# =============================================================================
+
+# Datasets & tabular data (keep app config data.js)
+datasets/
+*.csv
+*.tsv
+*.jsonl
+*.h5
+*.hdf5
+
+# Media assets: images, videos, audio
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.tiff
+*.heic
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.flac
+*.aac
+
+# Model files
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+*.pickle
+*.joblib
+*.pb
+*.tflite
+*.mlmodel
+*.gguf
+
+# Binary arrays, columnar data & archives
+*.npy
+*.npz
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Environment files
+.env
+.env.example
+.env.*
+*.env
+
+# Credentials, tokens & Keycloak secrets
+*secret*
+*credential*
+*token*
+*.pem
+*.key
+*.p12
+*.jks
+keycloak*.json
+realm-export*.json
+
+# IDE / editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.iml
+
+# All Markdown documentation files
+*.md
+**/*.md
