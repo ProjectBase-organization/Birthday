@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HER CELEBRATION — Special Birthday Edition</title>
+  <meta name="description" content="An Editorial Luxury Magazine Special Edition birthday keepsake." />
+
+  <!-- Editorial Luxury Fonts + Khmer & Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Kantumruy+Pro:wght@400;500;600;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="gate-locked">
+  <!-- Top Reading Progress Hairline -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Subtle Floating Rose-Gold Sparkle Canvas -->
+  <canvas id="magic-canvas" class="magic-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       COVER CURTAIN: SPECIAL EDITION SEALED INVITATION
+       ======================================================================== -->
+  <div id="surprise-gate" class="surprise-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-ambient-glow" aria-hidden="true"></div>
+    <div class="gate-sparkles" aria-hidden="true">
+      <span class="gs1">✦</span>
+      <span class="gs2">✧</span>
+      <span class="gs3">✿</span>
+      <span class="gs4">✦</span>
+      <span class="gs5">✧</span>
+      <span class="gs6">♥</span>
+    </div>
+    <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
+    <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
+
+    <div class="gate-issue-card">
+      <div class="gate-masthead-row">
+        <span id="gate-eyebrow" class="gate-meta">ISSUE NO. 01 • SPECIAL DAY</span>
+        <span id="gate-date" class="gate-meta">DECEMBER 17, 2026</span>
+      </div>
+
+      <p id="gate-masthead" class="gate-masthead-logo">HER CELEBRATION</p>
+
+      <h1 id="gate-title" class="gate-title">
+        A Special <em>Birthday</em> Edition
+      </h1>
+      <p id="gate-khmer" class="gate-khmer">រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត</p>
+      <p id="gate-subtitle" class="gate-subtitle">
+        Turn your sound on and break the burgundy seal to open your personal birthday issue.
+      </p>
+
+      <!-- Embossed Burgundy Wax Seal Trigger -->
+      <button
+        id="gift-box-trigger"
+        class="seal-trigger-btn"
+        type="button"
+        aria-label="Break burgundy seal and open special birthday edition"
+      >
+        <span class="seal-ring-outer" aria-hidden="true"></span>
+        <span class="seal-disc">
+          <span class="seal-inner-ring"></span>
+          <span id="gate-monogram" class="seal-monogram">S</span>
+          <span class="seal-word">OPEN</span>
+        </span>
+      </button>
+
+      <button id="open-surprise-btn" class="btn btn-burgundy gate-cta" type="button">
+        <span id="gate-btn-text">Open Special Edition</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY EDITORIAL NAVIGATION STRIP (APPEARS ON SCROLL)
+       ======================================================================== -->
+  <nav id="floating-nav" class="floating-nav hidden" aria-label="Magazine sections">
+    <div class="floating-nav-inner">
+      <a href="#hero" class="nav-brand">HER CELEBRATION</a>
+      <div class="nav-links-group">
+        <a href="#hero" class="nav-link is-active" data-section="hero">Cover</a>
+        <a href="#cake-section" class="nav-link" data-section="cake-section">01 Wish</a>
+        <a href="#memories-section" class="nav-link" data-section="memories-section">02 Gallery</a>
+        <a href="#wishes-section" class="nav-link" data-section="wishes-section">03 Notes</a>
+        <a href="#letter-section" class="nav-link" data-section="letter-section">04 Letter</a>
+      </div>
+      <button
+        id="nav-confetti-btn"
+        class="nav-celebrate-btn"
+        type="button"
+        title="Release birthday confetti"
+        aria-label="Launch celebratory confetti"
+      >
+        ✦ Celebrate
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       MAIN MAGAZINE ISSUE
+       ======================================================================== -->
+  <div id="main-content" class="main-content" aria-hidden="true">
+    <!-- Subtle Ambient Floating Editorial Ornaments -->
+    <div class="editorial-floats" aria-hidden="true">
+      <span class="ef ef-1" data-speed="0.08">✦</span>
+      <span class="ef ef-2" data-speed="-0.06">✿</span>
+      <span class="ef ef-3" data-speed="0.11">✧</span>
+      <span class="ef ef-4" data-speed="-0.09">♥</span>
+      <span class="ef ef-5" data-speed="0.07">✦</span>
+      <span class="ef ef-6" data-speed="-0.05">✧</span>
+    </div>
+
+    <!-- ======================================================================
+         COVER SPREAD: MASTHEAD + FEATURE STORY + 9:16 VERTICAL COVER FILM
+         ====================================================================== -->
+    <header id="hero" class="cover-section">
+      <div class="container">
+        <!-- Iconic Editorial Masthead -->
+        <div class="mag-masthead reveal">
+          <span id="masthead-issue" class="mag-issue">ISSUE NO. 01 • SPECIAL DAY</span>
+          <span id="masthead-logo" class="mag-logo">HER CELEBRATION</span>
+          <span id="masthead-edition" class="mag-issue">BIRTHDAY EDITION</span>
+        </div>
+
+        <!-- Two-Column Magazine Cover Spread -->
+        <div class="mag-spread">
+          <!-- Left Editorial Column -->
+          <div class="mag-editorial reveal">
+            <p id="hero-kicker" class="mag-kicker">COVER FEATURE FILM • 0:41</p>
+
+            <h1 class="mag-headline">
+              <span class="line-reveal"><span class="line-reveal-inner"><span id="hero-headline-start">Happy</span> <em id="hero-headline-italic">Birthday,</em></span></span><br />
+              <span class="line-reveal line-reveal-2"><span class="line-reveal-inner" id="hero-headline-second">Always Shining.</span></span>
+            </h1>
+
+            <p id="hero-khmer" class="mag-kh">រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត</p>
+
+            <blockquote id="hero-quote" class="mag-quote">
+              “Wishing you endless joy, quiet warmth, good health, and every single dream your heart holds close.”
+            </blockquote>
+
+            <div class="mag-dedicated-line">
+              <span>DEDICATED TO</span>
+              <strong id="hero-recipient-tag">Sophia</strong>
+              <span class="dot-sep" aria-hidden="true">&middot;</span>
+              <span id="hero-date-tag">December 17, 2026</span>
+            </div>
+
+            <!-- Editorial 2x2 Index (Clicks jump straight to that Moment in the Cover Film) -->
+            <div id="mag-index" class="mag-index" aria-label="Cover film chapters">
+              <!-- Populated from data.js -->
+            </div>
+
+            <!-- Subtle Magazine Actions -->
+            <div class="mag-actions">
+              <a href="#cake-section" class="btn btn-burgundy">
+                <span>Make a Birthday Wish</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#letter-section" class="btn btn-editorial-outline">
+                <span>Read Closing Letter</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Matte Linen Frame (9:16 Vertical Birthday Tribute Film + Optional Portrait Switch) -->
+          <div class="mag-frame-col reveal reveal-delay-1">
+            <div class="mag-video-frame" id="hero-frame-card">
+              <div class="mag-frame-topbar">
+                <span class="mag-frame-badge">SPECIAL EDITION COVER</span>
+                <div class="frame-topbar-controls">
+                  <button
+                    id="reel-autoplay-btn"
+                    class="frame-autoplay-btn"
+                    type="button"
+                    aria-label="Pause cover film auto-play"
+                    title="Pause / Play auto-advance"
+                  >❚❚ Pause</button>
+                  <div class="frame-mode-tabs" role="tablist" aria-label="Cover display mode">
+                    <button id="mode-reel-btn" class="frame-mode-tab is-active" type="button" role="tab" aria-selected="true">
+                      9:16 Film
+                    </button>
+                    <button id="mode-portrait-btn" class="frame-mode-tab" type="button" role="tab" aria-selected="false">
+                      Portrait
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View A: 9:16 Vertical Film / Interactive Birthday Reel (Default, matching Sample 5) -->
+              <div id="stage-reel-view" class="reel-stage-box">
+                <video
+                  id="birthday-video-el"
+                  class="reel-video hidden"
+                  playsinline
+                  controls
+                  preload="metadata"
+                ></video>
+
+                <div
+                  id="reel-screen"
+                  class="reel-screen"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Interactive birthday cover film — click for next moment"
+                ></div>
+              </div>
+
+              <!-- View B: Editorial Cover Portrait -->
+              <div id="stage-portrait-view" class="portrait-stage-box" hidden>
+                <div id="hero-portrait-container" class="portrait-media">
+                  <img
+                    id="hero-portrait-img"
+                    src="assets/images/hero.jpg"
+                    alt="Birthday cover portrait"
+                    class="portrait-img"
+                  />
+                </div>
+              </div>
+
+              <!-- Editorial Figure Caption Bar -->
+              <div class="mag-caption-bar">
+                <span id="fig-caption-left">FIG. 01 — BIRTHDAY TRIBUTE</span>
+                <span id="fig-caption-right">9:16 VERTICAL FILM</span>
+              </div>
+
+              <!-- Scene Switcher Chips (Intro, 01 Sunshine, 02 Too Cute, 03 Call, 04 Wishes) -->
+              <div id="scene-switcher" class="scene-switcher" role="group" aria-label="Select film moment"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kinetic Editorial Marquee Ribbon -->
+    <div class="editorial-marquee" aria-hidden="true">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
+          <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
+          <span>✦ SPECIAL EDITION</span>
+          <span>✦ MAKE A WISH</span>
+          <span>✦ ALWAYS SHINING</span>
+          <span>✦ ISSUE NO. 01</span>
+        </div>
+        <div class="marquee-track">
+          <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
+          <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
+          <span>✦ SPECIAL EDITION</span>
+          <span>✦ MAKE A WISH</span>
+          <span>✦ ALWAYS SHINING</span>
+          <span>✦ ISSUE NO. 01</span>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ====================================================================
+           FEATURE 01: INTERACTIVE BIRTHDAY CAKE (THE WISH RITUAL)
+           ==================================================================== -->
+      <section id="cake-section" class="mag-section cake-section">
+        <div class="container">
+          <div class="section-rule-header reveal">
+            <span id="cake-kicker" class="mag-kicker">FEATURE 01 • THE WISH RITUAL</span>
+            <h2 class="section-title">
+              <span id="cake-title">Make a Birthday</span>
+              <em id="cake-title-italic">Wish.</em>
+            </h2>
+            <p id="cake-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <div id="cake-stage" class="cake-editorial-box reveal">
+            <div class="cake-warm-aura" aria-hidden="true"></div>
+
+            <!-- Wind Gust SVG Sweep -->
+            <svg class="wind-gust-svg" viewBox="0 0 420 130" aria-hidden="true">
+              <path class="wind-line w1" d="M18 46 Q130 22, 235 46 T402 36" />
+              <path class="wind-line w2" d="M8 74 Q140 54, 260 76 T412 64" />
+              <path class="wind-line w3" d="M36 100 Q150 86, 265 100 T390 90" />
+            </svg>
+
+            <div class="candle-status-strip">
+              <span class="status-dot" aria-hidden="true"></span>
+              <p id="candle-status" class="candle-status" aria-live="polite">
+                5 of 5 candles lit — tap a flame or blow them out below
+              </p>
+            </div>
+
+            <!-- Sculpted Ivory & Rose Patisserie Cake SVG -->
+            <div class="cake-wrapper">
+              <span class="cake-spark cs-1" aria-hidden="true">✦</span>
+              <span class="cake-spark cs-2" aria-hidden="true">✧</span>
+              <span class="cake-spark cs-3" aria-hidden="true">✦</span>
+              <span class="cake-spark cs-4" aria-hidden="true">✧</span>
+              <svg
+                id="birthday-cake-svg"
+                class="cake-svg"
+                viewBox="0 0 380 340"
+                role="img"
+                aria-label="Interactive birthday cake with five flickering candles"
+              >
+                <defs>
+                  <linearGradient id="cakeTierTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f9dfe6" />
+                    <stop offset="100%" stop-color="#e8b4c4" />
+                  </linearGradient>
+                  <linearGradient id="cakeTierBottom" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fbe9ee" />
+                    <stop offset="100%" stop-color="#e3a6b9" />
+                  </linearGradient>
+                  <linearGradient id="icingGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#fcf4f0" />
+                  </linearGradient>
+                  <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#eed3a0" />
+                    <stop offset="50%" stop-color="#c99550" />
+                    <stop offset="100%" stop-color="#e5c285" />
+                  </linearGradient>
+                  <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95" />
+                    <stop offset="52%" stop-color="#ffb85c" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#ff9447" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="flameOuter" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fffbe0" />
+                    <stop offset="48%" stop-color="#ffbc59" />
+                    <stop offset="100%" stop-color="#f26745" />
+                  </linearGradient>
+                  <filter id="cakeElevation" x="-20%" y="-15%" width="140%" height="145%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="rgba(58, 25, 36, 0.16)" />
+                  </filter>
+                </defs>
+
+                <!-- Ivory Porcelain Stand -->
+                <g class="cake-stand" filter="url(#cakeElevation)">
+                  <ellipse cx="190" cy="292" rx="146" ry="20" fill="#ffffff" stroke="#d9c3b6" stroke-width="1.6" />
+                  <ellipse cx="190" cy="288" rx="126" ry="12" fill="#f5ede6" opacity="0.8" />
+                  <path d="M158 307 Q190 321 222 307 L213 323 Q190 332 167 323 Z" fill="url(#goldLeaf)" opacity="0.85" />
+                </g>
+
+                <!-- Bottom Tier -->
+                <g class="cake-bottom-tier">
+                  <rect x="82" y="200" width="216" height="86" rx="18" fill="url(#cakeTierBottom)" />
+                  <rect x="82" y="252" width="216" height="8" fill="#a93f60" opacity="0.28" />
+                  <g fill="#fffdf9" opacity="0.95">
+                    <circle cx="98" cy="276" r="5.2" />
+                    <circle cx="116" cy="278" r="5.2" />
+                    <circle cx="134" cy="280" r="5.2" />
+                    <circle cx="152" cy="281" r="5.2" />
+                    <circle cx="170" cy="282" r="5.2" />
+                    <circle cx="190" cy="282" r="5.2" />
+                    <circle cx="210" cy="282" r="5.2" />
+                    <circle cx="228" cy="281" r="5.2" />
+                    <circle cx="246" cy="280" r="5.2" />
+                    <circle cx="264" cy="278" r="5.2" />
+                    <circle cx="282" cy="276" r="5.2" />
+                  </g>
+                  <path
+                    d="M82 210 Q82 198 98 198 L282 198 Q298 198 298 210 L298 223 Q287 233 277 222 Q267 210 258 228 Q249 242 239 222 Q229 210 218 225 Q208 238 198 220 Q190 210 180 227 Q169 241 159 222 Q149 210 139 225 Q128 238 118 220 Q108 210 97 224 Q89 233 82 223 Z"
+                    fill="url(#icingGrad)"
+                  />
+                  <g fill="url(#goldLeaf)" opacity="0.9">
+                    <polygon points="118,238 125,235 123,243" />
+                    <polygon points="164,244 172,240 169,248" />
+                    <polygon points="214,239 222,236 220,244" />
+                    <polygon points="260,242 267,238 265,246" />
+                  </g>
+                </g>
+
+                <!-- Top Tier -->
+                <g class="cake-top-tier">
+                  <rect x="116" y="134" width="148" height="68" rx="15" fill="url(#cakeTierTop)" />
+                  <path
+                    d="M116 144 Q116 132 130 132 L250 132 Q264 132 264 144 L264 155 Q253 165 243 154 Q233 142 224 159 Q214 171 205 153 Q195 142 186 158 Q178 172 168 153 Q158 142 149 156 Q139 169 129 154 Q122 146 116 155 Z"
+                    fill="url(#icingGrad)"
+                  />
+                  <g fill="url(#goldLeaf)">
+                    <circle cx="142" cy="180" r="2.8" />
+                    <circle cx="166" cy="175" r="3.4" />
+                    <circle cx="190" cy="182" r="2.8" />
+                    <circle cx="214" cy="175" r="3.4" />
+                    <circle cx="238" cy="180" r="2.8" />
+                  </g>
+                </g>
+
+                <!-- Five Taper Candles -->
+                <g id="cake-candles-group">
+                  <!-- Candle 1 -->
+                  <g class="candle is-lit" data-candle-index="0" tabindex="0" role="button" aria-label="Blow out candle 1">
+                    <rect class="candle-hit-area" x="128" y="54" width="24" height="84" fill="transparent" />
+                    <rect x="135" y="88" width="10" height="46" rx="3.5" fill="#f7d5df" stroke="#ffffff" stroke-width="1.2" />
+                    <path d="M135 100 L145 95 M135 113 L145 108 M135 126 L145 121" stroke="#c9869b" stroke-width="1.3" opacity="0.7" />
+                    <line x1="140" y1="88" x2="140" y2="81" stroke="#3a1924" stroke-width="1.8" stroke-linecap="round" />
+                    <g class="flame-group" transform="translate(140, 78)">
+                      <circle class="flame-halo" cx="0" cy="-10" r="24" fill="url(#flameGlow)" />
+                      <path class="flame-shape" d="M0 -26 C7 -14, 8 -4, 0 2 C-8 -4, -7 -14, 0 -26 Z" fill="url(#flameOuter)" />
+                      <path class="flame-core" d="M0 -15 C3.2 -9, 3.6 -3, 0 0 C-3.6 -3, -3.2 -9, 0 -15 Z" fill="#fffef7" />
+                    </g>
+                    <g class="smoke-group" transform="translate(140, 76)">
+                      <circle class="smoke-puff p1" cx="0" cy="0" r="5" />
+                      <circle class="smoke-puff p2" cx="-4" cy="-9" r="7" />
+                      <circle class="smoke-puff p3" cx="5" cy="-18" r="8.5" />
+                      <circle class="smoke-ember" cx="2" cy="-6" r="2" />
+                    </g>
+                  </g>
+
+                  <!-- Candle 2 -->
+                  <g class="candle is-lit" data-candle-index="1" tabindex="0" role="button" aria-label="Blow out candle 2">
+                    <rect class="candle-hit-area" x="153" y="48" width="24" height="90" fill="transparent" />
+                    <rect x="160" y="82" width="10" height="52" rx="3.5" fill="#f9e6cb" stroke="#ffffff" stroke-width="1.2" />
+                    <path d="M160 94 L170 89 M160 107 L170 102 M160 120 L170 115" stroke="#c99550" stroke-width="1.3" opacity="0.7" />
+                    <line x1="165" y1="82" x2="165" y2="75" stroke="#3a1924" stroke-width="1.8" stroke-linecap="round" />
+                    <g class="flame-group" transform="translate(165, 72)">
+                      <circle class="flame-halo" cx="0" cy="-10" r="24" fill="url(#flameGlow)" />
+                      <path class="flame-shape" d="M0 -26 C7 -14, 8 -4, 0 2 C-8 -4, -7 -14, 0 -26 Z" fill="url(#flameOuter)" />
+                      <path class="flame-core" d="M0 -15 C3.2 -9, 3.6 -3, 0 0 C-3.6 -3, -3.2 -9, 0 -15 Z" fill="#fffef7" />
+                    </g>
+                    <g class="smoke-group" transform="translate(165, 70)">
+                      <circle class="smoke-puff p1" cx="0" cy="0" r="5" />
+                      <circle class="smoke-puff p2" cx="-4" cy="-9" r="7" />
+                      <circle class="smoke-puff p3" cx="5" cy="-18" r="8.5" />
+                      <circle class="smoke-ember" cx="-2" cy="-7" r="2" />
+                    </g>
+                  </g>
+
+                  <!-- Candle 3 (Center) -->
+                  <g class="candle is-lit" data-candle-index="2" tabindex="0" role="button" aria-label="Blow out candle 3">
+                    <rect class="candle-hit-area" x="178" y="42" width="24" height="96" fill="transparent" />
+                    <rect x="185" y="75" width="10" height="59" rx="3.5" fill="#ffffff" stroke="#d9b68c" stroke-width="1.4" />
+                    <path d="M185 90 L195 85 M185 103 L195 98 M185 116 L195 111" stroke="#a93f60" stroke-width="1.3" opacity="0.65" />
+                    <line x1="190" y1="75" x2="190" y2="68" stroke="#3a1924" stroke-width="1.8" stroke-linecap="round" />
+                    <g class="flame-group" transform="translate(190, 65)">
+                      <circle class="flame-halo" cx="0" cy="-10" r="26" fill="url(#flameGlow)" />
+                      <path class="flame-shape" d="M0 -28 C7.5 -15, 8.5 -4, 0 2 C-8.5 -4, -7.5 -15, 0 -28 Z" fill="url(#flameOuter)" />
+                      <path class="flame-core" d="M0 -16 C3.5 -9, 4 -3, 0 0 C-4 -3, -3.5 -9, 0 -16 Z" fill="#fffef7" />
+                    </g>
+                    <g class="smoke-group" transform="translate(190, 63)">
+                      <circle class="smoke-puff p1" cx="0" cy="0" r="5.5" />
+                      <circle class="smoke-puff p2" cx="-4" cy="-9" r="7.5" />
+                      <circle class="smoke-puff p3" cx="5" cy="-18" r="9" />
+                      <circle class="smoke-ember" cx="2" cy="-7" r="2" />
+                    </g>
+                  </g>
+
+                  <!-- Candle 4 -->
+                  <g class="candle is-lit" data-candle-index="3" tabindex="0" role="button" aria-label="Blow out candle 4">
+                    <rect class="candle-hit-area" x="203" y="48" width="24" height="90" fill="transparent" />
+                    <rect x="210" y="82" width="10" height="52" rx="3.5" fill="#f9e6cb" stroke="#ffffff" stroke-width="1.2" />
+                    <path d="M210 94 L220 89 M210 107 L220 102 M210 120 L220 115" stroke="#c99550" stroke-width="1.3" opacity="0.7" />
+                    <line x1="215" y1="82" x2="215" y2="75" stroke="#3a1924" stroke-width="1.8" stroke-linecap="round" />
+                    <g class="flame-group" transform="translate(215, 72)">
+                      <circle class="flame-halo" cx="0" cy="-10" r="24" fill="url(#flameGlow)" />
+                      <path class="flame-shape" d="M0 -26 C7 -14, 8 -4, 0 2 C-8 -4, -7 -14, 0 -26 Z" fill="url(#flameOuter)" />
+                      <path class="flame-core" d="M0 -15 C3.2 -9, 3.6 -3, 0 0 C-3.6 -3, -3.2 -9, 0 -15 Z" fill="#fffef7" />
+                    </g>
+                    <g class="smoke-group" transform="translate(215, 70)">
+                      <circle class="smoke-puff p1" cx="0" cy="0" r="5" />
+                      <circle class="smoke-puff p2" cx="-4" cy="-9" r="7" />
+                      <circle class="smoke-puff p3" cx="5" cy="-18" r="8.5" />
+                      <circle class="smoke-ember" cx="1" cy="-6" r="2" />
+                    </g>
+                  </g>
+
+                  <!-- Candle 5 -->
+                  <g class="candle is-lit" data-candle-index="4" tabindex="0" role="button" aria-label="Blow out candle 5">
+                    <rect class="candle-hit-area" x="228" y="54" width="24" height="84" fill="transparent" />
+                    <rect x="235" y="88" width="10" height="46" rx="3.5" fill="#f7d5df" stroke="#ffffff" stroke-width="1.2" />
+                    <path d="M235 100 L245 95 M235 113 L245 108 M235 126 L245 121" stroke="#c9869b" stroke-width="1.3" opacity="0.7" />
+                    <line x1="240" y1="88" x2="240" y2="81" stroke="#3a1924" stroke-width="1.8" stroke-linecap="round" />
+                    <g class="flame-group" transform="translate(240, 78)">
+                      <circle class="flame-halo" cx="0" cy="-10" r="24" fill="url(#flameGlow)" />
+                      <path class="flame-shape" d="M0 -26 C7 -14, 8 -4, 0 2 C-8 -4, -7 -14, 0 -26 Z" fill="url(#flameOuter)" />
+                      <path class="flame-core" d="M0 -15 C3.2 -9, 3.6 -3, 0 0 C-3.6 -3, -3.2 -9, 0 -15 Z" fill="#fffef7" />
+                    </g>
+                    <g class="smoke-group" transform="translate(240, 76)">
+                      <circle class="smoke-puff p1" cx="0" cy="0" r="5" />
+                      <circle class="smoke-puff p2" cx="-4" cy="-9" r="7" />
+                      <circle class="smoke-puff p3" cx="5" cy="-18" r="8.5" />
+                      <circle class="smoke-ember" cx="-1" cy="-6" r="2" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="cake-controls">
+              <button id="blow-candles-btn" class="btn btn-burgundy" type="button">
+                <span id="blow-candles-text">Blow Out All Candles</span>
+              </button>
+              <button id="mic-blow-btn" class="btn btn-editorial-outline" type="button" title="Blow softly into your microphone to extinguish the flames">
+                <span id="mic-blow-text">Blow Into Mic</span>
+              </button>
+              <button id="relight-candles-btn" class="btn btn-editorial-outline hidden" type="button">
+                <span id="relight-candles-text">Relight the Candles</span>
+              </button>
+            </div>
+
+            <!-- Editorial Wish Reveal Plaque -->
+            <div id="wish-reveal-card" class="wish-reveal-card" aria-hidden="true">
+              <div class="wish-reveal-kicker">✦ WISH GRANTED ✦</div>
+              <h3 id="wish-reveal-title" class="wish-reveal-title"></h3>
+              <p id="wish-reveal-message" class="wish-reveal-message"></p>
+              <button id="wish-fireworks-btn" class="btn btn-burgundy btn-sm" type="button">
+                <span>Launch Celebration Confetti</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FEATURE 02: PHOTO ESSAY (EDITORIAL GALLERY & LIGHTBOX)
+           ==================================================================== -->
+      <section id="memories-section" class="mag-section memories-section">
+        <div class="container">
+          <div class="section-rule-header reveal">
+            <span id="memories-kicker" class="mag-kicker">FEATURE 02 • PHOTO ESSAY</span>
+            <h2 class="section-title">
+              <span id="memories-title">Captured</span>
+              <em id="memories-title-italic">Moments.</em>
+            </h2>
+            <p id="memories-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <div id="polaroid-grid" class="photo-essay-grid" role="list">
+            <!-- Dynamically rendered from data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FEATURE 03: ARCHIVAL NOTES & WISHES (3D FLIP CARDS)
+           ==================================================================== -->
+      <section id="wishes-section" class="mag-section wishes-section">
+        <div class="container">
+          <div class="section-rule-header reveal">
+            <span id="wishes-kicker" class="mag-kicker">FEATURE 03 • FROM THE HEART</span>
+            <h2 class="section-title">
+              <span id="wishes-title">Notes &amp;</span>
+              <em id="wishes-title-italic">Birthday Wishes.</em>
+            </h2>
+            <p id="wishes-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <div class="wishes-toolbar reveal">
+            <button id="draw-wish-btn" class="btn btn-burgundy" type="button">
+              <span id="draw-wish-text">Draw a Random Note</span>
+            </button>
+            <button id="flip-all-btn" class="btn btn-editorial-outline" type="button">
+              Reveal All Notes
+            </button>
+          </div>
+
+          <div id="wishes-grid" class="wishes-grid">
+            <!-- Dynamically rendered from data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FEATURE 04: CLOSING LETTER (SEALED ENVELOPE & STATIONERY)
+           ==================================================================== -->
+      <section id="letter-section" class="mag-section letter-section">
+        <div class="container">
+          <div class="section-rule-header reveal">
+            <span id="letter-kicker" class="mag-kicker">FEATURE 04 • CLOSING LETTER</span>
+            <h2 class="section-title">
+              <span id="letter-title">One Last</span>
+              <em id="letter-title-italic">Thing.</em>
+            </h2>
+            <p id="letter-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <div class="envelope-stage reveal">
+            <div id="sealed-envelope" class="envelope-wrapper">
+              <div
+                class="envelope-shell"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                aria-controls="letter-paper"
+                id="envelope-toggle"
+              >
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter-peek" aria-hidden="true">
+                  <span class="peek-line"></span>
+                  <span class="peek-line short"></span>
+                  <span class="peek-star">✦</span>
+                </div>
+
+                <div class="envelope-left-fold" aria-hidden="true"></div>
+                <div class="envelope-right-fold" aria-hidden="true"></div>
+                <div class="envelope-bottom-fold" aria-hidden="true"></div>
+                <div class="envelope-flap" aria-hidden="true"></div>
+
+                <div class="envelope-address">
+                  <span class="address-to">For <strong id="envelope-to">Sophia</strong></span>
+                  <span class="address-from">From <span id="envelope-from">Alex</span></span>
+                </div>
+
+                <div class="wax-seal" aria-hidden="true">
+                  <span class="wax-seal-ring"></span>
+                  <span class="wax-seal-heart">♥</span>
+                  <span id="envelope-seal-label" class="wax-seal-text">Unseal</span>
+                </div>
+              </div>
+
+              <!-- Editorial Stationery Letter Paper -->
+              <article id="letter-paper" class="letter-paper" aria-hidden="true">
+                <div class="letter-paper-header">
+                  <span class="letter-flourish">HER CELEBRATION • PERSONAL LETTER</span>
+                  <p id="letter-date" class="letter-date"></p>
+                </div>
+
+                <h3 id="letter-salutation" class="letter-salutation">Dearest Sophia,</h3>
+
+                <div id="letter-body" class="letter-body">
+                  <!-- Paragraphs rendered from data.js -->
+                </div>
+
+                <div class="letter-signoff">
+                  <p id="letter-closing" class="letter-closing">With all my love,</p>
+                  <p id="letter-signature" class="letter-signature">Alex</p>
+                  <svg class="signature-flourish" viewBox="0 0 180 18" aria-hidden="true">
+                    <path d="M4 12 Q60 2, 118 11 T176 7" />
+                  </svg>
+                  <p id="letter-ps" class="letter-ps"></p>
+                </div>
+
+                <div class="letter-actions">
+                  <button id="finale-cheer-btn" class="btn btn-burgundy btn-sm" type="button">
+                    <span>Send Birthday Cheer</span>
+                  </button>
+                  <button id="close-letter-btn" class="btn btn-editorial-outline btn-sm" type="button">
+                    Fold Letter Back
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Magazine Colophon Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="mag-masthead footer-masthead">
+          <span class="mag-issue">SPECIAL EDITION</span>
+          <span class="mag-logo">HER CELEBRATION</span>
+          <span class="mag-issue">
+            FOR <strong id="footer-recipient">SOPHIA</strong> &middot; BY <span id="footer-sender">ALEX</span>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       EDITORIAL LIGHTBOX MODAL
+       ======================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo essay viewer" aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close photo viewer">
+        ✕
+      </button>
+
+      <button id="lightbox-prev" class="lightbox-btn lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">
+        ‹
+      </button>
+
+      <figure class="lightbox-figure">
+        <div id="lightbox-media" class="lightbox-media"></div>
+        <figcaption class="lightbox-meta">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div class="lightbox-submeta">
+            <span id="lightbox-date" class="lightbox-date"></span>
+            <span id="lightbox-counter" class="lightbox-counter">FIG. 01 / 06</span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <button id="lightbox-next" class="lightbox-btn lightbox-nav lightbox-next" type="button" aria-label="Next photo">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING EDITORIAL VINYL AUDIO BAR (BOTTOM-RIGHT)
+       ======================================================================== -->
+  <div id="audio-controls" class="audio-controls hidden" role="region" aria-label="Birthday song controls">
+    <button
+      id="audio-play-btn"
+      class="vinyl-control-btn"
+      type="button"
+      aria-label="Pause birthday song"
+      title="Play / Pause music"
+    >
+      <span class="mini-vinyl-disc" aria-hidden="true">
+        <span class="mini-vinyl-label"></span>
+      </span>
+      <span id="audio-play-icon" class="audio-play-glyph" aria-hidden="true">❚❚</span>
+    </button>
+
+    <div class="audio-meta-stack">
+      <span id="audio-mode-label" class="audio-mode-label" aria-live="polite">Music Box ♪</span>
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </div>
+
+    <button
+      id="audio-mute-btn"
+      class="audio-mute-btn"
+      type="button"
+      aria-label="Mute birthday song"
+      title="Mute / Unmute"
+    >
+      <span id="audio-mute-icon" aria-hidden="true">🔊</span>
+    </button>
+  </div>
+
+  <!-- Hidden HTML5 Audio element (falls back seamlessly to Web Audio API synthesizer) -->
+  <audio id="birthday-audio" loop preload="auto"></audio>
+
+  <!-- Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <!-- Personalization Config & Main Script -->
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
