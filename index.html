@@ -182,11 +182,11 @@
         <span id="nav-step-counter" class="nav-step-counter">01 / 05</span>
       </button>
       <div class="nav-links-group">
-        <button type="button" class="nav-link is-active" data-chapter="0">01 Cover</button>
-        <button type="button" class="nav-link" data-chapter="1">02 Wish</button>
-        <button type="button" class="nav-link" data-chapter="2">03 Moments</button>
-        <button type="button" class="nav-link" data-chapter="3">04 Notes</button>
-        <button type="button" class="nav-link" data-chapter="4">05 Letter</button>
+        <button type="button" class="nav-link is-active" data-chapter="0">1<span class="nav-link-word">. Cover</span></button>
+        <button type="button" class="nav-link is-locked" data-chapter="1" aria-disabled="true">2<span class="nav-link-word">. Wish</span></button>
+        <button type="button" class="nav-link is-locked" data-chapter="2" aria-disabled="true">3<span class="nav-link-word">. Photos</span></button>
+        <button type="button" class="nav-link is-locked" data-chapter="3" aria-disabled="true">4<span class="nav-link-word">. Notes</span></button>
+        <button type="button" class="nav-link is-locked" data-chapter="4" aria-disabled="true">5<span class="nav-link-word">. Letter</span></button>
       </div>
       <button
         id="nav-replay-intro-btn"
@@ -208,6 +208,9 @@
       </button>
     </div>
   </nav>
+
+  <!-- Step Lock Feedback Toast -->
+  <div id="step-lock-toast" class="step-lock-toast" role="status" aria-live="polite"></div>
 
   <!-- ========================================================================
        MAIN MAGAZINE ISSUE
@@ -270,14 +273,11 @@
               <!-- Populated from data.js -->
             </div>
 
-            <!-- Subtle Magazine Actions -->
+            <!-- Single Sequential Step Action -->
             <div class="mag-actions">
               <button type="button" class="btn btn-burgundy" data-go-chapter="1">
-                <span>Next: Make a Birthday Wish</span>
+                <span>Next: Step 2 — Make a Wish</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
-              <button type="button" class="btn btn-editorial-outline" data-go-chapter="4">
-                <span>Skip to Letter</span>
               </button>
             </div>
 
@@ -292,7 +292,7 @@
                 <span>Wish Candles</span>
               </div>
               <div class="highlight-stat">
-                <strong>06</strong>
+                <strong>07</strong>
                 <span>Photo Plates</span>
               </div>
               <div class="highlight-stat">
@@ -339,7 +339,18 @@
                   playsinline
                   controls
                   preload="metadata"
+                  poster="assets/images/memory-1.jpg"
                 ></video>
+
+                <button
+                  id="video-play-overlay"
+                  class="video-play-overlay hidden"
+                  type="button"
+                  aria-label="Play birthday tribute video"
+                >
+                  <span class="vpo-circle" aria-hidden="true">▶</span>
+                  <span class="vpo-label">Play Birthday Video</span>
+                </button>
 
                 <div
                   id="reel-screen"
@@ -377,27 +388,6 @@
                 <span id="cover-love-count">Send Love</span>
               </button>
             </div>
-          </div>
-        </div>
-      </div>
-      <!-- Kinetic Editorial Marquee Ribbon (tucked inside Cover Chapter) -->
-      <div class="editorial-marquee cover-marquee" aria-hidden="true">
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
-            <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
-            <span>✦ SPECIAL EDITION</span>
-            <span>✦ MAKE A WISH</span>
-            <span>✦ ALWAYS SHINING</span>
-            <span>✦ ISSUE NO. 01</span>
-          </div>
-          <div class="marquee-track">
-            <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
-            <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
-            <span>✦ SPECIAL EDITION</span>
-            <span>✦ MAKE A WISH</span>
-            <span>✦ ALWAYS SHINING</span>
-            <span>✦ ISSUE NO. 01</span>
           </div>
         </div>
       </div>
@@ -669,10 +659,13 @@
               <p id="wish-reveal-message" class="wish-reveal-message"></p>
               <div class="wish-reveal-actions">
                 <button id="wish-fireworks-btn" class="btn btn-burgundy btn-sm" type="button">
-                  <span>Launch Celebration Confetti</span>
+                  <span>Launch Fireworks</span>
                 </button>
-                <button type="button" class="btn btn-editorial-outline btn-sm" data-go-chapter="2">
-                  <span>Continue to Photo Essay &rarr;</span>
+                <button id="wish-relight-btn" class="btn btn-editorial-outline btn-sm" type="button">
+                  <span>Relight Candles</span>
+                </button>
+                <button type="button" class="btn btn-burgundy btn-sm" data-go-chapter="2">
+                  <span>Next: Step 3 — Captured Moments &rarr;</span>
                 </button>
               </div>
             </div>
@@ -681,21 +674,65 @@
       </section>
 
       <!-- ====================================================================
-           CHAPTER 03: PHOTO ESSAY (EDITORIAL GALLERY & LIGHTBOX)
+           CHAPTER 03: PHOTO ESSAY (ZERO-SCROLL EDITORIAL SHOWCASE & LIGHTBOX)
            ==================================================================== -->
       <section id="memories-section" class="chapter-slide mag-section memories-section" data-chapter="2" data-chapter-title="Captured Moments">
         <div class="container">
           <div class="section-rule-header reveal">
-            <span id="memories-kicker" class="mag-kicker">FEATURE 02 • PHOTO ESSAY</span>
+            <span id="memories-kicker" class="mag-kicker">STEP 03 OF 05 • PHOTO ESSAY</span>
             <h2 class="section-title">
               <span id="memories-title">Captured</span>
               <em id="memories-title-italic">Moments.</em>
             </h2>
             <p id="memories-subtitle" class="section-subtitle"></p>
+            <div class="gallery-progress-row">
+              <span id="gallery-progress" class="gallery-progress-pill" aria-live="polite">01 / 07 &middot; 1 viewed</span>
+            </div>
           </div>
 
-          <div id="polaroid-grid" class="photo-essay-grid" role="list">
-            <!-- Dynamically rendered from data.js -->
+          <div id="gallery-stage" class="gallery-stage reveal">
+            <div class="gallery-showcase">
+              <button id="gallery-prev-btn" class="gallery-arrow" type="button" aria-label="Previous photo">&lsaquo;</button>
+
+              <div id="gallery-featured-card" class="gallery-featured-card">
+                <span class="frame-corner fc-tl" aria-hidden="true"></span>
+                <span class="frame-corner fc-tr" aria-hidden="true"></span>
+                <span class="frame-corner fc-bl" aria-hidden="true"></span>
+                <span class="frame-corner fc-br" aria-hidden="true"></span>
+
+                <div
+                  id="gallery-media-box"
+                  class="gallery-media-box"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Open full-screen photo"
+                >
+                  <img id="gallery-active-img" class="gallery-active-img" src="assets/images/memory-1.jpg" alt="" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">Full Screen ↗</span>
+                </div>
+
+                <div class="gallery-info-col">
+                  <div class="gallery-meta-row">
+                    <span id="gallery-fig-num">FIG. 01 / 07</span>
+                    <span id="gallery-date">Beach Day</span>
+                  </div>
+                  <h3 id="gallery-caption" class="gallery-caption">Sunshine by the Ocean</h3>
+                  <p id="gallery-note" class="gallery-note"></p>
+                  <div class="gallery-info-actions">
+                    <button id="gallery-open-lightbox-btn" class="btn btn-editorial-outline btn-sm" type="button">
+                      View Full Size
+                    </button>
+                    <button id="gallery-next-inline-btn" class="btn btn-burgundy btn-sm" type="button">
+                      Next Photo &rarr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button id="gallery-next-btn" class="gallery-arrow" type="button" aria-label="Next photo">&rsaquo;</button>
+            </div>
+
+            <div id="gallery-thumbs" class="gallery-thumbs" role="tablist" aria-label="Select a photo moment"></div>
           </div>
         </div>
       </section>
@@ -726,6 +763,12 @@
 
           <div id="wishes-grid" class="wishes-grid">
             <!-- Dynamically rendered from data.js -->
+          </div>
+
+          <div id="wishes-mobile-nav" class="wishes-mobile-nav" aria-label="Browse notes">
+            <button id="wish-mobile-prev" class="wish-m-arrow" type="button" aria-label="Previous note">&lsaquo;</button>
+            <div id="wishes-mobile-pills" class="wishes-mobile-pills"></div>
+            <button id="wish-mobile-next" class="wish-m-arrow" type="button" aria-label="Next note">&rsaquo;</button>
           </div>
         </div>
       </section>
@@ -779,6 +822,8 @@
                 </div>
               </div>
 
+              <p class="envelope-hint">Tap the burgundy wax seal above to unfold your letter</p>
+
               <!-- Editorial Stationery Letter Paper -->
               <article id="letter-paper" class="letter-paper" aria-hidden="true">
                 <div class="letter-paper-header">
@@ -807,6 +852,9 @@
                   </button>
                   <button id="close-letter-btn" class="btn btn-editorial-outline btn-sm" type="button">
                     Fold Letter Back
+                  </button>
+                  <button id="letter-replay-btn" class="btn btn-editorial-outline btn-sm" type="button">
+                    Replay From Start ↺
                   </button>
                 </div>
               </article>
@@ -840,11 +888,11 @@
 
       <div class="pager-status">
         <div id="pager-dots" class="pager-dots" role="tablist" aria-label="Jump to chapter"></div>
-        <span id="pager-label" class="pager-label">01 / 05 &middot; Cover Feature</span>
+        <span id="pager-label" class="pager-label">Step 1 of 5 &middot; Cover Feature</span>
       </div>
 
       <button id="chapter-next-btn" class="btn btn-burgundy btn-sm pager-next" type="button">
-        <span id="pager-next-text">Next: Make a Wish</span>
+        <span id="pager-next-text">Step 2: Make a Wish</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
     </div>

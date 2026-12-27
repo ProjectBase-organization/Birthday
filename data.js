@@ -73,14 +73,14 @@ window.BIRTHDAY_CONFIG = {
         title: "Happy Birthday, Sophia!",
         khmer: "រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត",
         subtitle: "Your personal Luxury Magazine Birthday Edition is ready inside.",
-        buttonText: "Open Your Special Edition →"
+        buttonText: "Open Step 1: Special Edition →"
       }
     ]
   },
 
   // 3. Cover Spread & 9:16 Vertical Birthday Film
   hero: {
-    kicker: "COVER FEATURE FILM • 0:41",
+    kicker: "STEP 01 OF 05 • COVER FEATURE FILM",
     headlineStart: "Happy",
     headlineItalic: "Birthday,",
     headlineSecondLine: "Always Shining.",
@@ -91,6 +91,7 @@ window.BIRTHDAY_CONFIG = {
     // Drop a real 9:16 vertical MP4 at assets/video/birthday.mp4 to play it directly in the Cover Frame.
     // Until added, the Cover Frame plays the interactive 5-scene vertical Birthday Tribute!
     videoSrc: "assets/video/birthday.mp4",
+    videoPoster: "assets/images/memory-1.jpg",
     figureCaptionLeft: "FIG. 01 — BIRTHDAY TRIBUTE",
     figureCaptionRight: "9:16 VERTICAL FILM",
     tocItems: [
@@ -117,6 +118,7 @@ window.BIRTHDAY_CONFIG = {
         badge: "❤️ MOMENT 01 • SUNSHINE ✨",
         tape: "#f2be5c",
         bg: "linear-gradient(180deg, #8fd3f4 0%, #c2e9fb 52%, #f6e2b3 100%)",
+        photoSrc: "assets/images/memory-1.jpg",
         emoji: "🌊☀️",
         tag: "Beach Smile",
         caption: "Always shining like sunshine",
@@ -128,6 +130,7 @@ window.BIRTHDAY_CONFIG = {
         badge: "💗 MOMENT 02 • TOO CUTE ✨",
         tape: "#f7a8c4",
         bg: "linear-gradient(160deg, #f9d5df 0%, #f3b8c8 100%)",
+        photoSrc: "assets/images/memory-5.jpg",
         emoji: "👓😠💗",
         tag: "Cute Grumpy",
         caption: "Even when grumpy, still the cutest",
@@ -139,6 +142,7 @@ window.BIRTHDAY_CONFIG = {
         badge: "💜 MOMENT 03 • FAVORITE CALL ✨",
         tape: "#c9a8f5",
         bg: "linear-gradient(160deg, #dfd4ff 0%, #f5d8f0 100%)",
+        photoSrc: "assets/images/memory-6.jpg",
         emoji: "📱💬",
         tag: "Video Call",
         caption: "Every call with you is my favorite",
@@ -150,6 +154,7 @@ window.BIRTHDAY_CONFIG = {
         badge: "💖 MOMENT 04 • SWEET WISHES ✨",
         tape: "#f6999c",
         bg: "linear-gradient(160deg, #d7f3df 0%, #ffe2d6 100%)",
+        photoSrc: "assets/images/memory-3.jpg",
         emoji: "🕶️🌿✨",
         tag: "Sweet Smile",
         caption: "Wishing you endless joy & love",
@@ -160,7 +165,7 @@ window.BIRTHDAY_CONFIG = {
 
   // 4. Feature 01 — Interactive Birthday Cake
   cake: {
-    kicker: "FEATURE 01 • THE WISH RITUAL",
+    kicker: "STEP 02 OF 05 • THE WISH RITUAL",
     sectionTitle: "Make a Birthday",
     sectionTitleItalic: "Wish.",
     sectionSubtitle:
@@ -175,53 +180,66 @@ window.BIRTHDAY_CONFIG = {
 
   // 5. Feature 02 — Photo Essay / Captured Moments
   memoriesSection: {
-    kicker: "FEATURE 02 • PHOTO ESSAY",
+    kicker: "STEP 03 OF 05 • PHOTO ESSAY",
     title: "Captured",
     titleItalic: "Moments.",
-    subtitle: "Curated frames of golden light, quiet laughter, and memories worth keeping forever."
+    subtitle: "Browse each curated frame below, or tap any photo to view it full screen."
   },
   memories: [
     {
       src: "assets/images/memory-1.jpg",
-      caption: "Golden hour walks & endless laughs",
-      date: "Spring 2025",
-      placeholderIcon: "sun"
-    },
-    {
-      src: "assets/images/memory-2.jpg",
-      caption: "Our favorite cozy coffee stop",
-      date: "Summer 2025",
-      placeholderIcon: "coffee"
-    },
-    {
-      src: "assets/images/memory-3.jpg",
-      caption: "Chasing sunsets by the water",
-      date: "August 2025",
+      caption: "Sunshine by the Ocean",
+      date: "Beach Day",
+      note: "Always shining as bright and effortlessly as sunlit ocean waves.",
       placeholderIcon: "waves"
     },
     {
+      src: "assets/images/memory-2.jpg",
+      caption: "Starlight Above the City",
+      date: "Skybar Evening",
+      note: "Glowing city lights everywhere, yet you still stole the entire night.",
+      placeholderIcon: "sparkles"
+    },
+    {
+      src: "assets/images/memory-3.jpg",
+      caption: "Golden Afternoon Glow",
+      date: "Garden Light",
+      note: "Soft afternoon light, palm leaves, and the gentlest smile in the frame.",
+      placeholderIcon: "sun"
+    },
+    {
       src: "assets/images/memory-4.jpg",
-      caption: "Spontaneous weekend adventure",
-      date: "Autumn 2025",
+      caption: "Playful & Unforgettable",
+      date: "Candid Moment",
+      note: "That signature playful glance over your glasses that makes every moment fun.",
       placeholderIcon: "camera"
     },
     {
       src: "assets/images/memory-5.jpg",
-      caption: "Warm lights & winter smiles",
-      date: "Winter 2025",
-      placeholderIcon: "sparkles"
+      caption: "Too Cute (Even Grumpy)",
+      date: "Favorite Mood",
+      note: "Even when you try your best to look grumpy, you are still the cutest person alive.",
+      placeholderIcon: "heart"
     },
     {
       src: "assets/images/memory-6.jpg",
-      caption: "Here's to a hundred more memories",
-      date: "Today & Always",
-      placeholderIcon: "heart"
+      caption: "Everyday Favorite Smile",
+      date: "Sweet Portrait",
+      note: "Just being effortlessly yourself — my favorite view on any ordinary day.",
+      placeholderIcon: "sun"
+    },
+    {
+      src: "assets/images/memory-7.jpg",
+      caption: "The Cutest Little Laugh",
+      date: "Pure Joy",
+      note: "That adorable nose-scrunch grin that instantly brightens my whole mood.",
+      placeholderIcon: "sparkles"
     }
   ],
 
   // 6. Feature 03 — Notes & Birthday Wishes
   wishesSection: {
-    kicker: "FEATURE 03 • FROM THE HEART",
+    kicker: "STEP 04 OF 05 • FROM THE HEART",
     title: "Notes &",
     titleItalic: "Birthday Wishes.",
     subtitle: "Turn any archival card to read its note, or draw a surprise wish from the edition.",
@@ -268,7 +286,7 @@ window.BIRTHDAY_CONFIG = {
 
   // 7. Feature 04 — The Editor's Letter Finale
   letter: {
-    kicker: "FEATURE 04 • CLOSING LETTER",
+    kicker: "STEP 05 OF 05 • CLOSING LETTER",
     sectionTitle: "One Last",
     sectionTitleItalic: "Thing.",
     sectionSubtitle: "Break the burgundy wax seal to unfold your personal birthday letter.",

@@ -849,6 +849,7 @@
     const switcherEl = document.getElementById("scene-switcher");
     const indexEl = document.getElementById("mag-index");
     const videoEl = document.getElementById("birthday-video-el");
+    const videoOverlay = document.getElementById("video-play-overlay");
     const btnReel = document.getElementById("mode-reel-btn");
     const btnPortrait = document.getElementById("mode-portrait-btn");
     const autoplayBtn = document.getElementById("reel-autoplay-btn");
@@ -887,6 +888,7 @@
 
     // Optional real 9:16 MP4 video support
     if (videoEl && config.hero?.videoSrc) {
+      videoEl.poster = config.hero?.videoPoster || "assets/images/memory-1.jpg";
       videoEl.src = config.hero.videoSrc;
       videoEl.addEventListener("loadeddata", () => {
         hasRealVideo = true;
@@ -895,10 +897,23 @@
         reelEl?.classList.add("hidden");
         switcherEl?.classList.add("hidden");
         autoplayBtn?.classList.add("hidden");
+        if (currentMode === "reel" && videoEl.paused) {
+          videoOverlay?.classList.remove("hidden");
+        }
       });
-      videoEl.addEventListener("play", () => audioManager.pauseForVideo());
+      videoEl.addEventListener("play", () => {
+        videoOverlay?.classList.add("hidden");
+        audioManager.pauseForVideo();
+      });
       videoEl.addEventListener("pause", () => audioManager.resumeAfterVideo());
-      videoEl.addEventListener("ended", () => audioManager.resumeAfterVideo());
+      videoEl.addEventListener("ended", () => {
+        videoOverlay?.classList.remove("hidden");
+        audioManager.resumeAfterVideo();
+      });
+      videoOverlay?.addEventListener("click", () => {
+        videoOverlay.classList.add("hidden");
+        videoEl.play().catch(() => {});
+      });
     }
 
     function renderReel(idx) {
@@ -923,6 +938,7 @@
         : `<div class="reel-card" style="padding:10px 10px 12px;">
              <span class="reel-tape" style="background:${escapeHtml(s.tape)}"></span>
              <div class="reel-photo-sim" style="background:${s.bg}">
+               ${s.photoSrc ? `<img src="${escapeHtml(s.photoSrc)}" alt="${escapeHtml(s.caption || "")}" onerror="this.remove()" />` : ""}
                <span>${s.emoji}</span>
                <span class="badge">${escapeHtml(s.tag)}</span>
              </div>
@@ -980,8 +996,21 @@
         btn.innerHTML = `<strong>${escapeHtml(item.num)}</strong><span>${escapeHtml(item.label)}</span>`;
         btn.addEventListener("click", () => {
           setCoverMode("reel");
-          renderReel(item.sceneIndex);
-          audioManager.playPluck(item.sceneIndex);
+          indexEl.querySelectorAll(".mag-index-item").forEach((el) => {
+            el.classList.toggle("is-active", el === btn);
+          });
+          if (hasRealVideo && videoEl) {
+            const ratios = [0.12, 0.36, 0.62, 0.82];
+            const ratio = ratios[(item.sceneIndex - 1) % ratios.length] ?? 0;
+            if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+              videoEl.currentTime = videoEl.duration * ratio;
+            }
+            videoOverlay?.classList.add("hidden");
+            videoEl.play().catch(() => {});
+          } else {
+            renderReel(item.sceneIndex);
+            audioManager.playPluck(item.sceneIndex);
+          }
         });
         indexEl.appendChild(btn);
       });
@@ -1006,8 +1035,10 @@
       }
       if (isPortrait) {
         stopAutoTimer();
+        videoOverlay?.classList.add("hidden");
         if (hasRealVideo && videoEl && !videoEl.paused) videoEl.pause();
       } else {
+        if (hasRealVideo && videoEl && videoEl.paused) videoOverlay?.classList.remove("hidden");
         scheduleNextAuto();
       }
     }
@@ -1064,15 +1095,33 @@
     const replayIntroBtn = document.getElementById("nav-replay-intro-btn");
 
     const NEXT_LABELS = [
-      "Next: Make a Wish",
-      "Next: Photo Essay",
-      "Next: Notes & Wishes",
-      "Final: Closing Letter",
-      "Replay From Lights-On"
+      "Step 2: Make a Wish",
+      "Step 3: Captured Moments",
+      "Step 4: Notes & Wishes",
+      "Step 5: Closing Letter",
+      "Replay From Start"
     ];
 
+    const lockToast = document.getElementById("step-lock-toast");
+    let toastTimer = null;
     let currentIdx = 0;
+    let maxUnlocked = 0;
     const visited = new Set([0]);
+
+    function showLockToast(msg) {
+      if (!lockToast) return;
+      lockToast.textContent = msg;
+      lockToast.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => lockToast.classList.remove("is-visible"), 2200);
+    }
+
+    function shakeEl(el) {
+      if (!el) return;
+      el.classList.remove("is-locked-shake");
+      void el.offsetWidth;
+      el.classList.add("is-locked-shake");
+    }
 
     // Build clickable bottom pager dots
     if (pagerDotsWrap) {
@@ -1080,10 +1129,13 @@
       chapters.forEach((ch, i) => {
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.className = "pager-dot" + (i === 0 ? " is-active is-visited" : "");
+        dot.className = "pager-dot" + (i === 0 ? " is-active is-visited" : " is-locked");
         dot.setAttribute("role", "tab");
-        dot.setAttribute("aria-label", `Go to chapter ${i + 1}: ${ch.dataset.chapterTitle || ""}`);
-        dot.addEventListener("click", () => goToChapter(i));
+        dot.setAttribute("aria-label", `Go to step ${i + 1}: ${ch.dataset.chapterTitle || ""}`);
+        dot.addEventListener("click", () => {
+          const ok = goToChapter(i, { unlock: false });
+          if (!ok) shakeEl(dot);
+        });
         pagerDotsWrap.appendChild(dot);
       });
     }
@@ -1094,7 +1146,7 @@
       const title = chapters[targetIdx]?.dataset.chapterTitle || "";
 
       if (navCounter) navCounter.textContent = numStr;
-      if (pagerLabel) pagerLabel.textContent = `${numStr} · ${title}`;
+      if (pagerLabel) pagerLabel.textContent = `Step ${targetIdx + 1} of ${total} · ${title}`;
       if (progressBar) progressBar.style.width = `${((targetIdx + 1) / total) * 100}%`;
       if (prevBtn) prevBtn.disabled = targetIdx === 0;
       if (nextText) nextText.textContent = NEXT_LABELS[targetIdx] || "Next";
@@ -1102,19 +1154,42 @@
 
       navLinks.forEach((link) => {
         const idx = Number(link.dataset.chapter);
+        const locked = idx > maxUnlocked;
         link.classList.toggle("is-active", idx === targetIdx);
         link.classList.toggle("is-visited", visited.has(idx));
+        link.classList.toggle("is-locked", locked);
+        link.setAttribute("aria-disabled", String(locked));
       });
 
       pagerDotsWrap?.querySelectorAll(".pager-dot").forEach((dot, i) => {
+        const locked = i > maxUnlocked;
         dot.classList.toggle("is-active", i === targetIdx);
         dot.classList.toggle("is-visited", visited.has(i));
+        dot.classList.toggle("is-locked", locked);
         dot.setAttribute("aria-selected", String(i === targetIdx));
+        dot.setAttribute("aria-disabled", String(locked));
       });
     }
 
-    function goToChapter(targetIdx, silent = false) {
-      if (!chapters.length || targetIdx < 0 || targetIdx >= chapters.length) return;
+    function goToChapter(targetIdx, { unlock = false, silent = false } = {}) {
+      if (!chapters.length || targetIdx < 0 || targetIdx >= chapters.length) return false;
+
+      if (targetIdx > maxUnlocked && !unlock) {
+        showLockToast(`Click the Next button below to unlock Step ${maxUnlocked + 2} ✨`);
+        audioManager.playPluck(0);
+        return false;
+      }
+
+      if (unlock && targetIdx > maxUnlocked) {
+        maxUnlocked = targetIdx;
+      }
+
+      // Pause Cover MP4 video if leaving Step 1
+      if (currentIdx === 0 && targetIdx !== 0) {
+        const v = document.getElementById("birthday-video-el");
+        if (v && !v.paused) v.pause();
+      }
+
       const dir = targetIdx >= currentIdx ? "enter-next" : "enter-prev";
       currentIdx = targetIdx;
       visited.add(targetIdx);
@@ -1129,9 +1204,9 @@
         }
       });
 
-      window.scrollTo({ top: 0, behavior: "auto" });
       syncUI(targetIdx);
       if (!silent) audioManager.playPluck(targetIdx);
+      return true;
     }
 
     function nudgeNext() {
@@ -1139,29 +1214,36 @@
     }
 
     function resetToFirst() {
+      maxUnlocked = 0;
       visited.clear();
       visited.add(0);
-      goToChapter(0, true);
+      goToChapter(0, { unlock: true, silent: true });
     }
 
     // Top nav pills
     navLinks.forEach((link) => {
-      link.addEventListener("click", () => goToChapter(Number(link.dataset.chapter)));
+      link.addEventListener("click", () => {
+        const ok = goToChapter(Number(link.dataset.chapter), { unlock: false });
+        if (!ok) shakeEl(link);
+      });
     });
 
     // Any inline CTA with data-go-chapter
     document.querySelectorAll("[data-go-chapter]").forEach((btn) => {
-      btn.addEventListener("click", () => goToChapter(Number(btn.dataset.goChapter)));
+      btn.addEventListener("click", () => {
+        const target = Number(btn.dataset.goChapter);
+        goToChapter(target, { unlock: target <= currentIdx + 1 });
+      });
     });
 
     // Bottom Pager Prev / Next
     prevBtn?.addEventListener("click", () => {
-      if (currentIdx > 0) goToChapter(currentIdx - 1);
+      if (currentIdx > 0) goToChapter(currentIdx - 1, { unlock: false });
     });
 
     nextBtn?.addEventListener("click", () => {
       if (currentIdx < chapters.length - 1) {
-        goToChapter(currentIdx + 1);
+        goToChapter(currentIdx + 1, { unlock: true });
       } else {
         replayIntroBtn?.click();
       }
@@ -1172,8 +1254,11 @@
       if (gate && !gate.classList.contains("is-opened")) return;
       if (lightbox?.classList.contains("is-open")) return;
       if (e.target.closest("input, textarea, video")) return;
-      if (e.key === "ArrowRight" && currentIdx < chapters.length - 1) goToChapter(currentIdx + 1);
-      else if (e.key === "ArrowLeft" && currentIdx > 0) goToChapter(currentIdx - 1);
+      if (e.key === "ArrowRight" && currentIdx < chapters.length - 1) {
+        goToChapter(currentIdx + 1, { unlock: true });
+      } else if (e.key === "ArrowLeft" && currentIdx > 0) {
+        goToChapter(currentIdx - 1, { unlock: false });
+      }
     });
 
     // Quick Celebrate button in top bar
@@ -1352,6 +1437,7 @@
     nextBtn?.addEventListener("click", advanceStep);
     skipBtn?.addEventListener("click", enterMagazine);
     replayBtn?.addEventListener("click", replayIntro);
+    document.getElementById("letter-replay-btn")?.addEventListener("click", replayIntro);
   }
 
   /* ==========================================================================
@@ -1366,6 +1452,7 @@
     const micMeterWrap = document.getElementById("mic-meter-wrap");
     const micMeterFill = document.getElementById("mic-meter-fill");
     const relightBtn = document.getElementById("relight-candles-btn");
+    const wishRelightBtn = document.getElementById("wish-relight-btn");
     const fireworksBtn = document.getElementById("wish-fireworks-btn");
     const statusEl = document.getElementById("candle-status");
     const wishCard = document.getElementById("wish-reveal-card");
@@ -1543,6 +1630,8 @@
       updateStatusAndGlow();
     });
 
+    wishRelightBtn?.addEventListener("click", () => relightBtn?.click());
+
     fireworksBtn?.addEventListener("click", () => {
       fireGrandFireworks();
       magicCanvas?.burstAtElement(fireworksBtn, 22);
@@ -1553,56 +1642,102 @@
   }
 
   /* ==========================================================================
-     FEATURE 02: PHOTO ESSAY GALLERY & LIGHTBOX
+     FEATURE 02: ZERO-SCROLL EDITORIAL PHOTO SHOWCASE & LIGHTBOX
      ========================================================================== */
-  function initMemoriesAndLightbox(audioManager) {
-    const grid = document.getElementById("polaroid-grid");
+  function initMemoriesAndLightbox(audioManager, stepper) {
+    const activeImg = document.getElementById("gallery-active-img");
+    const mediaBox = document.getElementById("gallery-media-box");
+    const figNumEl = document.getElementById("gallery-fig-num");
+    const dateEl = document.getElementById("gallery-date");
+    const captionEl = document.getElementById("gallery-caption");
+    const noteEl = document.getElementById("gallery-note");
+    const progressEl = document.getElementById("gallery-progress");
+    const thumbsEl = document.getElementById("gallery-thumbs");
+    const gPrevBtn = document.getElementById("gallery-prev-btn");
+    const gNextBtn = document.getElementById("gallery-next-btn");
+    const gNextInlineBtn = document.getElementById("gallery-next-inline-btn");
+    const openLightboxBtn = document.getElementById("gallery-open-lightbox-btn");
     const memories = Array.isArray(config.memories) ? config.memories : [];
-    if (!grid || !memories.length) return;
+    if (!thumbsEl || !memories.length) return;
 
     const failedIndexes = new Set();
-    grid.innerHTML = "";
+    const viewedSet = new Set([0]);
+    let currentGalleryIdx = 0;
+
+    thumbsEl.innerHTML = "";
+    const thumbBtns = [];
 
     memories.forEach((memory, index) => {
-      const numLabel = String(index + 1).padStart(2, "0");
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "essay-card reveal";
-      card.style.setProperty("--reveal-delay", `${(index % 3) * 0.09}s`);
-      card.setAttribute("role", "listitem");
-      card.setAttribute("aria-label", `View figure ${numLabel}: ${memory.caption}`);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gallery-thumb" + (index === 0 ? " is-active is-seen" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(index === 0));
+      btn.setAttribute("aria-label", `View photo ${index + 1}: ${memory.caption}`);
+      btn.innerHTML = `<img src="${escapeHtml(memory.src)}" alt="${escapeHtml(memory.caption)}" loading="lazy" />`;
 
-      card.innerHTML = `
-        <div class="essay-media">
-          <img
-            src="${escapeHtml(memory.src)}"
-            alt="${escapeHtml(memory.caption)}"
-            class="essay-img"
-            loading="lazy"
-          />
-          <span class="essay-view-pill" aria-hidden="true">View Frame &rarr;</span>
-        </div>
-        <div class="essay-meta-bar">
-          <span>FIG. ${numLabel}</span>
-          <span>${escapeHtml(memory.date || "")}</span>
-        </div>
-        <p class="essay-caption">${escapeHtml(memory.caption)}</p>
-      `;
-
-      const mediaBox = card.querySelector(".essay-media");
-      const img = card.querySelector("img");
+      const img = btn.querySelector("img");
       img?.addEventListener(
         "error",
         () => {
           failedIndexes.add(index);
-          if (mediaBox) mediaBox.innerHTML = createMemoryPlaceholderHTML(memory);
+          btn.innerHTML = `<span style="font-size:11px;font-weight:700;color:#8f5668;">${String(index + 1).padStart(2, "0")}</span>`;
         },
         { once: true }
       );
 
-      card.addEventListener("click", () => openLightbox(index, card));
-      grid.appendChild(card);
+      btn.addEventListener("click", () => showPhoto(index, true));
+      thumbsEl.appendChild(btn);
+      thumbBtns.push(btn);
     });
+
+    const showPhoto = (idx, playSound = true) => {
+      currentGalleryIdx = (idx + memories.length) % memories.length;
+      viewedSet.add(currentGalleryIdx);
+      const item = memories[currentGalleryIdx];
+      const numStr = String(currentGalleryIdx + 1).padStart(2, "0");
+      const totalStr = String(memories.length).padStart(2, "0");
+
+      if (activeImg) {
+        if (!prefersReducedMotion) {
+          activeImg.classList.remove("is-swapping");
+          void activeImg.offsetWidth;
+          activeImg.classList.add("is-swapping");
+        }
+        activeImg.src = item.src;
+        activeImg.alt = item.caption || "";
+      }
+
+      if (figNumEl) figNumEl.textContent = `FIG. ${numStr} / ${totalStr}`;
+      if (dateEl) dateEl.textContent = item.date || "";
+      if (captionEl) captionEl.textContent = item.caption || "";
+      if (noteEl) noteEl.textContent = item.note || "";
+      if (progressEl) progressEl.textContent = `${numStr} / ${totalStr} · ${viewedSet.size} viewed`;
+
+      thumbBtns.forEach((b, i) => {
+        b.classList.toggle("is-active", i === currentGalleryIdx);
+        b.classList.toggle("is-seen", viewedSet.has(i));
+        b.setAttribute("aria-selected", String(i === currentGalleryIdx));
+      });
+
+      if (viewedSet.size >= 4 || currentGalleryIdx === memories.length - 1) {
+        stepper?.nudgeNext();
+      }
+      if (playSound) audioManager.playPluck(currentGalleryIdx);
+    };
+
+    gPrevBtn?.addEventListener("click", () => showPhoto(currentGalleryIdx - 1, true));
+    gNextBtn?.addEventListener("click", () => showPhoto(currentGalleryIdx + 1, true));
+    gNextInlineBtn?.addEventListener("click", () => showPhoto(currentGalleryIdx + 1, true));
+
+    mediaBox?.addEventListener("click", () => openLightbox(currentGalleryIdx, mediaBox));
+    mediaBox?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(currentGalleryIdx, mediaBox);
+      }
+    });
+    openLightboxBtn?.addEventListener("click", () => openLightbox(currentGalleryIdx, openLightboxBtn));
 
     const lightbox = document.getElementById("lightbox");
     const lightboxMedia = document.getElementById("lightbox-media");
@@ -1621,6 +1756,7 @@
     const renderSlide = (idx, animateSwap = false) => {
       activeIndex = (idx + memories.length) % memories.length;
       const item = memories[activeIndex];
+      showPhoto(activeIndex, false);
 
       if (lightboxMedia) {
         if (animateSwap && !prefersReducedMotion) {
@@ -1707,6 +1843,8 @@
       const deltaX = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(deltaX) > 45) renderSlide(deltaX > 0 ? activeIndex - 1 : activeIndex + 1, true);
     }, { passive: true });
+
+    showPhoto(0, false);
   }
 
   /* ==========================================================================
@@ -1717,20 +1855,36 @@
     const drawBtn = document.getElementById("draw-wish-btn");
     const flipAllBtn = document.getElementById("flip-all-btn");
     const progressEl = document.getElementById("wishes-progress");
+    const mobilePillsWrap = document.getElementById("wishes-mobile-pills");
+    const mobilePrevBtn = document.getElementById("wish-mobile-prev");
+    const mobileNextBtn = document.getElementById("wish-mobile-next");
     const wishes = Array.isArray(config.wishes) ? config.wishes : [];
 
     if (!grid || !wishes.length) return;
 
     const cardEls = [];
+    const mobilePillEls = [];
     const seenSet = new Set();
+    let mobileActiveIdx = 0;
     let isDrawing = false;
     let celebratedAll = false;
     grid.innerHTML = "";
+    if (mobilePillsWrap) mobilePillsWrap.innerHTML = "";
+
+    const setMobileActive = (idx) => {
+      mobileActiveIdx = (idx + wishes.length) % wishes.length;
+      cardEls.forEach((c, i) => c.classList.toggle("is-mobile-active", i === mobileActiveIdx));
+      mobilePillEls.forEach((p, i) => {
+        p.classList.toggle("is-active", i === mobileActiveIdx);
+        p.classList.toggle("is-seen", seenSet.has(i));
+      });
+    };
 
     const syncProgress = () => {
       if (progressEl) {
         progressEl.textContent = `${seenSet.size} / ${wishes.length} notes uncovered`;
       }
+      mobilePillEls.forEach((p, i) => p.classList.toggle("is-seen", seenSet.has(i)));
       if (seenSet.size === wishes.length && !celebratedAll) {
         celebratedAll = true;
         fireConfetti({ particleCount: 55, spread: 80, origin: { y: 0.65 } });
@@ -1741,7 +1895,7 @@
     wishes.forEach((wish, index) => {
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "wish-card reveal";
+      card.className = "wish-card reveal" + (index === 0 ? " is-mobile-active" : "");
       card.style.setProperty("--reveal-delay", `${(index % 3) * 0.09}s`);
       card.setAttribute("aria-pressed", "false");
       card.setAttribute("aria-label", `Flip birthday note: ${wish.author}`);
@@ -1765,6 +1919,7 @@
       card.addEventListener("click", () => {
         const flipped = card.classList.toggle("is-flipped");
         card.setAttribute("aria-pressed", String(flipped));
+        setMobileActive(index);
         audioManager.playPluck(index);
         if (flipped) {
           seenSet.add(index);
@@ -1776,6 +1931,30 @@
 
       grid.appendChild(card);
       cardEls.push(card);
+
+      if (mobilePillsWrap) {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "wish-m-pill" + (index === 0 ? " is-active" : "");
+        pill.textContent = String(index + 1).padStart(2, "0");
+        pill.setAttribute("aria-label", `View note ${index + 1}`);
+        pill.addEventListener("click", () => {
+          setMobileActive(index);
+          audioManager.playPluck(index);
+        });
+        mobilePillsWrap.appendChild(pill);
+        mobilePillEls.push(pill);
+      }
+    });
+
+    mobilePrevBtn?.addEventListener("click", () => {
+      setMobileActive(mobileActiveIdx - 1);
+      audioManager.playPluck(mobileActiveIdx);
+    });
+
+    mobileNextBtn?.addEventListener("click", () => {
+      setMobileActive(mobileActiveIdx + 1);
+      audioManager.playPluck(mobileActiveIdx);
     });
 
     const syncFlipAllLabel = () => {
@@ -1797,9 +1976,11 @@
         cardEls.forEach((c) => c.classList.remove("is-shuffling"));
         chosen.classList.add("is-flipped", "is-highlighted");
         chosen.setAttribute("aria-pressed", "true");
-        chosen.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
         const chosenIdx = cardEls.indexOf(chosen);
-        if (chosenIdx >= 0) seenSet.add(chosenIdx);
+        if (chosenIdx >= 0) {
+          seenSet.add(chosenIdx);
+          setMobileActive(chosenIdx);
+        }
         magicCanvas?.burstAtElement(chosen, 20);
         audioManager.playChime();
         syncFlipAllLabel();
@@ -1852,6 +2033,7 @@
      ========================================================================== */
   function initSealedLetter(audioManager, magicCanvas) {
     const wrapper = document.getElementById("sealed-envelope");
+    const letterSection = document.getElementById("letter-section");
     const toggleEl = document.getElementById("envelope-toggle");
     const paperEl = document.getElementById("letter-paper");
     const closeBtn = document.getElementById("close-letter-btn");
@@ -1860,22 +2042,35 @@
     if (!wrapper || !toggleEl || !paperEl) return;
 
     let hasConfettiFired = false;
+    let letterTimer = null;
 
     const setLetterOpen = (open) => {
-      wrapper.classList.toggle("is-open", open);
-      toggleEl.setAttribute("aria-expanded", String(open));
-      paperEl.setAttribute("aria-hidden", String(!open));
+      if (letterTimer) {
+        clearTimeout(letterTimer);
+        letterTimer = null;
+      }
 
       if (open) {
+        wrapper.classList.add("is-open");
+        toggleEl.setAttribute("aria-expanded", "true");
+        paperEl.setAttribute("aria-hidden", "false");
         magicCanvas?.burstAtElement(toggleEl, 22);
         audioManager.playChime();
         if (!hasConfettiFired) {
           hasConfettiFired = true;
           fireConfetti({ particleCount: 70, spread: 75, origin: { y: 0.72 } });
         }
-        setTimeout(() => {
-          paperEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
-        }, 320);
+        const beat = prefersReducedMotion ? 0 : 380;
+        letterTimer = setTimeout(() => {
+          wrapper.classList.add("is-letter-ready");
+          letterSection?.classList.add("is-letter-open");
+        }, beat);
+      } else {
+        wrapper.classList.remove("is-letter-ready");
+        letterSection?.classList.remove("is-letter-open");
+        wrapper.classList.remove("is-open");
+        toggleEl.setAttribute("aria-expanded", "false");
+        paperEl.setAttribute("aria-hidden", "true");
       }
     };
 
@@ -1987,10 +2182,8 @@
     const heroCard = document.getElementById("hero-frame-card");
     if (heroCard) bindTilt(heroCard, 6);
 
-    const gateCard = document.querySelector(".gate-issue-card");
-    if (gateCard) bindTilt(gateCard, 4);
-
-    document.querySelectorAll(".essay-card").forEach((card) => bindTilt(card, 7));
+    const galleryCard = document.getElementById("gallery-featured-card");
+    if (galleryCard) bindTilt(galleryCard, 4);
 
     // Subtle magnetic hover on burgundy primary buttons
     document.querySelectorAll(".btn-burgundy").forEach((btn) => {
@@ -2004,28 +2197,6 @@
         btn.style.transform = "";
       });
     });
-
-    // Subtle scroll parallax on floating editorial ornaments
-    const floats = Array.from(document.querySelectorAll(".editorial-floats .ef"));
-    if (floats.length) {
-      let ticking = false;
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            const y = window.scrollY;
-            floats.forEach((el) => {
-              const speed = parseFloat(el.dataset.speed || "0.06");
-              el.style.marginTop = `${y * speed}px`;
-            });
-            ticking = false;
-          });
-        },
-        { passive: true }
-      );
-    }
   }
 
   /* ==========================================================================
@@ -2040,7 +2211,7 @@
 
     initCoverFilm(audioManager);
     const stepper = initChapterStepper(audioManager, magicCanvas);
-    initMemoriesAndLightbox(audioManager);
+    initMemoriesAndLightbox(audioManager, stepper);
     initWishesBoard(audioManager, magicCanvas, stepper);
     initInteractiveCake(audioManager, magicCanvas, stepper);
     initSealedLetter(audioManager, magicCanvas);
