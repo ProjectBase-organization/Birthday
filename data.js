@@ -15,13 +15,67 @@ window.BIRTHDAY_CONFIG = {
   editionLabel: "BIRTHDAY EDITION",
   khmerGreeting: "រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត",
 
-  // 2. Intro Gate (Special Edition Cover Curtain)
+  // 2. Intro Gate (Classic 6-Step Lights-On Sequence -> Luxury Magazine Reveal)
   intro: {
     eyebrow: "ISSUE NO. 01 • SPECIAL DAY",
     masthead: "HER CELEBRATION",
     title: "A Special Birthday Edition",
-    subtitle: "Turn your sound on and break the burgundy seal to open your personal birthday issue.",
+    subtitle: "Turn your sound on and follow each step to open your personal birthday issue.",
     buttonText: "Open Special Edition"
+  },
+  introSequence: {
+    skipText: "Skip to Magazine →",
+    steps: [
+      {
+        eyebrow: "PROLOGUE • BEFORE WE BEGIN",
+        title: "It's a Little Dark in Here…",
+        khmer: "ទីនេះរាងងងឹតបន្តិច…",
+        subtitle: "Tap the glowing switch below to light up your birthday evening.",
+        buttonText: "Turn On Lights 💡"
+      },
+      {
+        eyebrow: "STEP 01 • LET THERE BE LIGHT",
+        title: "Now Let's Add Some Music",
+        khmer: "បើកភ្លើងហើយ — ដាក់ភ្លេងតិចណា",
+        subtitle: "Press play to start your birthday music box melody.",
+        buttonText: "Play Birthday Music ♪"
+      },
+      {
+        eyebrow: "STEP 02 • MELODY PLAYING",
+        title: "Let's Dress Up the Room",
+        khmer: "តោះតុបតែងបន្ទប់ឲ្យស្អាត",
+        subtitle: "Drop the special edition birthday banner and golden garlands.",
+        buttonText: "Decorate the Room 🎀"
+      },
+      {
+        eyebrow: "STEP 03 • DECORATED",
+        title: "Release the Balloons",
+        khmer: "បង្ហោះប៉េងប៉ោងឡើងលើ",
+        subtitle: "Send blush, rose, and champagne balloons floating into the air.",
+        buttonText: "Fly the Balloons 🎈"
+      },
+      {
+        eyebrow: "STEP 04 • UP IN THE AIR",
+        title: "Time for the Sweetest Part",
+        khmer: "ដល់ពេលនំខេកពិសេសហើយ",
+        subtitle: "Bring out your handcrafted patisserie birthday cake.",
+        buttonText: "Bring Out the Cake 🎂"
+      },
+      {
+        eyebrow: "STEP 05 • MAKE IT GLOW",
+        title: "Light Your Birthday Candles",
+        khmer: "អុជទៀនថ្ងៃកំណើតណា",
+        subtitle: "Spark the golden flames and get ready for your special edition.",
+        buttonText: "Light the Candles ✨"
+      },
+      {
+        eyebrow: "STEP 06 • HAPPY BIRTHDAY",
+        title: "Happy Birthday, Sophia!",
+        khmer: "រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត",
+        subtitle: "Your personal Luxury Magazine Birthday Edition is ready inside.",
+        buttonText: "Open Your Special Edition →"
+      }
+    ]
   },
 
   // 3. Cover Spread & 9:16 Vertical Birthday Film

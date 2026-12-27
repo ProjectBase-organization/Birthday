@@ -67,6 +67,9 @@
       this.ctx = canvasEl ? canvasEl.getContext("2d") : null;
       this.petals = [];
       this.sparkles = [];
+      this.balloons = [];
+      this.hearts = [];
+      this.balloonLoop = false;
       this.running = false;
       this.rafId = null;
       this.lastTrailTime = 0;
@@ -169,6 +172,102 @@
       this.spawnSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, count, true);
     }
 
+    spawnBalloons(count = 14, loop = true) {
+      if (prefersReducedMotion) return;
+      this.balloonLoop = loop;
+      const palette = ["#e88dab", "#d4a152", "#f6bfd3", "#a93f60", "#f2d6c3", "#c9869b"];
+      for (let i = 0; i < count; i++) {
+        this.balloons.push({
+          x: 28 + Math.random() * Math.max(60, this.width - 56),
+          y: this.height + 36 + Math.random() * 240,
+          vy: 0.9 + Math.random() * 0.95,
+          r: 18 + Math.random() * 11,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.016 + Math.random() * 0.018,
+          color: palette[i % palette.length]
+        });
+      }
+    }
+
+    stopBalloonLoop() {
+      this.balloonLoop = false;
+    }
+
+    clearBalloons() {
+      this.balloonLoop = false;
+      this.balloons = [];
+    }
+
+    spawnHearts(x, y, count = 10) {
+      if (!this.ctx || prefersReducedMotion) return;
+      const palette = ["#a93f60", "#e26d8d", "#c9869b", "#f2a4b9", "#d4a152"];
+      for (let i = 0; i < count; i++) {
+        if (this.hearts.length > 80) this.hearts.shift();
+        this.hearts.push({
+          x: x + (Math.random() - 0.5) * 32,
+          y: y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -1.6 - Math.random() * 2.1,
+          size: 7 + Math.random() * 7,
+          life: 1,
+          decay: 0.013 + Math.random() * 0.01,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    drawBalloon(ctx, b) {
+      const bx = b.x + Math.sin(b.swayPhase) * 14;
+      ctx.save();
+      // Curly swaying string
+      ctx.strokeStyle = "rgba(143, 86, 104, 0.36)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(bx, b.y + b.r * 1.15);
+      ctx.bezierCurveTo(
+        bx + Math.sin(b.swayPhase) * 10, b.y + b.r * 1.8,
+        bx - Math.sin(b.swayPhase) * 10, b.y + b.r * 2.5,
+        bx + Math.cos(b.swayPhase) * 6, b.y + b.r * 3.1
+      );
+      ctx.stroke();
+
+      // Glossy balloon body
+      ctx.globalAlpha = 0.88;
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.ellipse(bx, b.y, b.r * 0.86, b.r * 1.12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Knot
+      ctx.beginPath();
+      ctx.moveTo(bx - 3, b.y + b.r * 1.1);
+      ctx.lineTo(bx + 3, b.y + b.r * 1.1);
+      ctx.lineTo(bx, b.y + b.r * 1.22);
+      ctx.closePath();
+      ctx.fill();
+
+      // Specular highlight
+      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.beginPath();
+      ctx.ellipse(bx - b.r * 0.28, b.y - b.r * 0.36, b.r * 0.2, b.r * 0.36, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    drawHeart(ctx, h) {
+      ctx.save();
+      ctx.translate(h.x, h.y);
+      ctx.globalAlpha = Math.max(0, h.life);
+      ctx.fillStyle = h.color;
+      const s = h.size;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.32);
+      ctx.bezierCurveTo(-s, -s * 0.38, -s * 0.6, -s, 0, -s * 0.32);
+      ctx.bezierCurveTo(s * 0.6, -s, s, -s * 0.38, 0, s * 0.32);
+      ctx.fill();
+      ctx.restore();
+    }
+
     drawPetal(ctx, p) {
       ctx.save();
       ctx.translate(p.x, p.y);
@@ -239,6 +338,34 @@
           continue;
         }
         this.drawStar(ctx, s.x, s.y, s.size * s.life, s.rotation, s.color, s.life * 0.88);
+      }
+
+      for (let i = this.balloons.length - 1; i >= 0; i--) {
+        const b = this.balloons[i];
+        b.y -= b.vy;
+        b.swayPhase += b.swaySpeed;
+        if (b.y < -b.r * 3.6) {
+          if (this.balloonLoop) {
+            b.y = this.height + 40 + Math.random() * 80;
+            b.x = 28 + Math.random() * Math.max(60, this.width - 56);
+          } else {
+            this.balloons.splice(i, 1);
+            continue;
+          }
+        }
+        this.drawBalloon(ctx, b);
+      }
+
+      for (let i = this.hearts.length - 1; i >= 0; i--) {
+        const h = this.hearts[i];
+        h.x += h.vx;
+        h.y += h.vy;
+        h.life -= h.decay;
+        if (h.life <= 0) {
+          this.hearts.splice(i, 1);
+          continue;
+        }
+        this.drawHeart(ctx, h);
       }
 
       this.rafId = requestAnimationFrame(() => this.tick());
@@ -920,75 +1047,228 @@
   }
 
   /* ==========================================================================
-     STICKY NAV & SCROLL PROGRESS
+     STEP-BY-STEP 5-CHAPTER MAGAZINE CONTROLLER (ZERO MULTI-SECTION SCROLL)
      ========================================================================== */
-  function initNavigation(magicCanvas, audioManager) {
+  function initChapterStepper(audioManager, magicCanvas) {
+    const chapters = Array.from(document.querySelectorAll("#magazine-deck .chapter-slide"));
+    const navLinks = Array.from(document.querySelectorAll("#floating-nav .nav-link[data-chapter]"));
+    const navCounter = document.getElementById("nav-step-counter");
     const progressBar = document.getElementById("scroll-progress-bar");
-    const floatingNav = document.getElementById("floating-nav");
-    const navLinks = Array.from(document.querySelectorAll(".floating-nav .nav-link"));
-    const sectionIds = ["hero", "cake-section", "memories-section", "wishes-section", "letter-section"];
-    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const prevBtn = document.getElementById("chapter-prev-btn");
+    const nextBtn = document.getElementById("chapter-next-btn");
+    const nextText = document.getElementById("pager-next-text");
+    const pagerDotsWrap = document.getElementById("pager-dots");
+    const pagerLabel = document.getElementById("pager-label");
+    const gate = document.getElementById("surprise-gate");
+    const lightbox = document.getElementById("lightbox");
+    const replayIntroBtn = document.getElementById("nav-replay-intro-btn");
 
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progressBar) {
-        progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
-      }
+    const NEXT_LABELS = [
+      "Next: Make a Wish",
+      "Next: Photo Essay",
+      "Next: Notes & Wishes",
+      "Final: Closing Letter",
+      "Replay From Lights-On"
+    ];
 
-      // Show sticky editorial pill bar once user scrolls past the Masthead
-      if (floatingNav && !floatingNav.classList.contains("hidden")) {
-        floatingNav.classList.toggle("is-scrolled", scrollTop > 180);
-      }
+    let currentIdx = 0;
+    const visited = new Set([0]);
 
-      let currentId = "hero";
-      const offset = window.innerHeight * 0.38;
-      for (const sec of sections) {
-        if (sec.offsetTop - offset <= scrollTop) currentId = sec.id;
-      }
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.dataset.section === currentId);
+    // Build clickable bottom pager dots
+    if (pagerDotsWrap) {
+      pagerDotsWrap.innerHTML = "";
+      chapters.forEach((ch, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "pager-dot" + (i === 0 ? " is-active is-visited" : "");
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Go to chapter ${i + 1}: ${ch.dataset.chapterTitle || ""}`);
+        dot.addEventListener("click", () => goToChapter(i));
+        pagerDotsWrap.appendChild(dot);
       });
-    };
+    }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    function syncUI(targetIdx) {
+      const total = chapters.length || 5;
+      const numStr = `${String(targetIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      const title = chapters[targetIdx]?.dataset.chapterTitle || "";
 
+      if (navCounter) navCounter.textContent = numStr;
+      if (pagerLabel) pagerLabel.textContent = `${numStr} · ${title}`;
+      if (progressBar) progressBar.style.width = `${((targetIdx + 1) / total) * 100}%`;
+      if (prevBtn) prevBtn.disabled = targetIdx === 0;
+      if (nextText) nextText.textContent = NEXT_LABELS[targetIdx] || "Next";
+      nextBtn?.classList.remove("is-nudged");
+
+      navLinks.forEach((link) => {
+        const idx = Number(link.dataset.chapter);
+        link.classList.toggle("is-active", idx === targetIdx);
+        link.classList.toggle("is-visited", visited.has(idx));
+      });
+
+      pagerDotsWrap?.querySelectorAll(".pager-dot").forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === targetIdx);
+        dot.classList.toggle("is-visited", visited.has(i));
+        dot.setAttribute("aria-selected", String(i === targetIdx));
+      });
+    }
+
+    function goToChapter(targetIdx, silent = false) {
+      if (!chapters.length || targetIdx < 0 || targetIdx >= chapters.length) return;
+      const dir = targetIdx >= currentIdx ? "enter-next" : "enter-prev";
+      currentIdx = targetIdx;
+      visited.add(targetIdx);
+
+      chapters.forEach((ch, i) => {
+        ch.classList.remove("is-active", "enter-next", "enter-prev");
+        if (i === targetIdx) {
+          ch.classList.add("is-active", "is-in-view");
+          void ch.offsetWidth;
+          ch.classList.add(dir);
+          ch.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+      syncUI(targetIdx);
+      if (!silent) audioManager.playPluck(targetIdx);
+    }
+
+    function nudgeNext() {
+      nextBtn?.classList.add("is-nudged");
+    }
+
+    function resetToFirst() {
+      visited.clear();
+      visited.add(0);
+      goToChapter(0, true);
+    }
+
+    // Top nav pills
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => goToChapter(Number(link.dataset.chapter)));
+    });
+
+    // Any inline CTA with data-go-chapter
+    document.querySelectorAll("[data-go-chapter]").forEach((btn) => {
+      btn.addEventListener("click", () => goToChapter(Number(btn.dataset.goChapter)));
+    });
+
+    // Bottom Pager Prev / Next
+    prevBtn?.addEventListener("click", () => {
+      if (currentIdx > 0) goToChapter(currentIdx - 1);
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      if (currentIdx < chapters.length - 1) {
+        goToChapter(currentIdx + 1);
+      } else {
+        replayIntroBtn?.click();
+      }
+    });
+
+    // Keyboard navigation when inside the magazine
+    document.addEventListener("keydown", (e) => {
+      if (gate && !gate.classList.contains("is-opened")) return;
+      if (lightbox?.classList.contains("is-open")) return;
+      if (e.target.closest("input, textarea, video")) return;
+      if (e.key === "ArrowRight" && currentIdx < chapters.length - 1) goToChapter(currentIdx + 1);
+      else if (e.key === "ArrowLeft" && currentIdx > 0) goToChapter(currentIdx - 1);
+    });
+
+    // Quick Celebrate button in top bar
     const confettiBtn = document.getElementById("nav-confetti-btn");
     confettiBtn?.addEventListener("click", () => {
       fireCelebrationBurst();
       magicCanvas?.burstAtElement(confettiBtn, 20);
       audioManager.playChime();
     });
+
+    syncUI(0);
+    return { goToChapter, nudgeNext, resetToFirst };
   }
 
   /* ==========================================================================
-     SPECIAL EDITION COVER CURTAIN GATE
+     CLASSIC 6-STEP "LIGHTS-ON" INTRO -> LUXURY MAGAZINE REVEAL
      ========================================================================== */
-  function initSurpriseGate(audioManager, magicCanvas, revealObserver) {
+  function initLightsOnSequence(audioManager, magicCanvas, revealObserver, stepper) {
     const gate = document.getElementById("surprise-gate");
+    const stage = document.getElementById("intro-stage");
+    const bulbs = Array.from(document.querySelectorAll("#intro-bulbs .fairy-bulb"));
+    const banner = document.getElementById("intro-banner");
+    const dots = Array.from(document.querySelectorAll("#intro-step-dots .step-dot"));
+    const candles = Array.from(document.querySelectorAll("#intro-cake-wrap .intro-candle"));
+    const eyebrowEl = document.getElementById("intro-eyebrow");
+    const titleEl = document.getElementById("intro-title");
+    const khmerEl = document.getElementById("intro-khmer");
+    const subEl = document.getElementById("intro-subtitle");
+    const nextBtn = document.getElementById("intro-next-btn");
+    const nextText = document.getElementById("intro-next-text");
+    const skipBtn = document.getElementById("intro-skip-btn");
+    const replayBtn = document.getElementById("nav-replay-intro-btn");
     const mainContent = document.getElementById("main-content");
     const floatingNav = document.getElementById("floating-nav");
-    const sealBtn = document.getElementById("gift-box-trigger");
-    const ctaBtn = document.getElementById("open-surprise-btn");
-    let opened = false;
+    const chapterPager = document.getElementById("chapter-pager");
 
-    const openSurprise = () => {
-      if (opened) return;
-      opened = true;
+    const recipient = config.recipientName || "Sophia";
+    const fallbackSteps = [
+      { eyebrow: "PROLOGUE • BEFORE WE BEGIN", title: "It's a Little Dark in Here…", khmer: "ទីនេះរាងងងឹតបន្តិច…", subtitle: "Tap the glowing switch below to light up your birthday evening.", buttonText: "Turn On Lights 💡" },
+      { eyebrow: "STEP 01 • LET THERE BE LIGHT", title: "Now Let's Add Some Music", khmer: "បើកភ្លើងហើយ — ដាក់ភ្លេងតិចណា", subtitle: "Press play to start your birthday music box melody.", buttonText: "Play Birthday Music ♪" },
+      { eyebrow: "STEP 02 • MELODY PLAYING", title: "Let's Dress Up the Room", khmer: "តោះតុបតែងបន្ទប់ឲ្យស្អាត", subtitle: "Drop the special edition birthday banner and golden garlands.", buttonText: "Decorate the Room 🎀" },
+      { eyebrow: "STEP 03 • DECORATED", title: "Release the Balloons", khmer: "បង្ហោះប៉េងប៉ោងឡើងលើ", subtitle: "Send blush, rose, and champagne balloons floating into the air.", buttonText: "Fly the Balloons 🎈" },
+      { eyebrow: "STEP 04 • UP IN THE AIR", title: "Time for the Sweetest Part", khmer: "ដល់ពេលនំខេកពិសេសហើយ", subtitle: "Bring out your handcrafted patisserie birthday cake.", buttonText: "Bring Out the Cake 🎂" },
+      { eyebrow: "STEP 05 • MAKE IT GLOW", title: "Light Your Birthday Candles", khmer: "អុជទៀនថ្ងៃកំណើតណា", subtitle: "Spark the golden flames and get ready for your special edition.", buttonText: "Light the Candles ✨" },
+      { eyebrow: "STEP 06 • HAPPY BIRTHDAY", title: `Happy Birthday, ${recipient}!`, khmer: config.khmerGreeting || "រីករាយថ្ងៃកំណើតណា!", subtitle: "Your personal Luxury Magazine Birthday Edition is ready inside.", buttonText: "Open Your Special Edition →" }
+    ];
 
-      audioManager.startFromGesture();
-      gate?.classList.add("is-opening");
-      magicCanvas?.burstAtElement(sealBtn, 28);
+    const steps = Array.isArray(config.introSequence?.steps) && config.introSequence.steps.length === 7
+      ? config.introSequence.steps.map((s, i) => (i === 6 ? { ...s, title: `Happy Birthday, ${recipient}!` } : s))
+      : fallbackSteps;
+
+    if (skipBtn && config.introSequence?.skipText) {
+      skipBtn.textContent = config.introSequence.skipText;
+    }
+
+    let currentStep = 0;
+    let isOpeningMagazine = false;
+
+    const swapCopy = (s) => {
+      if (eyebrowEl) eyebrowEl.textContent = s.eyebrow;
+      if (titleEl) {
+        titleEl.textContent = s.title;
+        titleEl.classList.remove("intro-text-swap");
+        void titleEl.offsetWidth;
+        titleEl.classList.add("intro-text-swap");
+      }
+      if (khmerEl) khmerEl.textContent = s.khmer || "";
+      if (subEl) subEl.textContent = s.subtitle || "";
+      if (nextText) nextText.textContent = s.buttonText;
+
+      dots.forEach((d, idx) => {
+        d.classList.toggle("is-done", idx < currentStep);
+        d.classList.toggle("is-current", idx === Math.min(currentStep, dots.length - 1));
+      });
+    };
+
+    const enterMagazine = () => {
+      if (isOpeningMagazine) return;
+      isOpeningMagazine = true;
+
+      if (!audioManager.hasStarted) audioManager.startFromGesture();
+      magicCanvas?.stopBalloonLoop();
+      magicCanvas?.burstAtElement(nextBtn, 32);
       fireCelebrationBurst();
+      gate?.classList.add("is-opening");
 
-      const delay = prefersReducedMotion ? 0 : 400;
+      const delay = prefersReducedMotion ? 0 : 420;
       setTimeout(() => {
         gate?.classList.add("is-opened");
         document.body.classList.remove("gate-locked");
         mainContent?.classList.add("is-revealed");
         mainContent?.setAttribute("aria-hidden", "false");
         floatingNav?.classList.remove("hidden");
+        chapterPager?.classList.remove("hidden");
+        stepper?.resetToFirst();
 
         document.querySelectorAll("#hero .reveal").forEach((el) => el.classList.add("is-visible"));
         revealObserver?.refresh();
@@ -997,19 +1277,94 @@
       }, delay);
     };
 
-    sealBtn?.addEventListener("click", openSurprise);
-    ctaBtn?.addEventListener("click", openSurprise);
+    const advanceStep = () => {
+      if (isOpeningMagazine) return;
+      if (currentStep >= 6) {
+        enterMagazine();
+        return;
+      }
+
+      currentStep++;
+      if (stage) stage.dataset.step = String(currentStep);
+      swapCopy(steps[currentStep]);
+
+      if (currentStep === 1) {
+        // Turn on fairy bulbs sequentially
+        bulbs.forEach((b, idx) => {
+          setTimeout(() => {
+            b.classList.add("is-lit");
+            audioManager.playPluck(idx);
+          }, prefersReducedMotion ? 0 : idx * 65);
+        });
+      } else if (currentStep === 2) {
+        // Start birthday music!
+        audioManager.startFromGesture();
+        magicCanvas?.burstAtElement(nextBtn, 16);
+      } else if (currentStep === 3) {
+        // Drop the birthday bunting banner
+        banner?.classList.add("is-dropped");
+        magicCanvas?.burstAtElement(banner, 20);
+        audioManager.playPluck(4);
+      } else if (currentStep === 4) {
+        // Fly glossy balloons across the canvas
+        magicCanvas?.spawnBalloons(14, true);
+        audioManager.playChime();
+      } else if (currentStep === 5) {
+        // Cake rises up
+        magicCanvas?.burstAtElement(nextBtn, 16);
+        audioManager.playPluck(2);
+      } else if (currentStep === 6) {
+        // Light the 3 birthday candles + confetti celebration!
+        candles.forEach((c, idx) => {
+          setTimeout(() => {
+            c.classList.add("is-lit");
+            audioManager.playPluck(idx + 2);
+          }, prefersReducedMotion ? 0 : idx * 140);
+        });
+        setTimeout(() => {
+          fireCelebrationBurst();
+          audioManager.playChime();
+        }, prefersReducedMotion ? 0 : 280);
+      }
+    };
+
+    const replayIntro = () => {
+      isOpeningMagazine = false;
+      currentStep = 0;
+      window.scrollTo({ top: 0, behavior: "auto" });
+
+      magicCanvas?.clearBalloons();
+      bulbs.forEach((b) => b.classList.remove("is-lit"));
+      banner?.classList.remove("is-dropped");
+      candles.forEach((c) => c.classList.remove("is-lit"));
+
+      if (stage) stage.dataset.step = "0";
+      swapCopy(steps[0]);
+
+      gate?.setAttribute("aria-hidden", "false");
+      gate?.classList.remove("is-opening", "is-opened");
+      document.body.classList.add("gate-locked");
+      floatingNav?.classList.add("hidden");
+      chapterPager?.classList.add("hidden");
+    };
+
+    swapCopy(steps[0]);
+    nextBtn?.addEventListener("click", advanceStep);
+    skipBtn?.addEventListener("click", enterMagazine);
+    replayBtn?.addEventListener("click", replayIntro);
   }
 
   /* ==========================================================================
      FEATURE 01: INTERACTIVE BIRTHDAY CAKE (TAP, SWEEP & MIC BLOW)
      ========================================================================== */
-  function initInteractiveCake(audioManager, magicCanvas) {
+  function initInteractiveCake(audioManager, magicCanvas, stepper) {
     const cakeStage = document.getElementById("cake-stage");
     const candles = Array.from(document.querySelectorAll("#cake-candles-group .candle"));
     const blowAllBtn = document.getElementById("blow-candles-btn");
     const micBtn = document.getElementById("mic-blow-btn");
     const micBtnText = document.getElementById("mic-blow-text");
+    const micMeterWrap = document.getElementById("mic-meter-wrap");
+    const micMeterFill = document.getElementById("mic-meter-fill");
     const relightBtn = document.getElementById("relight-candles-btn");
     const fireworksBtn = document.getElementById("wish-fireworks-btn");
     const statusEl = document.getElementById("candle-status");
@@ -1034,6 +1389,8 @@
         micCtx = null;
       }
       micBtn?.classList.remove("is-listening");
+      micMeterWrap?.classList.add("hidden");
+      if (micMeterFill) micMeterFill.style.width = "0%";
       if (micBtnText) micBtnText.textContent = config.cake?.micButtonText || "Blow Into Mic";
     };
 
@@ -1063,6 +1420,7 @@
 
       fireCelebrationBurst();
       audioManager.playChime();
+      stepper?.nudgeNext();
     };
 
     const extinguishCandle = (candleEl, playWhoosh = true) => {
@@ -1134,6 +1492,7 @@
 
         const data = new Uint8Array(analyser.frequencyBinCount);
         micBtn.classList.add("is-listening");
+        micMeterWrap?.classList.remove("hidden");
         if (micBtnText) micBtnText.textContent = "Listening… Blow Now!";
         statusEl.textContent = "Blow gently toward your microphone to put out the flames";
 
@@ -1143,6 +1502,10 @@
           let sum = 0;
           for (let i = 2; i < 42; i++) sum += data[i];
           const avg = sum / 40;
+
+          if (micMeterFill) {
+            micMeterFill.style.width = `${Math.min(100, Math.round((avg / 68) * 100))}%`;
+          }
 
           if (avg > 58) {
             consecutiveHits++;
@@ -1217,6 +1580,7 @@
             class="essay-img"
             loading="lazy"
           />
+          <span class="essay-view-pill" aria-hidden="true">View Frame &rarr;</span>
         </div>
         <div class="essay-meta-bar">
           <span>FIG. ${numLabel}</span>
@@ -1245,6 +1609,7 @@
     const lightboxCaption = document.getElementById("lightbox-caption");
     const lightboxDate = document.getElementById("lightbox-date");
     const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxDots = document.getElementById("lightbox-dots");
     const closeBtn = document.getElementById("lightbox-close");
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
@@ -1288,7 +1653,24 @@
       if (lightboxCounter) {
         lightboxCounter.textContent = `FIG. ${String(activeIndex + 1).padStart(2, "0")} / ${String(memories.length).padStart(2, "0")}`;
       }
+      if (lightboxDots) {
+        lightboxDots.querySelectorAll(".lightbox-dot").forEach((d, i) => {
+          d.classList.toggle("is-active", i === activeIndex);
+        });
+      }
     };
+
+    if (lightboxDots) {
+      lightboxDots.innerHTML = "";
+      memories.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "lightbox-dot" + (i === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", `Jump to photo ${i + 1}`);
+        dot.addEventListener("click", () => renderSlide(i, true));
+        lightboxDots.appendChild(dot);
+      });
+    }
 
     const openLightbox = (index, triggerEl) => {
       lastTriggerEl = triggerEl || null;
@@ -1330,17 +1712,31 @@
   /* ==========================================================================
      FEATURE 03: ARCHIVAL NOTES & WISHES (3D FLIP)
      ========================================================================== */
-  function initWishesBoard(audioManager, magicCanvas) {
+  function initWishesBoard(audioManager, magicCanvas, stepper) {
     const grid = document.getElementById("wishes-grid");
     const drawBtn = document.getElementById("draw-wish-btn");
     const flipAllBtn = document.getElementById("flip-all-btn");
+    const progressEl = document.getElementById("wishes-progress");
     const wishes = Array.isArray(config.wishes) ? config.wishes : [];
 
     if (!grid || !wishes.length) return;
 
     const cardEls = [];
+    const seenSet = new Set();
     let isDrawing = false;
+    let celebratedAll = false;
     grid.innerHTML = "";
+
+    const syncProgress = () => {
+      if (progressEl) {
+        progressEl.textContent = `${seenSet.size} / ${wishes.length} notes uncovered`;
+      }
+      if (seenSet.size === wishes.length && !celebratedAll) {
+        celebratedAll = true;
+        fireConfetti({ particleCount: 55, spread: 80, origin: { y: 0.65 } });
+        stepper?.nudgeNext();
+      }
+    };
 
     wishes.forEach((wish, index) => {
       const card = document.createElement("button");
@@ -1370,8 +1766,12 @@
         const flipped = card.classList.toggle("is-flipped");
         card.setAttribute("aria-pressed", String(flipped));
         audioManager.playPluck(index);
-        if (flipped) magicCanvas?.burstAtElement(card, 12);
+        if (flipped) {
+          seenSet.add(index);
+          magicCanvas?.burstAtElement(card, 12);
+        }
         syncFlipAllLabel();
+        syncProgress();
       });
 
       grid.appendChild(card);
@@ -1398,9 +1798,12 @@
         chosen.classList.add("is-flipped", "is-highlighted");
         chosen.setAttribute("aria-pressed", "true");
         chosen.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+        const chosenIdx = cardEls.indexOf(chosen);
+        if (chosenIdx >= 0) seenSet.add(chosenIdx);
         magicCanvas?.burstAtElement(chosen, 20);
         audioManager.playChime();
         syncFlipAllLabel();
+        syncProgress();
         setTimeout(() => chosen.classList.remove("is-highlighted"), 1800);
         isDrawing = false;
       };
@@ -1429,11 +1832,19 @@
         setTimeout(() => {
           c.classList.toggle("is-flipped", shouldOpen);
           c.setAttribute("aria-pressed", String(shouldOpen));
-          if (shouldOpen) audioManager.playPluck(idx);
+          if (shouldOpen) {
+            seenSet.add(idx);
+            audioManager.playPluck(idx);
+          }
         }, prefersReducedMotion ? 0 : idx * 75);
       });
-      setTimeout(syncFlipAllLabel, prefersReducedMotion ? 0 : cardEls.length * 75 + 25);
+      setTimeout(() => {
+        syncFlipAllLabel();
+        syncProgress();
+      }, prefersReducedMotion ? 0 : cardEls.length * 75 + 25);
     });
+
+    syncProgress();
   }
 
   /* ==========================================================================
@@ -1485,7 +1896,9 @@
 
     cheerBtn?.addEventListener("click", () => {
       fireGrandFireworks();
-      magicCanvas?.burstAtElement(cheerBtn, 24);
+      magicCanvas?.spawnBalloons(10, false);
+      const r = cheerBtn.getBoundingClientRect();
+      magicCanvas?.spawnHearts(r.left + r.width / 2, r.top, 14);
       audioManager.playChime();
     });
   }
@@ -1626,14 +2039,27 @@
     const audioManager = new BirthdayAudioManager(audioEl, config.audio);
 
     initCoverFilm(audioManager);
-    initNavigation(magicCanvas, audioManager);
+    const stepper = initChapterStepper(audioManager, magicCanvas);
     initMemoriesAndLightbox(audioManager);
-    initWishesBoard(audioManager, magicCanvas);
-    initInteractiveCake(audioManager, magicCanvas);
+    initWishesBoard(audioManager, magicCanvas, stepper);
+    initInteractiveCake(audioManager, magicCanvas, stepper);
     initSealedLetter(audioManager, magicCanvas);
     initKineticPolish();
 
+    // Interactive Cover "Send Love" floating heart counter
+    const loveBtn = document.getElementById("cover-love-btn");
+    const loveCountEl = document.getElementById("cover-love-count");
+    let loveCount = 0;
+    loveBtn?.addEventListener("click", () => {
+      loveCount++;
+      if (loveCountEl) loveCountEl.textContent = `${loveCount} ${loveCount === 1 ? "Heart" : "Hearts"} Sent`;
+      const rect = loveBtn.getBoundingClientRect();
+      magicCanvas?.spawnHearts(rect.left + rect.width / 2, rect.top, 10);
+      audioManager.playPluck(loveCount % 6);
+      if (loveCount % 5 === 0) fireConfetti({ particleCount: 50, spread: 70, origin: { y: 0.55 } });
+    });
+
     const revealObserver = initScrollReveals();
-    initSurpriseGate(audioManager, magicCanvas, revealObserver);
+    initLightsOnSequence(audioManager, magicCanvas, revealObserver, stepper);
   });
 })();

@@ -26,72 +26,177 @@
   <canvas id="magic-canvas" class="magic-canvas" aria-hidden="true"></canvas>
 
   <!-- ========================================================================
-       COVER CURTAIN: SPECIAL EDITION SEALED INVITATION
+       PROLOGUE: CLASSIC 6-STEP "LIGHTS-ON" INTRO -> LUXURY MAGAZINE REVEAL
        ======================================================================== -->
-  <div id="surprise-gate" class="surprise-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate-ambient-glow" aria-hidden="true"></div>
-    <div class="gate-sparkles" aria-hidden="true">
-      <span class="gs1">✦</span>
-      <span class="gs2">✧</span>
-      <span class="gs3">✿</span>
-      <span class="gs4">✦</span>
-      <span class="gs5">✧</span>
-      <span class="gs6">♥</span>
-    </div>
+  <div id="surprise-gate" class="surprise-gate" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
     <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
 
-    <div class="gate-issue-card">
-      <div class="gate-masthead-row">
-        <span id="gate-eyebrow" class="gate-meta">ISSUE NO. 01 • SPECIAL DAY</span>
-        <span id="gate-date" class="gate-meta">DECEMBER 17, 2026</span>
+    <div id="intro-stage" class="intro-stage" data-step="0">
+      <!-- Curved Overhead String of 9 Hanging Fairy Bulbs -->
+      <div id="intro-bulbs" class="intro-bulbs" aria-hidden="true">
+        <span class="fairy-bulb fb-gold" style="--b-idx:0;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-rose" style="--b-idx:1;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-blush" style="--b-idx:2;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-ivory" style="--b-idx:3;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-gold" style="--b-idx:4;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-rose" style="--b-idx:5;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-blush" style="--b-idx:6;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-ivory" style="--b-idx:7;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
+        <span class="fairy-bulb fb-gold" style="--b-idx:8;"><span class="bulb-cap"></span><span class="bulb-glass"></span></span>
       </div>
 
-      <p id="gate-masthead" class="gate-masthead-logo">HER CELEBRATION</p>
+      <!-- Dropping Editorial Bunting Banner (Step 3) -->
+      <div id="intro-banner" class="intro-banner" aria-hidden="true">
+        <div class="banner-row">
+          <span class="bunting-flag bf-burgundy">H</span>
+          <span class="bunting-flag bf-ivory">A</span>
+          <span class="bunting-flag bf-rose">P</span>
+          <span class="bunting-flag bf-linen">P</span>
+          <span class="bunting-flag bf-burgundy">Y</span>
+          <span class="bunting-gap"></span>
+          <span class="bunting-flag bf-rose">B</span>
+          <span class="bunting-flag bf-ivory">I</span>
+          <span class="bunting-flag bf-burgundy">R</span>
+          <span class="bunting-flag bf-linen">T</span>
+          <span class="bunting-flag bf-rose">H</span>
+          <span class="bunting-flag bf-ivory">D</span>
+          <span class="bunting-flag bf-burgundy">A</span>
+          <span class="bunting-flag bf-rose">Y</span>
+        </div>
+      </div>
 
-      <h1 id="gate-title" class="gate-title">
-        A Special <em>Birthday</em> Edition
-      </h1>
-      <p id="gate-khmer" class="gate-khmer">រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត</p>
-      <p id="gate-subtitle" class="gate-subtitle">
-        Turn your sound on and break the burgundy seal to open your personal birthday issue.
-      </p>
+      <!-- Floating Music Notes (Step 2+) -->
+      <div id="intro-music-notes" class="intro-music-notes" aria-hidden="true">
+        <span class="m-note mn-1">♪</span>
+        <span class="m-note mn-2">♫</span>
+        <span class="m-note mn-3">✦</span>
+        <span class="m-note mn-4">♪</span>
+        <span class="m-note mn-5">♫</span>
+        <span class="m-note mn-6">✧</span>
+      </div>
 
-      <!-- Embossed Burgundy Wax Seal Trigger -->
-      <button
-        id="gift-box-trigger"
-        class="seal-trigger-btn"
-        type="button"
-        aria-label="Break burgundy seal and open special birthday edition"
-      >
-        <span class="seal-ring-outer" aria-hidden="true"></span>
-        <span class="seal-disc">
-          <span class="seal-inner-ring"></span>
-          <span id="gate-monogram" class="seal-monogram">S</span>
-          <span class="seal-word">OPEN</span>
-        </span>
-      </button>
+      <!-- Ambient Spotlight Halo -->
+      <div class="intro-room-glow" aria-hidden="true"></div>
 
-      <button id="open-surprise-btn" class="btn btn-burgundy gate-cta" type="button">
-        <span id="gate-btn-text">Open Special Edition</span>
-        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      <!-- Central Theatrical Story Card -->
+      <div class="intro-center-card">
+        <div id="intro-step-dots" class="intro-step-dots" aria-hidden="true">
+          <span class="step-dot is-current"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+
+        <p id="intro-eyebrow" class="intro-eyebrow">PROLOGUE • BEFORE WE BEGIN</p>
+
+        <!-- Handcrafted Mini Patisserie Cake (rises at Step 5, lights candles at Step 6) -->
+        <div id="intro-cake-wrap" class="intro-cake-wrap" aria-hidden="true">
+          <svg class="intro-cake-svg" viewBox="0 0 220 156" role="img" aria-label="Birthday cake illustration">
+            <defs>
+              <linearGradient id="introTier1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9dfe6" />
+                <stop offset="100%" stop-color="#e3a6b9" />
+              </linearGradient>
+              <linearGradient id="introTier2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbe9ee" />
+                <stop offset="100%" stop-color="#d892a8" />
+              </linearGradient>
+              <radialGradient id="introFlameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#ffb347" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#ff8c42" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Plate -->
+            <ellipse cx="110" cy="140" rx="82" ry="10" fill="#ffffff" stroke="#d9c3b6" stroke-width="1.4" />
+            <!-- Bottom Tier -->
+            <rect x="48" y="96" width="124" height="44" rx="10" fill="url(#introTier2)" />
+            <rect x="48" y="124" width="124" height="5" fill="#a93f60" opacity="0.28" />
+            <path d="M48 103 Q48 95 58 95 L162 95 Q172 95 172 103 L172 110 Q162 116 154 108 Q144 100 136 112 Q126 118 118 108 Q110 100 102 112 Q92 118 84 108 Q76 100 68 112 Q58 116 48 110 Z" fill="#fffdf9" />
+            <!-- Top Tier -->
+            <rect x="68" y="64" width="84" height="34" rx="8" fill="url(#introTier1)" />
+            <path d="M68 70 Q68 62 78 62 L142 62 Q152 62 152 70 L152 76 Q144 82 136 74 Q128 67 120 77 Q112 83 104 74 Q96 67 88 77 Q78 82 68 76 Z" fill="#ffffff" />
+
+            <!-- 3 Candles (child flame animated only, SVG translate preserved) -->
+            <g class="intro-candle" data-ic="0">
+              <rect x="85" y="39" width="7" height="25" rx="2.5" fill="#f7d5df" stroke="#fff" stroke-width="1" />
+              <line x1="88.5" y1="39" x2="88.5" y2="34" stroke="#3a1924" stroke-width="1.4" />
+              <g class="intro-flame-group" transform="translate(88.5, 33)">
+                <circle class="intro-flame-halo" cx="0" cy="-7" r="15" fill="url(#introFlameGlow)" />
+                <path class="intro-flame" d="M0 -18 C5 -10, 5.5 -3, 0 1 C-5.5 -3, -5 -10, 0 -18 Z" fill="#ff9f43" />
+                <path class="intro-flame-core" d="M0 -10 C2 -6, 2 -2, 0 0 C-2 -2, -2 -6, 0 -10 Z" fill="#fffbe6" />
+              </g>
+            </g>
+
+            <g class="intro-candle" data-ic="1">
+              <rect x="106.5" y="33" width="7" height="31" rx="2.5" fill="#fff4d6" stroke="#e0b878" stroke-width="1" />
+              <line x1="110" y1="33" x2="110" y2="28" stroke="#3a1924" stroke-width="1.4" />
+              <g class="intro-flame-group" transform="translate(110, 27)">
+                <circle class="intro-flame-halo" cx="0" cy="-7" r="16" fill="url(#introFlameGlow)" />
+                <path class="intro-flame" d="M0 -19 C5.5 -11, 6 -3, 0 1 C-6 -3, -5.5 -11, 0 -19 Z" fill="#ff9f43" />
+                <path class="intro-flame-core" d="M0 -11 C2.2 -6, 2.2 -2, 0 0 C-2.2 -2, -2.2 -6, 0 -11 Z" fill="#fffbe6" />
+              </g>
+            </g>
+
+            <g class="intro-candle" data-ic="2">
+              <rect x="128" y="39" width="7" height="25" rx="2.5" fill="#f7d5df" stroke="#fff" stroke-width="1" />
+              <line x1="131.5" y1="39" x2="131.5" y2="34" stroke="#3a1924" stroke-width="1.4" />
+              <g class="intro-flame-group" transform="translate(131.5, 33)">
+                <circle class="intro-flame-halo" cx="0" cy="-7" r="15" fill="url(#introFlameGlow)" />
+                <path class="intro-flame" d="M0 -18 C5 -10, 5.5 -3, 0 1 C-5.5 -3, -5 -10, 0 -18 Z" fill="#ff9f43" />
+                <path class="intro-flame-core" d="M0 -10 C2 -6, 2 -2, 0 0 C-2 -2, -2 -6, 0 -10 Z" fill="#fffbe6" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="intro-title" class="intro-title">It's a Little Dark in Here…</h1>
+        <p id="intro-khmer" class="intro-khmer">ទីនេះរាងងងឹតបន្តិច…</p>
+        <p id="intro-subtitle" class="intro-subtitle">
+          Tap the glowing switch below to light up your birthday evening.
+        </p>
+
+        <button id="intro-next-btn" class="btn intro-action-btn" type="button">
+          <span id="intro-next-text">Turn On Lights 💡</span>
+        </button>
+      </div>
+
+      <!-- Subtle Skip Option -->
+      <button id="intro-skip-btn" class="intro-skip-btn" type="button">
+        Skip to Magazine &rarr;
       </button>
     </div>
   </div>
 
   <!-- ========================================================================
-       STICKY EDITORIAL NAVIGATION STRIP (APPEARS ON SCROLL)
+       ALWAYS-VISIBLE EDITORIAL CHAPTER BAR (STEP-BY-STEP NAVIGATION)
        ======================================================================== -->
-  <nav id="floating-nav" class="floating-nav hidden" aria-label="Magazine sections">
+  <nav id="floating-nav" class="floating-nav hidden" aria-label="Magazine chapters">
     <div class="floating-nav-inner">
-      <a href="#hero" class="nav-brand">HER CELEBRATION</a>
+      <button type="button" class="nav-brand" data-go-chapter="0">
+        <span>HER CELEBRATION</span>
+        <span id="nav-step-counter" class="nav-step-counter">01 / 05</span>
+      </button>
       <div class="nav-links-group">
-        <a href="#hero" class="nav-link is-active" data-section="hero">Cover</a>
-        <a href="#cake-section" class="nav-link" data-section="cake-section">01 Wish</a>
-        <a href="#memories-section" class="nav-link" data-section="memories-section">02 Gallery</a>
-        <a href="#wishes-section" class="nav-link" data-section="wishes-section">03 Notes</a>
-        <a href="#letter-section" class="nav-link" data-section="letter-section">04 Letter</a>
+        <button type="button" class="nav-link is-active" data-chapter="0">01 Cover</button>
+        <button type="button" class="nav-link" data-chapter="1">02 Wish</button>
+        <button type="button" class="nav-link" data-chapter="2">03 Moments</button>
+        <button type="button" class="nav-link" data-chapter="3">04 Notes</button>
+        <button type="button" class="nav-link" data-chapter="4">05 Letter</button>
       </div>
+      <button
+        id="nav-replay-intro-btn"
+        class="nav-replay-btn"
+        type="button"
+        title="Replay the Lights-On Intro"
+        aria-label="Replay the Lights-On intro sequence"
+      >
+        ↺ Intro
+      </button>
       <button
         id="nav-confetti-btn"
         class="nav-celebrate-btn"
@@ -99,7 +204,7 @@
         title="Release birthday confetti"
         aria-label="Launch celebratory confetti"
       >
-        ✦ Celebrate
+        ✦
       </button>
     </div>
   </nav>
@@ -108,6 +213,10 @@
        MAIN MAGAZINE ISSUE
        ======================================================================== -->
   <div id="main-content" class="main-content" aria-hidden="true">
+    <!-- Tactile Cotton Paper Grain & Soft Sunlight Washes -->
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="paper-sunlight" aria-hidden="true"></div>
+
     <!-- Subtle Ambient Floating Editorial Ornaments -->
     <div class="editorial-floats" aria-hidden="true">
       <span class="ef ef-1" data-speed="0.08">✦</span>
@@ -119,9 +228,11 @@
     </div>
 
     <!-- ======================================================================
-         COVER SPREAD: MASTHEAD + FEATURE STORY + 9:16 VERTICAL COVER FILM
+         GUIDED 5-CHAPTER STEP-BY-STEP MAGAZINE DECK (ZERO MULTI-SECTION SCROLL)
          ====================================================================== -->
-    <header id="hero" class="cover-section">
+    <main id="magazine-deck" class="magazine-deck">
+      <!-- CHAPTER 01: COVER SPREAD -->
+      <section id="hero" class="chapter-slide cover-section is-active" data-chapter="0" data-chapter-title="Cover Feature">
       <div class="container">
         <!-- Iconic Editorial Masthead -->
         <div class="mag-masthead reveal">
@@ -161,19 +272,44 @@
 
             <!-- Subtle Magazine Actions -->
             <div class="mag-actions">
-              <a href="#cake-section" class="btn btn-burgundy">
-                <span>Make a Birthday Wish</span>
+              <button type="button" class="btn btn-burgundy" data-go-chapter="1">
+                <span>Next: Make a Birthday Wish</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-              <a href="#letter-section" class="btn btn-editorial-outline">
-                <span>Read Closing Letter</span>
-              </a>
+              </button>
+              <button type="button" class="btn btn-editorial-outline" data-go-chapter="4">
+                <span>Skip to Letter</span>
+              </button>
+            </div>
+
+            <!-- Edition Highlights Editorial Strip -->
+            <div class="edition-highlights" aria-label="Inside this special edition">
+              <div class="highlight-stat">
+                <strong>05</strong>
+                <span>Film Moments</span>
+              </div>
+              <div class="highlight-stat">
+                <strong>05</strong>
+                <span>Wish Candles</span>
+              </div>
+              <div class="highlight-stat">
+                <strong>06</strong>
+                <span>Photo Plates</span>
+              </div>
+              <div class="highlight-stat">
+                <strong>01</strong>
+                <span>Secret Letter</span>
+              </div>
             </div>
           </div>
 
           <!-- Right Matte Linen Frame (9:16 Vertical Birthday Tribute Film + Optional Portrait Switch) -->
           <div class="mag-frame-col reveal reveal-delay-1">
             <div class="mag-video-frame" id="hero-frame-card">
+              <span class="frame-corner fc-tl" aria-hidden="true"></span>
+              <span class="frame-corner fc-tr" aria-hidden="true"></span>
+              <span class="frame-corner fc-bl" aria-hidden="true"></span>
+              <span class="frame-corner fc-br" aria-hidden="true"></span>
+
               <div class="mag-frame-topbar">
                 <span class="mag-frame-badge">SPECIAL EDITION COVER</span>
                 <div class="frame-topbar-controls">
@@ -234,39 +370,43 @@
 
               <!-- Scene Switcher Chips (Intro, 01 Sunshine, 02 Too Cute, 03 Call, 04 Wishes) -->
               <div id="scene-switcher" class="scene-switcher" role="group" aria-label="Select film moment"></div>
+
+              <!-- Interactive Heart Burst Pill -->
+              <button id="cover-love-btn" class="cover-love-btn" type="button" aria-label="Send birthday love hearts">
+                <span class="love-heart" aria-hidden="true">♥</span>
+                <span id="cover-love-count">Send Love</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
-    </header>
-
-    <!-- Kinetic Editorial Marquee Ribbon -->
-    <div class="editorial-marquee" aria-hidden="true">
-      <div class="marquee-viewport">
-        <div class="marquee-track">
-          <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
-          <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
-          <span>✦ SPECIAL EDITION</span>
-          <span>✦ MAKE A WISH</span>
-          <span>✦ ALWAYS SHINING</span>
-          <span>✦ ISSUE NO. 01</span>
-        </div>
-        <div class="marquee-track">
-          <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
-          <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
-          <span>✦ SPECIAL EDITION</span>
-          <span>✦ MAKE A WISH</span>
-          <span>✦ ALWAYS SHINING</span>
-          <span>✦ ISSUE NO. 01</span>
+      <!-- Kinetic Editorial Marquee Ribbon (tucked inside Cover Chapter) -->
+      <div class="editorial-marquee cover-marquee" aria-hidden="true">
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
+            <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
+            <span>✦ SPECIAL EDITION</span>
+            <span>✦ MAKE A WISH</span>
+            <span>✦ ALWAYS SHINING</span>
+            <span>✦ ISSUE NO. 01</span>
+          </div>
+          <div class="marquee-track">
+            <span>✦ HAPPY BIRTHDAY <strong class="marquee-recipient">SOPHIA</strong></span>
+            <span class="marquee-kh">រីករាយថ្ងៃកំណើតណា</span>
+            <span>✦ SPECIAL EDITION</span>
+            <span>✦ MAKE A WISH</span>
+            <span>✦ ALWAYS SHINING</span>
+            <span>✦ ISSUE NO. 01</span>
+          </div>
         </div>
       </div>
-    </div>
+      </section>
 
-    <main>
       <!-- ====================================================================
-           FEATURE 01: INTERACTIVE BIRTHDAY CAKE (THE WISH RITUAL)
+           CHAPTER 02: INTERACTIVE BIRTHDAY CAKE (THE WISH RITUAL)
            ==================================================================== -->
-      <section id="cake-section" class="mag-section cake-section">
+      <section id="cake-section" class="chapter-slide mag-section cake-section" data-chapter="1" data-chapter-title="The Wish Ritual">
         <div class="container">
           <div class="section-rule-header reveal">
             <span id="cake-kicker" class="mag-kicker">FEATURE 01 • THE WISH RITUAL</span>
@@ -278,6 +418,16 @@
           </div>
 
           <div id="cake-stage" class="cake-editorial-box reveal">
+            <!-- Miniature Overhead Fairy Lights echoing the Lights-On Intro -->
+            <div class="cake-mini-lights" aria-hidden="true">
+              <span style="--ml-d:0s;"></span>
+              <span style="--ml-d:0.3s;"></span>
+              <span style="--ml-d:0.6s;"></span>
+              <span style="--ml-d:0.9s;"></span>
+              <span style="--ml-d:1.2s;"></span>
+              <span style="--ml-d:1.5s;"></span>
+              <span style="--ml-d:1.8s;"></span>
+            </div>
             <div class="cake-warm-aura" aria-hidden="true"></div>
 
             <!-- Wind Gust SVG Sweep -->
@@ -504,23 +654,36 @@
               </button>
             </div>
 
+            <!-- Live Microphone Breath Meter -->
+            <div id="mic-meter-wrap" class="mic-meter-wrap hidden" aria-hidden="true">
+              <span class="mic-meter-label">Breath Level</span>
+              <div class="mic-meter-track">
+                <div id="mic-meter-fill" class="mic-meter-fill"></div>
+              </div>
+            </div>
+
             <!-- Editorial Wish Reveal Plaque -->
             <div id="wish-reveal-card" class="wish-reveal-card" aria-hidden="true">
               <div class="wish-reveal-kicker">✦ WISH GRANTED ✦</div>
               <h3 id="wish-reveal-title" class="wish-reveal-title"></h3>
               <p id="wish-reveal-message" class="wish-reveal-message"></p>
-              <button id="wish-fireworks-btn" class="btn btn-burgundy btn-sm" type="button">
-                <span>Launch Celebration Confetti</span>
-              </button>
+              <div class="wish-reveal-actions">
+                <button id="wish-fireworks-btn" class="btn btn-burgundy btn-sm" type="button">
+                  <span>Launch Celebration Confetti</span>
+                </button>
+                <button type="button" class="btn btn-editorial-outline btn-sm" data-go-chapter="2">
+                  <span>Continue to Photo Essay &rarr;</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           FEATURE 02: PHOTO ESSAY (EDITORIAL GALLERY & LIGHTBOX)
+           CHAPTER 03: PHOTO ESSAY (EDITORIAL GALLERY & LIGHTBOX)
            ==================================================================== -->
-      <section id="memories-section" class="mag-section memories-section">
+      <section id="memories-section" class="chapter-slide mag-section memories-section" data-chapter="2" data-chapter-title="Captured Moments">
         <div class="container">
           <div class="section-rule-header reveal">
             <span id="memories-kicker" class="mag-kicker">FEATURE 02 • PHOTO ESSAY</span>
@@ -538,9 +701,9 @@
       </section>
 
       <!-- ====================================================================
-           FEATURE 03: ARCHIVAL NOTES & WISHES (3D FLIP CARDS)
+           CHAPTER 04: ARCHIVAL NOTES & WISHES (3D FLIP CARDS)
            ==================================================================== -->
-      <section id="wishes-section" class="mag-section wishes-section">
+      <section id="wishes-section" class="chapter-slide mag-section wishes-section" data-chapter="3" data-chapter-title="Notes & Wishes">
         <div class="container">
           <div class="section-rule-header reveal">
             <span id="wishes-kicker" class="mag-kicker">FEATURE 03 • FROM THE HEART</span>
@@ -558,6 +721,7 @@
             <button id="flip-all-btn" class="btn btn-editorial-outline" type="button">
               Reveal All Notes
             </button>
+            <span id="wishes-progress" class="wishes-progress-pill" aria-live="polite">0 / 6 notes uncovered</span>
           </div>
 
           <div id="wishes-grid" class="wishes-grid">
@@ -567,9 +731,9 @@
       </section>
 
       <!-- ====================================================================
-           FEATURE 04: CLOSING LETTER (SEALED ENVELOPE & STATIONERY)
+           CHAPTER 05: CLOSING LETTER (SEALED ENVELOPE & STATIONERY)
            ==================================================================== -->
-      <section id="letter-section" class="mag-section letter-section">
+      <section id="letter-section" class="chapter-slide mag-section letter-section" data-chapter="4" data-chapter-title="Closing Letter">
         <div class="container">
           <div class="section-rule-header reveal">
             <span id="letter-kicker" class="mag-kicker">FEATURE 04 • CLOSING LETTER</span>
@@ -649,21 +813,41 @@
             </div>
           </div>
         </div>
+        <!-- Editorial Magazine Colophon Footer inside Chapter 05 -->
+        <footer class="site-footer chapter-footer">
+          <div class="container footer-inner">
+            <div class="mag-masthead footer-masthead">
+              <span class="mag-issue">SPECIAL EDITION</span>
+              <span class="mag-logo">HER CELEBRATION</span>
+              <span class="mag-issue">
+                FOR <strong id="footer-recipient">SOPHIA</strong> &middot; BY <span id="footer-sender">ALEX</span>
+              </span>
+            </div>
+          </div>
+        </footer>
       </section>
     </main>
+  </div>
 
-    <!-- Editorial Magazine Colophon Footer -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="mag-masthead footer-masthead">
-          <span class="mag-issue">SPECIAL EDITION</span>
-          <span class="mag-logo">HER CELEBRATION</span>
-          <span class="mag-issue">
-            FOR <strong id="footer-recipient">SOPHIA</strong> &middot; BY <span id="footer-sender">ALEX</span>
-          </span>
-        </div>
+  <!-- ========================================================================
+       FIXED BOTTOM STEP-BY-STEP CHAPTER PAGER BAR
+       ======================================================================== -->
+  <div id="chapter-pager" class="chapter-pager hidden" role="navigation" aria-label="Chapter navigation">
+    <div class="chapter-pager-inner">
+      <button id="chapter-prev-btn" class="pager-btn pager-prev" type="button" disabled>
+        &larr; <span class="pager-prev-label">Previous</span>
+      </button>
+
+      <div class="pager-status">
+        <div id="pager-dots" class="pager-dots" role="tablist" aria-label="Jump to chapter"></div>
+        <span id="pager-label" class="pager-label">01 / 05 &middot; Cover Feature</span>
       </div>
-    </footer>
+
+      <button id="chapter-next-btn" class="btn btn-burgundy btn-sm pager-next" type="button">
+        <span id="pager-next-text">Next: Make a Wish</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
   </div>
 
   <!-- ========================================================================
@@ -688,6 +872,7 @@
             <span id="lightbox-date" class="lightbox-date"></span>
             <span id="lightbox-counter" class="lightbox-counter">FIG. 01 / 06</span>
           </div>
+          <div id="lightbox-dots" class="lightbox-dots" role="tablist" aria-label="Jump to photo"></div>
         </figcaption>
       </figure>
 
