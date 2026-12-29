@@ -3067,6 +3067,159 @@ a {
   color: var(--accent-rose);
 }
 
+.wishes-progress-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.wish-deck-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.wish-spotlight-slot {
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 1.25rem;
+}
+
+.wish-spotlight-slot .wish-card {
+  display: block;
+  width: 100%;
+  height: clamp(248px, 34vh, 296px);
+  margin: 0 auto;
+  animation: none;
+}
+
+.wish-spotlight-slot .wish-card-face {
+  padding: 1.6rem 1.75rem;
+}
+
+.wish-spotlight-slot .wish-card-badge {
+  font-size: 0.72rem;
+  margin-bottom: 0.7rem;
+}
+
+.wish-spotlight-slot .wish-card-emblem {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.75rem;
+}
+
+.wish-spotlight-slot .wish-card-emblem svg {
+  width: 22px;
+  height: 22px;
+}
+
+.wish-spotlight-slot .wish-card-author {
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  margin-bottom: 0.4rem;
+}
+
+.wish-spotlight-slot .wish-card-prompt {
+  font-size: 0.72rem;
+}
+
+.wish-spotlight-slot .wish-card-back {
+  padding: 1.6rem 1.8rem;
+}
+
+.wish-spotlight-slot .wish-card-quote-mark {
+  font-size: 2.6rem;
+}
+
+.wish-spotlight-slot .wish-card-message {
+  font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+  line-height: 1.68;
+}
+
+.wish-spotlight-slot .wish-card-back-author {
+  font-size: 1.02rem;
+}
+
+.wish-card.card-enter-next {
+  animation: wishEnterNext 0.38s var(--ease-editorial) both;
+}
+
+.wish-card.card-enter-prev {
+  animation: wishEnterPrev 0.38s var(--ease-editorial) both;
+}
+
+@keyframes wishEnterNext {
+  from { opacity: 0; transform: translateX(26px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes wishEnterPrev {
+  from { opacity: 0; transform: translateX(-26px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.wish-deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+#wish-prev-btn:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.wish-deck-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.wish-deck-pill {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-linen);
+  background: var(--bg-linen);
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wish-deck-pill:hover:not(.is-locked) {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.wish-deck-pill.is-active {
+  background: var(--ink-primary);
+  color: var(--bg-ivory);
+  border-color: var(--ink-primary);
+}
+
+.wish-deck-pill.is-read:not(.is-active)::after {
+  content: " ✓";
+  color: var(--accent-rose);
+}
+
+.wish-deck-pill.is-locked {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.wish-deck-pill.is-locked::after {
+  content: " 🔒";
+  font-size: 0.58rem;
+}
+
 .wish-card.is-shuffling .wish-card-front {
   border-color: var(--ink-primary);
   box-shadow: 0 0 0 2px var(--ink-primary);
@@ -3593,6 +3746,146 @@ a {
   font-size: 1rem;
 }
 
+/* ---------- 14b. Thank You Finale Overlay (Auto-Restart) ---------- */
+.thankyou-finale {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 240, 244, 0.97) 0%, rgba(252, 249, 245, 0.98) 65%, rgba(245, 237, 230, 0.99) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-editorial), visibility 0.6s ease;
+}
+
+.thankyou-finale.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.thankyou-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.5rem, 4vw, 2.8rem);
+  border-radius: 10px;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-linen);
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(58, 25, 36, 0.14), inset 0 0 0 8px var(--bg-ivory), inset 0 0 0 9px rgba(169, 63, 96, 0.14);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.thankyou-finale.is-open .thankyou-card {
+  transform: translateY(0) scale(1);
+}
+
+.thankyou-crest {
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.65rem;
+  animation: cakeSparkTwinkle 2.6s ease-in-out infinite;
+}
+
+.thankyou-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-kicker);
+  margin-bottom: 0.75rem;
+}
+
+.thankyou-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.2vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.04;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
+}
+
+.thankyou-title em {
+  font-style: italic;
+  color: var(--accent-rose);
+}
+
+.thankyou-message {
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+  margin: 0 auto 1.25rem;
+}
+
+.thankyou-signoff {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 1.65rem;
+}
+
+.thankyou-timer-wrap {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.thankyou-timer-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(58, 25, 36, 0.1);
+  overflow: hidden;
+  margin-bottom: 0.55rem;
+}
+
+.thankyou-timer-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ink-primary), var(--accent-rose), var(--accent-gold));
+  transition: width 0.12s linear;
+}
+
+.thankyou-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.thankyou-countdown-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.thankyou-pause-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent-rose);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 2px 4px;
+}
+
+.thankyou-pause-btn:hover {
+  color: var(--ink-primary);
+}
+
 /* ---------- 15. Floating Vinyl Audio Controller (Positioned Above Pager) ---------- */
 .audio-controls {
   position: fixed;
@@ -3782,6 +4075,19 @@ a {
 }
 
 @media (max-width: 699px) {
+  .wish-spotlight-slot .wish-card {
+    height: 256px;
+  }
+
+  .wish-spotlight-slot .wish-card-face,
+  .wish-spotlight-slot .wish-card-back {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .wish-deck-controls {
+    gap: 0.55rem;
+  }
+
   .wishes-grid {
     grid-template-columns: 1fr;
     max-width: 380px;

@@ -841,6 +841,23 @@
     document.querySelectorAll(".marquee-recipient").forEach((el) => {
       el.textContent = recipient.toUpperCase();
     });
+
+    // Thank You Finale
+    setText("thankyou-eyebrow", config.thankYou?.eyebrow || "WITH ALL MY HEART");
+    const tyTitleEl = document.getElementById("thankyou-title");
+    if (tyTitleEl) {
+      const prefix = config.thankYou?.titlePrefix || "Thank You,";
+      tyTitleEl.innerHTML = `${escapeHtml(prefix)} <em>${escapeHtml(nickname)}.</em>`;
+    }
+    setText(
+      "thankyou-message",
+      config.thankYou?.message ||
+        `Thank you for watching every moment, reading every note, and filling my days with warmth and laughter. Wishing you the happiest, brightest birthday, ${recipient}.`
+    );
+    setText(
+      "thankyou-signoff",
+      `${config.thankYou?.signoffPrefix || "Always grateful for you —"} ${sender} ♥`
+    );
   }
 
   /* ==========================================================================
@@ -1101,8 +1118,10 @@
       "Next: Captured Moments",
       "Next: Notes & Wishes",
       "Next: Closing Letter",
-      "Replay From Start"
+      "Finish ♥"
     ];
+
+    let onFinishHandler = null;
 
     const lockToast = document.getElementById("step-lock-toast");
     let toastTimer = null;
@@ -1247,6 +1266,8 @@
     nextBtn?.addEventListener("click", () => {
       if (currentIdx < chapters.length - 1) {
         goToChapter(currentIdx + 1, { unlock: true });
+      } else if (typeof onFinishHandler === "function") {
+        onFinishHandler();
       } else {
         replayIntroBtn?.click();
       }
@@ -1273,13 +1294,20 @@
     });
 
     syncUI(0);
-    return { goToChapter, nudgeNext, resetToFirst };
+    return {
+      goToChapter,
+      nudgeNext,
+      resetToFirst,
+      setFinishHandler: (fn) => {
+        onFinishHandler = fn;
+      }
+    };
   }
 
   /* ==========================================================================
      CLASSIC 6-STEP "LIGHTS-ON" INTRO -> LUXURY MAGAZINE REVEAL
      ========================================================================== */
-  function initLightsOnSequence(audioManager, magicCanvas, revealObserver, stepper) {
+  function initLightsOnSequence(audioManager, magicCanvas, revealObserver, stepper, onResetAll) {
     const gate = document.getElementById("surprise-gate");
     const stage = document.getElementById("intro-stage");
     const bulbs = Array.from(document.querySelectorAll("#intro-bulbs .fairy-bulb"));
@@ -1434,13 +1462,14 @@
       document.body.classList.add("gate-locked");
       floatingNav?.classList.add("hidden");
       chapterPager?.classList.add("hidden");
+      if (typeof onResetAll === "function") onResetAll();
     };
 
     swapCopy(steps[0]);
     nextBtn?.addEventListener("click", advanceStep);
     skipBtn?.addEventListener("click", enterMagazine);
     replayBtn?.addEventListener("click", replayIntro);
-    document.getElementById("letter-replay-btn")?.addEventListener("click", replayIntro);
+    return { replayIntro };
   }
 
   /* ==========================================================================
@@ -1642,6 +1671,11 @@
     });
 
     updateStatusAndGlow();
+    return {
+      reset: () => {
+        if (allExtinguished) relightBtn?.click();
+      }
+    };
   }
 
   /* ==========================================================================
@@ -1851,63 +1885,126 @@
   }
 
   /* ==========================================================================
-     FEATURE 03: ARCHIVAL NOTES & WISHES (3D FLIP)
+     FEATURE 03: SEQUENTIAL SPOTLIGHT NOTES DECK (NO. 01 -> NO. 06)
      ========================================================================== */
   function initWishesBoard(audioManager, magicCanvas, stepper) {
-    const grid = document.getElementById("wishes-grid");
-    const drawBtn = document.getElementById("draw-wish-btn");
-    const flipAllBtn = document.getElementById("flip-all-btn");
+    const slot = document.getElementById("wish-spotlight-slot");
+    const prevBtn = document.getElementById("wish-prev-btn");
+    const primaryBtn = document.getElementById("wish-primary-btn");
+    const primaryText = document.getElementById("wish-primary-text");
+    const pillsWrap = document.getElementById("wish-deck-pills");
     const progressEl = document.getElementById("wishes-progress");
-    const mobilePillsWrap = document.getElementById("wishes-mobile-pills");
-    const mobilePrevBtn = document.getElementById("wish-mobile-prev");
-    const mobileNextBtn = document.getElementById("wish-mobile-next");
+    const toastEl = document.getElementById("step-lock-toast");
     const wishes = Array.isArray(config.wishes) ? config.wishes : [];
 
-    if (!grid || !wishes.length) return;
+    if (!slot || !wishes.length) return;
 
-    const cardEls = [];
-    const mobilePillEls = [];
-    const seenSet = new Set();
-    let mobileActiveIdx = 0;
-    let isDrawing = false;
+    let currentIdx = 0;
+    let maxUnlocked = 0;
+    let isFlipped = false;
     let celebratedAll = false;
-    grid.innerHTML = "";
-    if (mobilePillsWrap) mobilePillsWrap.innerHTML = "";
+    let toastTimer = null;
+    let activeCardEl = null;
+    const readSet = new Set();
+    const pillEls = [];
 
-    const setMobileActive = (idx) => {
-      mobileActiveIdx = (idx + wishes.length) % wishes.length;
-      cardEls.forEach((c, i) => c.classList.toggle("is-mobile-active", i === mobileActiveIdx));
-      mobilePillEls.forEach((p, i) => {
-        p.classList.toggle("is-active", i === mobileActiveIdx);
-        p.classList.toggle("is-seen", seenSet.has(i));
+    const showHintToast = (msg) => {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2100);
+    };
+
+    const shakePill = (el) => {
+      if (!el) return;
+      el.classList.remove("is-locked-shake");
+      void el.offsetWidth;
+      el.classList.add("is-locked-shake");
+    };
+
+    const syncControls = () => {
+      const total = wishes.length;
+      const numStr = String(currentIdx + 1).padStart(2, "0");
+      const totalStr = String(total).padStart(2, "0");
+
+      if (progressEl) {
+        progressEl.textContent =
+          readSet.size === total
+            ? `All ${total} notes read ✦`
+            : `NO. ${numStr} / ${totalStr} · ${readSet.size} of ${total} read`;
+      }
+
+      if (prevBtn) prevBtn.disabled = currentIdx === 0;
+
+      if (primaryBtn && primaryText) {
+        if (!isFlipped) {
+          primaryBtn.classList.remove("hidden");
+          primaryText.textContent = `Open Note ${numStr} ✦`;
+        } else if (currentIdx < total - 1) {
+          primaryBtn.classList.remove("hidden");
+          const nextNum = String(currentIdx + 2).padStart(2, "0");
+          const nextAuthor = wishes[currentIdx + 1]?.author || "Next";
+          primaryText.textContent = `Next Note: ${nextNum} — ${nextAuthor} →`;
+        } else {
+          primaryBtn.classList.add("hidden");
+        }
+      }
+
+      pillEls.forEach((pill, i) => {
+        const locked = i > maxUnlocked;
+        pill.classList.toggle("is-active", i === currentIdx);
+        pill.classList.toggle("is-read", readSet.has(i));
+        pill.classList.toggle("is-locked", locked);
+        pill.setAttribute("aria-selected", String(i === currentIdx));
+        pill.setAttribute("aria-disabled", String(locked));
       });
     };
 
-    const syncProgress = () => {
-      if (progressEl) {
-        progressEl.textContent = `${seenSet.size} / ${wishes.length} notes uncovered`;
+    const openCurrentNote = (forceFlipState = true) => {
+      if (!activeCardEl) return;
+      isFlipped = forceFlipState;
+      activeCardEl.classList.toggle("is-flipped", isFlipped);
+      activeCardEl.setAttribute("aria-pressed", String(isFlipped));
+      audioManager.playPluck(currentIdx);
+
+      if (isFlipped) {
+        const firstRead = !readSet.has(currentIdx);
+        readSet.add(currentIdx);
+        if (currentIdx < wishes.length - 1) {
+          maxUnlocked = Math.max(maxUnlocked, currentIdx + 1);
+        }
+        if (firstRead) magicCanvas?.burstAtElement(activeCardEl, 14);
+
+        if (readSet.size === wishes.length && !celebratedAll) {
+          celebratedAll = true;
+          fireConfetti({ particleCount: 65, spread: 80, origin: { y: 0.6 } });
+          audioManager.playChime();
+          stepper?.nudgeNext();
+        }
       }
-      mobilePillEls.forEach((p, i) => p.classList.toggle("is-seen", seenSet.has(i)));
-      if (seenSet.size === wishes.length && !celebratedAll) {
-        celebratedAll = true;
-        fireConfetti({ particleCount: 55, spread: 80, origin: { y: 0.65 } });
-        stepper?.nudgeNext();
-      }
+
+      syncControls();
     };
 
-    wishes.forEach((wish, index) => {
+    const showNote = (idx, dir = null) => {
+      if (idx < 0 || idx >= wishes.length) return;
+      currentIdx = idx;
+      const wish = wishes[idx];
+      const tag = wish.tag || `NO. ${String(idx + 1).padStart(2, "0")}`;
+      isFlipped = readSet.has(idx);
+
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "wish-card reveal" + (index === 0 ? " is-mobile-active" : "");
-      card.style.setProperty("--reveal-delay", `${(index % 3) * 0.09}s`);
-      card.setAttribute("aria-pressed", "false");
-      card.setAttribute("aria-label", `Flip birthday note: ${wish.author}`);
+      card.className = "wish-card" + (isFlipped ? " is-flipped" : "");
+      card.setAttribute("aria-pressed", String(isFlipped));
+      card.setAttribute("aria-label", `Note ${idx + 1}: ${wish.author}`);
 
       card.innerHTML = `
         <div class="wish-card-inner">
           <div class="wish-card-face wish-card-front">
-            <span class="wish-card-badge">${escapeHtml(wish.tag || `NO. 0${index + 1}`)}</span>
-            <div class="wish-card-emblem" aria-hidden="true">${getKeepsakeEmblemSvg(index)}</div>
+            <span class="wish-card-badge">${escapeHtml(tag)}</span>
+            <div class="wish-card-emblem" aria-hidden="true">${getKeepsakeEmblemSvg(idx)}</div>
             <h3 class="wish-card-author">${escapeHtml(wish.author)}</h3>
             <p class="wish-card-prompt">Tap to read ✦</p>
           </div>
@@ -1919,122 +2016,86 @@
         </div>
       `;
 
-      card.addEventListener("click", () => {
-        const flipped = card.classList.toggle("is-flipped");
-        card.setAttribute("aria-pressed", String(flipped));
-        setMobileActive(index);
-        audioManager.playPluck(index);
-        if (flipped) {
-          seenSet.add(index);
-          magicCanvas?.burstAtElement(card, 12);
-        }
-        syncFlipAllLabel();
-        syncProgress();
+      const front = card.querySelector(".wish-card-front");
+      card.addEventListener("pointermove", (e) => {
+        if (!front) return;
+        const rect = card.getBoundingClientRect();
+        front.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+        front.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
       });
 
-      grid.appendChild(card);
-      cardEls.push(card);
+      card.addEventListener("click", () => {
+        openCurrentNote(!isFlipped);
+      });
 
-      if (mobilePillsWrap) {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "wish-m-pill" + (index === 0 ? " is-active" : "");
-        pill.textContent = String(index + 1).padStart(2, "0");
-        pill.setAttribute("aria-label", `View note ${index + 1}`);
-        pill.addEventListener("click", () => {
-          setMobileActive(index);
-          audioManager.playPluck(index);
-        });
-        mobilePillsWrap.appendChild(pill);
-        mobilePillEls.push(pill);
+      if (dir && !prefersReducedMotion) {
+        card.classList.add(dir === "prev" ? "card-enter-prev" : "card-enter-next");
       }
-    });
 
-    mobilePrevBtn?.addEventListener("click", () => {
-      setMobileActive(mobileActiveIdx - 1);
-      audioManager.playPluck(mobileActiveIdx);
-    });
-
-    mobileNextBtn?.addEventListener("click", () => {
-      setMobileActive(mobileActiveIdx + 1);
-      audioManager.playPluck(mobileActiveIdx);
-    });
-
-    const syncFlipAllLabel = () => {
-      if (!flipAllBtn) return;
-      const allFlipped = cardEls.every((c) => c.classList.contains("is-flipped"));
-      flipAllBtn.textContent = allFlipped ? "Fold All Notes" : "Reveal All Notes";
+      slot.innerHTML = "";
+      slot.appendChild(card);
+      activeCardEl = card;
+      syncControls();
     };
 
-    drawBtn?.addEventListener("click", () => {
-      if (isDrawing) return;
-      isDrawing = true;
-
-      cardEls.forEach((c) => c.classList.remove("is-highlighted", "is-shuffling"));
-      const unflipped = cardEls.filter((c) => !c.classList.contains("is-flipped"));
-      const pool = unflipped.length ? unflipped : cardEls;
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-
-      const finishDraw = () => {
-        cardEls.forEach((c) => c.classList.remove("is-shuffling"));
-        chosen.classList.add("is-flipped", "is-highlighted");
-        chosen.setAttribute("aria-pressed", "true");
-        const chosenIdx = cardEls.indexOf(chosen);
-        if (chosenIdx >= 0) {
-          seenSet.add(chosenIdx);
-          setMobileActive(chosenIdx);
-        }
-        magicCanvas?.burstAtElement(chosen, 20);
-        audioManager.playChime();
-        syncFlipAllLabel();
-        syncProgress();
-        setTimeout(() => chosen.classList.remove("is-highlighted"), 1800);
-        isDrawing = false;
-      };
-
-      if (prefersReducedMotion) {
-        finishDraw();
-        return;
-      }
-
-      let step = 0;
-      const totalSteps = 6;
-      const shuffleTick = () => {
-        cardEls.forEach((c) => c.classList.remove("is-shuffling"));
-        cardEls[step % cardEls.length].classList.add("is-shuffling");
-        audioManager.playPluck(step);
-        step++;
-        if (step < totalSteps) setTimeout(shuffleTick, 90);
-        else setTimeout(finishDraw, 110);
-      };
-      shuffleTick();
-    });
-
-    flipAllBtn?.addEventListener("click", () => {
-      const shouldOpen = !cardEls.every((c) => c.classList.contains("is-flipped"));
-      cardEls.forEach((c, idx) => {
-        setTimeout(() => {
-          c.classList.toggle("is-flipped", shouldOpen);
-          c.setAttribute("aria-pressed", String(shouldOpen));
-          if (shouldOpen) {
-            seenSet.add(idx);
-            audioManager.playPluck(idx);
+    if (pillsWrap) {
+      pillsWrap.innerHTML = "";
+      wishes.forEach((wish, i) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "wish-deck-pill";
+        pill.setAttribute("role", "tab");
+        pill.setAttribute("aria-label", `Note ${i + 1}: ${wish.author}`);
+        pill.textContent = String(i + 1).padStart(2, "0");
+        pill.addEventListener("click", () => {
+          if (i > maxUnlocked) {
+            shakePill(pill);
+            showHintToast("Open the current note first to continue ✨");
+            audioManager.playPluck(0);
+            return;
           }
-        }, prefersReducedMotion ? 0 : idx * 75);
+          showNote(i, i >= currentIdx ? "next" : "prev");
+          audioManager.playPluck(i);
+        });
+        pillsWrap.appendChild(pill);
+        pillEls.push(pill);
       });
-      setTimeout(() => {
-        syncFlipAllLabel();
-        syncProgress();
-      }, prefersReducedMotion ? 0 : cardEls.length * 75 + 25);
+    }
+
+    prevBtn?.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        showNote(currentIdx - 1, "prev");
+        audioManager.playPluck(currentIdx);
+      }
     });
 
-    syncProgress();
+    primaryBtn?.addEventListener("click", () => {
+      if (!isFlipped) {
+        openCurrentNote(true);
+      } else if (currentIdx < wishes.length - 1) {
+        maxUnlocked = Math.max(maxUnlocked, currentIdx + 1);
+        showNote(currentIdx + 1, "next");
+        audioManager.playPluck(currentIdx);
+      }
+    });
+
+    showNote(0, null);
+    return {
+      reset: () => {
+        currentIdx = 0;
+        maxUnlocked = 0;
+        isFlipped = false;
+        celebratedAll = false;
+        readSet.clear();
+        showNote(0, null);
+      }
+    };
   }
 
   /* ==========================================================================
      FEATURE 04: SEALED CLOSING LETTER
      ========================================================================== */
-  function initSealedLetter(audioManager, magicCanvas) {
+  function initSealedLetter(audioManager, magicCanvas, stepper) {
     const wrapper = document.getElementById("sealed-envelope");
     const letterSection = document.getElementById("letter-section");
     const toggleEl = document.getElementById("envelope-toggle");
@@ -2068,6 +2129,7 @@
           wrapper.classList.add("is-letter-ready");
           letterSection?.classList.add("is-letter-open");
           window.scrollTo({ top: 0, behavior: "smooth" });
+          stepper?.nudgeNext();
         }, beat);
       } else {
         wrapper.classList.remove("is-letter-ready");
@@ -2100,6 +2162,100 @@
       magicCanvas?.spawnHearts(r.left + r.width / 2, r.top, 14);
       audioManager.playChime();
     });
+
+    return {
+      reset: () => {
+        hasConfettiFired = false;
+        setLetterOpen(false);
+      }
+    };
+  }
+
+  /* ==========================================================================
+     THANK YOU FINALE OVERLAY & AUTO-RESTART
+     ========================================================================== */
+  function initThankYouFinale(audioManager, magicCanvas, onAutoRestart) {
+    const overlay = document.getElementById("thankyou-finale");
+    const timerFill = document.getElementById("thankyou-timer-fill");
+    const labelEl = document.getElementById("thankyou-countdown-label");
+    const pauseBtn = document.getElementById("thankyou-pause-btn");
+
+    const totalSec = Math.max(3, Number(config.thankYou?.autoRestartSeconds) || 8);
+    const totalMs = totalSec * 1000;
+    let remainingMs = totalMs;
+    let lastTick = 0;
+    let intervalId = null;
+    let isPaused = false;
+
+    const clearTimer = () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+
+    const syncTimerUI = () => {
+      const progress = Math.min(100, Math.max(0, ((totalMs - remainingMs) / totalMs) * 100));
+      if (timerFill) timerFill.style.width = `${progress}%`;
+      if (labelEl) {
+        if (isPaused) {
+          labelEl.textContent = "Paused — tap Resume to restart";
+        } else {
+          const secs = Math.max(0, Math.ceil(remainingMs / 1000));
+          labelEl.textContent = secs > 0 ? `Starting again in ${secs}s…` : "Starting again…";
+        }
+      }
+      if (pauseBtn) pauseBtn.textContent = isPaused ? "Resume" : "Pause";
+    };
+
+    const close = () => {
+      clearTimer();
+      isPaused = false;
+      overlay?.classList.remove("is-open");
+      overlay?.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+    };
+
+    const startTicker = () => {
+      clearTimer();
+      lastTick = Date.now();
+      intervalId = setInterval(() => {
+        if (isPaused) {
+          lastTick = Date.now();
+          return;
+        }
+        const now = Date.now();
+        remainingMs = Math.max(0, remainingMs - (now - lastTick));
+        lastTick = now;
+        syncTimerUI();
+        if (remainingMs <= 0) {
+          close();
+          if (typeof onAutoRestart === "function") onAutoRestart();
+        }
+      }, 100);
+    };
+
+    const open = () => {
+      if (!overlay) return;
+      remainingMs = totalMs;
+      isPaused = false;
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      fireGrandFireworks();
+      magicCanvas?.spawnHearts(window.innerWidth / 2, window.innerHeight * 0.65, 16);
+      audioManager.playChime();
+      syncTimerUI();
+      startTicker();
+    };
+
+    pauseBtn?.addEventListener("click", () => {
+      isPaused = !isPaused;
+      lastTick = Date.now();
+      syncTimerUI();
+    });
+
+    return { open, close };
   }
 
   /* ==========================================================================
@@ -2216,9 +2372,9 @@
     initCoverFilm(audioManager);
     const stepper = initChapterStepper(audioManager, magicCanvas);
     initMemoriesAndLightbox(audioManager, stepper);
-    initWishesBoard(audioManager, magicCanvas, stepper);
-    initInteractiveCake(audioManager, magicCanvas, stepper);
-    initSealedLetter(audioManager, magicCanvas);
+    const wishesDeck = initWishesBoard(audioManager, magicCanvas, stepper);
+    const cakeCtl = initInteractiveCake(audioManager, magicCanvas, stepper);
+    const letterCtl = initSealedLetter(audioManager, magicCanvas, stepper);
     initKineticPolish();
 
     // Interactive Cover "Send Love" floating heart counter
@@ -2235,6 +2391,15 @@
     });
 
     const revealObserver = initScrollReveals();
-    initLightsOnSequence(audioManager, magicCanvas, revealObserver, stepper);
+    const introCtl = initLightsOnSequence(audioManager, magicCanvas, revealObserver, stepper, () => {
+      cakeCtl?.reset();
+      wishesDeck?.reset();
+      letterCtl?.reset();
+      stepper?.resetToFirst();
+    });
+    const thankYouFinale = initThankYouFinale(audioManager, magicCanvas, () => {
+      introCtl?.replayIntro();
+    });
+    stepper?.setFinishHandler(() => thankYouFinale.open());
   });
 })();

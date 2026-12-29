@@ -243,8 +243,8 @@ window.BIRTHDAY_CONFIG = {
     kicker: "FEATURE 03 • FROM THE HEART",
     title: "Notes &",
     titleItalic: "Birthday Wishes.",
-    subtitle: "Turn any archival card to read its note, or draw a surprise wish from the edition.",
-    drawButtonText: "Draw a Random Note"
+    subtitle: "Tap each keepsake card in order to read its message, one note at a time.",
+    drawButtonText: "Open Note 01"
   },
   wishes: [
     {
@@ -303,7 +303,17 @@ window.BIRTHDAY_CONFIG = {
     postscript: "P.S. Happy Birthday once again, Z'keang — don't forget to make an extra wish tonight."
   },
 
-  // 8. Birthday Song Audio
+  // 8. Thank You Finale & Auto-Restart
+  thankYou: {
+    eyebrow: "WITH ALL MY HEART",
+    titlePrefix: "Thank You,",
+    message:
+      "Thank you for watching every moment, reading every note, and filling my days with warmth and laughter. Wishing you the happiest, brightest birthday, Han Chhengkeang.",
+    signoffPrefix: "Always grateful for you —",
+    autoRestartSeconds: 8
+  },
+
+  // 9. Birthday Song Audio
   // Place your MP3 at assets/audio/song.mp3.
   // If missing or blocked, the site automatically plays a built-in Web Audio API "Happy Birthday" music box melody!
   audio: {

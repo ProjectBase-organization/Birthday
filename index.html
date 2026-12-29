@@ -14,7 +14,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=20261229b" />
+  <link rel="stylesheet" href="style.css?v=20261229e" />
 </head>
 <body class="gate-locked">
   <!-- Top Reading Progress Hairline -->
@@ -268,14 +268,6 @@
             <!-- Editorial 2x2 Index (Clicks jump straight to that Moment in the Cover Film) -->
             <div id="mag-index" class="mag-index" aria-label="Cover film chapters">
               <!-- Populated from data.js -->
-            </div>
-
-            <!-- Single Sequential Step Action -->
-            <div class="mag-actions">
-              <button type="button" class="btn btn-burgundy" data-go-chapter="1">
-                <span>Next: Make a Wish</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
             </div>
 
             <!-- Edition Highlights Editorial Strip -->
@@ -661,9 +653,6 @@
                 <button id="wish-relight-btn" class="btn btn-editorial-outline btn-sm" type="button">
                   <span>Relight Candles</span>
                 </button>
-                <button type="button" class="btn btn-burgundy btn-sm" data-go-chapter="2">
-                  <span>Next: Captured Moments &rarr;</span>
-                </button>
               </div>
             </div>
           </div>
@@ -748,24 +737,27 @@
             <p id="wishes-subtitle" class="section-subtitle"></p>
           </div>
 
-          <div class="wishes-toolbar reveal">
-            <button id="draw-wish-btn" class="btn btn-burgundy" type="button">
-              <span id="draw-wish-text">Draw a Random Note</span>
-            </button>
-            <button id="flip-all-btn" class="btn btn-editorial-outline" type="button">
-              Reveal All Notes
-            </button>
-            <span id="wishes-progress" class="wishes-progress-pill" aria-live="polite">0 / 6 notes uncovered</span>
+          <div class="wishes-progress-row reveal">
+            <span id="wishes-progress" class="wishes-progress-pill" aria-live="polite">NO. 01 / 06 &middot; 0 read</span>
           </div>
 
-          <div id="wishes-grid" class="wishes-grid">
-            <!-- Dynamically rendered from data.js -->
-          </div>
+          <div id="wish-deck-stage" class="wish-deck-stage reveal">
+            <div id="wish-spotlight-slot" class="wish-spotlight-slot">
+              <!-- Active archival flip card rendered from data.js -->
+            </div>
 
-          <div id="wishes-mobile-nav" class="wishes-mobile-nav" aria-label="Browse notes">
-            <button id="wish-mobile-prev" class="wish-m-arrow" type="button" aria-label="Previous note">&lsaquo;</button>
-            <div id="wishes-mobile-pills" class="wishes-mobile-pills"></div>
-            <button id="wish-mobile-next" class="wish-m-arrow" type="button" aria-label="Next note">&rsaquo;</button>
+            <div class="wish-deck-controls">
+              <button id="wish-prev-btn" class="btn btn-editorial-outline btn-sm" type="button" disabled>
+                &larr; Previous Note
+              </button>
+              <button id="wish-primary-btn" class="btn btn-burgundy" type="button">
+                <span id="wish-primary-text">Open Note 01 ✦</span>
+              </button>
+            </div>
+
+            <div id="wish-deck-pills" class="wish-deck-pills" role="tablist" aria-label="Birthday notes progress">
+              <!-- 01..06 numbered pills rendered from data.js -->
+            </div>
           </div>
         </div>
       </section>
@@ -850,9 +842,6 @@
                   <button id="close-letter-btn" class="btn btn-editorial-outline btn-sm" type="button">
                     Fold Letter Back
                   </button>
-                  <button id="letter-replay-btn" class="btn btn-editorial-outline btn-sm" type="button">
-                    Replay From Start ↺
-                  </button>
                 </div>
               </article>
             </div>
@@ -928,6 +917,34 @@
   </div>
 
   <!-- ========================================================================
+       THANK YOU FINALE OVERLAY (AUTO-RESTARTS FROM BEGINNING)
+       ======================================================================== -->
+  <div id="thankyou-finale" class="thankyou-finale" role="dialog" aria-modal="true" aria-labelledby="thankyou-title" aria-hidden="true">
+    <div class="thankyou-card">
+      <span class="frame-corner fc-tl" aria-hidden="true"></span>
+      <span class="frame-corner fc-tr" aria-hidden="true"></span>
+      <span class="frame-corner fc-bl" aria-hidden="true"></span>
+      <span class="frame-corner fc-br" aria-hidden="true"></span>
+
+      <div class="thankyou-crest" aria-hidden="true">✦</div>
+      <p id="thankyou-eyebrow" class="thankyou-eyebrow">WITH ALL MY HEART</p>
+      <h2 id="thankyou-title" class="thankyou-title">Thank You, <em>Z'keang.</em></h2>
+      <p id="thankyou-message" class="thankyou-message"></p>
+      <p id="thankyou-signoff" class="thankyou-signoff">Always grateful for you — Nov Raksa ♥</p>
+
+      <div class="thankyou-timer-wrap">
+        <div class="thankyou-timer-track" aria-hidden="true">
+          <div id="thankyou-timer-fill" class="thankyou-timer-fill"></div>
+        </div>
+        <div class="thankyou-timer-row">
+          <span id="thankyou-countdown-label" class="thankyou-countdown-label" aria-live="polite">Starting again in 8s…</span>
+          <button id="thankyou-pause-btn" class="thankyou-pause-btn" type="button">Pause</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
        FLOATING EDITORIAL VINYL AUDIO BAR (BOTTOM-RIGHT)
        ======================================================================== -->
   <div id="audio-controls" class="audio-controls hidden" role="region" aria-label="Birthday song controls">
@@ -968,7 +985,7 @@
   <!-- Confetti CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <!-- Personalization Config & Main Script -->
-  <script src="data.js?v=20261229b" defer></script>
-  <script src="script.js?v=20261229b" defer></script>
+  <script src="data.js?v=20261229e" defer></script>
+  <script src="script.js?v=20261229e" defer></script>
 </body>
 </html>
