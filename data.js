@@ -7,20 +7,21 @@
  */
 window.BIRTHDAY_CONFIG = {
   // 1. Basic Details
-  recipientName: "Sophia",             // <-- Replace with [HER_NAME]
-  senderName: "Alex",                  // <-- Replace with [YOUR_NAME]
+  recipientName: "Han Chhengkeang",
+  recipientNickname: "Z'keang",
+  senderName: "Nov Raksa",
   birthdayDate: "December 17, 2026",   // <-- Replace with [BIRTHDAY_DATE]
   issueLabel: "ISSUE NO. 01 • SPECIAL DAY",
   mastheadTitle: "HER CELEBRATION",
   editionLabel: "BIRTHDAY EDITION",
-  khmerGreeting: "រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត",
+  khmerGreeting: "",
 
   // 2. Intro Gate (Classic 6-Step Lights-On Sequence -> Luxury Magazine Reveal)
   intro: {
     eyebrow: "ISSUE NO. 01 • SPECIAL DAY",
     masthead: "HER CELEBRATION",
     title: "A Special Birthday Edition",
-    subtitle: "Turn your sound on and follow each step to open your personal birthday issue.",
+    subtitle: "Turn your sound on and follow along to open your personal birthday issue.",
     buttonText: "Open Special Edition"
   },
   introSequence: {
@@ -29,65 +30,65 @@ window.BIRTHDAY_CONFIG = {
       {
         eyebrow: "PROLOGUE • BEFORE WE BEGIN",
         title: "It's a Little Dark in Here…",
-        khmer: "ទីនេះរាងងងឹតបន្តិច…",
+        khmer: "",
         subtitle: "Tap the glowing switch below to light up your birthday evening.",
         buttonText: "Turn On Lights 💡"
       },
       {
-        eyebrow: "STEP 01 • LET THERE BE LIGHT",
+        eyebrow: "01 • LET THERE BE LIGHT",
         title: "Now Let's Add Some Music",
-        khmer: "បើកភ្លើងហើយ — ដាក់ភ្លេងតិចណា",
+        khmer: "",
         subtitle: "Press play to start your birthday music box melody.",
         buttonText: "Play Birthday Music ♪"
       },
       {
-        eyebrow: "STEP 02 • MELODY PLAYING",
+        eyebrow: "02 • MELODY PLAYING",
         title: "Let's Dress Up the Room",
-        khmer: "តោះតុបតែងបន្ទប់ឲ្យស្អាត",
+        khmer: "",
         subtitle: "Drop the special edition birthday banner and golden garlands.",
         buttonText: "Decorate the Room 🎀"
       },
       {
-        eyebrow: "STEP 03 • DECORATED",
+        eyebrow: "03 • DECORATED",
         title: "Release the Balloons",
-        khmer: "បង្ហោះប៉េងប៉ោងឡើងលើ",
+        khmer: "",
         subtitle: "Send blush, rose, and champagne balloons floating into the air.",
         buttonText: "Fly the Balloons 🎈"
       },
       {
-        eyebrow: "STEP 04 • UP IN THE AIR",
+        eyebrow: "04 • UP IN THE AIR",
         title: "Time for the Sweetest Part",
-        khmer: "ដល់ពេលនំខេកពិសេសហើយ",
+        khmer: "",
         subtitle: "Bring out your handcrafted patisserie birthday cake.",
         buttonText: "Bring Out the Cake 🎂"
       },
       {
-        eyebrow: "STEP 05 • MAKE IT GLOW",
+        eyebrow: "05 • MAKE IT GLOW",
         title: "Light Your Birthday Candles",
-        khmer: "អុជទៀនថ្ងៃកំណើតណា",
+        khmer: "",
         subtitle: "Spark the golden flames and get ready for your special edition.",
         buttonText: "Light the Candles ✨"
       },
       {
-        eyebrow: "STEP 06 • HAPPY BIRTHDAY",
-        title: "Happy Birthday, Sophia!",
-        khmer: "រីករាយថ្ងៃកំណើតណា — ថ្ងៃពិសេសបំផុត",
+        eyebrow: "06 • HAPPY BIRTHDAY",
+        title: "Happy Birthday, Z'keang!",
+        khmer: "",
         subtitle: "Your personal Luxury Magazine Birthday Edition is ready inside.",
-        buttonText: "Open Step 1: Special Edition →"
+        buttonText: "Open Your Special Edition →"
       }
     ]
   },
 
   // 3. Cover Spread & 9:16 Vertical Birthday Film
   hero: {
-    kicker: "STEP 01 OF 05 • COVER FEATURE FILM",
+    kicker: "COVER FEATURE FILM • 0:41",
     headlineStart: "Happy",
     headlineItalic: "Birthday,",
     headlineSecondLine: "Always Shining.",
     quote:
       "“Wishing you endless joy, quiet warmth, good health, and every single dream your heart holds close.”",
     portraitSrc: "assets/images/hero.jpg",
-    portraitAlt: "Birthday cover portrait",
+    portraitAlt: "Han Chhengkeang (Z'keang) birthday cover portrait",
     // Drop a real 9:16 vertical MP4 at assets/video/birthday.mp4 to play it directly in the Cover Frame.
     // Until added, the Cover Frame plays the interactive 5-scene vertical Birthday Tribute!
     videoSrc: "assets/video/birthday.mp4",
@@ -108,9 +109,9 @@ window.BIRTHDAY_CONFIG = {
         isIntro: true,
         emoji: "🎂",
         script: "Happy Birthday!",
-        khmer: "រីករាយថ្ងៃកំណើតណា!",
+        khmer: "",
         pill: "💗 To someone so special 💗",
-        sub: "រីករាយថ្ងៃកំណើតណា! ថ្ងៃនេះជាថ្ងៃពិសេសបំផុត សម្រាប់មនុស្សពិសេសបំផុត!"
+        sub: "Happy Birthday! Today is the most special day for the most special person!"
       },
       {
         id: "m1",
@@ -122,7 +123,7 @@ window.BIRTHDAY_CONFIG = {
         emoji: "🌊☀️",
         tag: "Beach Smile",
         caption: "Always shining like sunshine",
-        sub: "សូមឲ្យស្នាមញញឹមរបស់អូន ស្រស់ស្អាត និងភ្លឺចែងចាំងដូចថ្ងៃនេះជារៀងរហូត!"
+        sub: "May your smile stay as bright and radiant as sunshine forever."
       },
       {
         id: "m2",
@@ -134,7 +135,7 @@ window.BIRTHDAY_CONFIG = {
         emoji: "👓😠💗",
         tag: "Cute Grumpy",
         caption: "Even when grumpy, still the cutest",
-        sub: "ទោះពេលខ្លះធ្វើមុខខឹងបន្តិច ក៏នៅតែគួរឱ្យស្រឡាញ់ជាងគេដែរ!"
+        sub: "Even when you try to look a little grumpy, you are still the cutest."
       },
       {
         id: "m3",
@@ -146,7 +147,7 @@ window.BIRTHDAY_CONFIG = {
         emoji: "📱💬",
         tag: "Video Call",
         caption: "Every call with you is my favorite",
-        sub: "រាល់ពេលដែលយើងបាននិយាយគ្នា គឺជាពេលវេលាដែលសប្បាយចិត្តបំផុត!"
+        sub: "Every moment we talk is always my favorite part of the day."
       },
       {
         id: "m4",
@@ -158,14 +159,14 @@ window.BIRTHDAY_CONFIG = {
         emoji: "🕶️🌿✨",
         tag: "Sweet Smile",
         caption: "Wishing you endless joy & love",
-        sub: "សូមជូនពរឲ្យអូនមានសុខភាពល្អ សំណាងល្អ និងសម្រេចគ្រប់បំណងប្រាថ្នា!"
+        sub: "Wishing you good health, endless joy, and every dream your heart holds."
       }
     ]
   },
 
   // 4. Feature 01 — Interactive Birthday Cake
   cake: {
-    kicker: "STEP 02 OF 05 • THE WISH RITUAL",
+    kicker: "FEATURE 01 • THE WISH RITUAL",
     sectionTitle: "Make a Birthday",
     sectionTitleItalic: "Wish.",
     sectionSubtitle:
@@ -180,7 +181,7 @@ window.BIRTHDAY_CONFIG = {
 
   // 5. Feature 02 — Photo Essay / Captured Moments
   memoriesSection: {
-    kicker: "STEP 03 OF 05 • PHOTO ESSAY",
+    kicker: "FEATURE 02 • PHOTO ESSAY",
     title: "Captured",
     titleItalic: "Moments.",
     subtitle: "Browse each curated frame below, or tap any photo to view it full screen."
@@ -239,7 +240,7 @@ window.BIRTHDAY_CONFIG = {
 
   // 6. Feature 03 — Notes & Birthday Wishes
   wishesSection: {
-    kicker: "STEP 04 OF 05 • FROM THE HEART",
+    kicker: "FEATURE 03 • FROM THE HEART",
     title: "Notes &",
     titleItalic: "Birthday Wishes.",
     subtitle: "Turn any archival card to read its note, or draw a surprise wish from the edition.",
@@ -286,7 +287,7 @@ window.BIRTHDAY_CONFIG = {
 
   // 7. Feature 04 — The Editor's Letter Finale
   letter: {
-    kicker: "STEP 05 OF 05 • CLOSING LETTER",
+    kicker: "FEATURE 04 • CLOSING LETTER",
     sectionTitle: "One Last",
     sectionTitleItalic: "Thing.",
     sectionSubtitle: "Break the burgundy wax seal to unfold your personal birthday letter.",
@@ -295,11 +296,11 @@ window.BIRTHDAY_CONFIG = {
     paragraphs: [
       "Happy Birthday! Today is all about celebrating the wonderful person you are and all the light you effortlessly bring into the world.",
       "Looking back on all the memories we've shared, I'm so grateful for every laugh, every late-night conversation, and every quiet moment in between. You make life infinitely sweeter just by being yourself.",
-      "As you step into this new year of your life, I hope you always remember how deeply loved, admired, and appreciated you are — not just today, but every single day.",
+      "As you enter this new year of your life, I hope you always remember how deeply loved, admired, and appreciated you are — not just today, but every single day.",
       "Here's to your brightest, happiest chapter yet. Keep shining just the way you do."
     ],
     closing: "With all my love,",
-    postscript: "P.S. រីករាយថ្ងៃកំណើតម្តងទៀតណា — don't forget to make an extra wish tonight."
+    postscript: "P.S. Happy Birthday once again, Z'keang — don't forget to make an extra wish tonight."
   },
 
   // 8. Birthday Song Audio

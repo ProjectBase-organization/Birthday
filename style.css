@@ -29,8 +29,7 @@
   --shadow-hover: 0 24px 54px rgba(58, 25, 36, 0.14);
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", "Kantumruy Pro", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-khmer: "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: "Pacifico", cursive;
   --font-hand: "Caveat", cursive;
 
@@ -46,12 +45,14 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
-  height: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  overscroll-behavior: none;
+  min-height: 100%;
+  min-height: 100dvh;
 }
 
 body {
@@ -653,7 +654,7 @@ a {
 }
 
 .intro-khmer {
-  font-family: var(--font-khmer);
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
   color: #f4b3c8;
@@ -957,10 +958,8 @@ a {
 
 /* ---------- 6. Main Content, Ambient Floats & Scroll Reveals ---------- */
 .main-content {
-  position: fixed;
-  inset: 0;
-  height: 100dvh;
-  overflow: hidden;
+  position: relative;
+  min-height: 100dvh;
   z-index: 2;
   opacity: 0;
   transition: opacity 0.85s var(--ease-editorial);
@@ -1034,40 +1033,30 @@ a {
   transform: translateY(0);
 }
 
-/* ---------- 6b. Step-by-Step 5-Chapter Magazine Deck (Strict Zero-Scroll 100dvh) ---------- */
+/* ---------- 6b. Step-by-Step 5-Chapter Magazine Deck (Per-Step Scroll, Isolated Chapters) ---------- */
 .magazine-deck {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 100dvh;
-  padding-top: 4.1rem;
-  padding-bottom: 4.9rem;
-  overflow: hidden;
+  min-height: 100dvh;
+  padding-top: 4.5rem;
+  padding-bottom: 6.2rem;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
 }
 
 .chapter-slide {
   display: none;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
 }
 
 .chapter-slide.is-active {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  display: block;
 }
 
 .chapter-slide > .container {
   width: 100%;
-  max-height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .chapter-slide.is-active .reveal {
@@ -1094,11 +1083,11 @@ a {
 }
 
 .chapter-slide.cover-section {
-  padding: 0.25rem 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem) 0;
 }
 
 .chapter-slide.mag-section {
-  padding: 0.25rem 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem) 0;
 }
 
 .chapter-slide.mag-section::before {
@@ -1366,7 +1355,7 @@ a {
 }
 
 .mag-kh {
-  font-family: var(--font-khmer);
+  font-family: var(--font-sans);
   font-size: clamp(0.88rem, 1.4vw, 1.06rem);
   font-weight: 600;
   color: #7c3048;
@@ -1611,10 +1600,10 @@ a {
   align-items: center;
 }
 
-/* Exact Sample 5 Pastel 9:16 Birthday Reel Mockup (Height-Constrained for Zero-Scroll) */
+/* Exact Sample 5 Pastel 9:16 Birthday Reel Mockup */
 .reel-screen {
   position: relative;
-  height: clamp(220px, 44vh, 390px);
+  height: clamp(320px, 54vh, 470px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -1633,7 +1622,7 @@ a {
 }
 
 .reel-video {
-  height: clamp(220px, 44vh, 390px);
+  height: clamp(320px, 54vh, 470px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -1807,7 +1796,7 @@ a {
 }
 
 .reel-khmer {
-  font-family: var(--font-khmer);
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 700;
   color: #6b263b;
@@ -1856,7 +1845,7 @@ a {
 }
 
 .reel-sub {
-  font-family: var(--font-khmer);
+  font-family: var(--font-sans);
   font-size: 11px;
   line-height: 1.48;
   text-align: center;
@@ -1893,7 +1882,7 @@ a {
 
 /* Portrait View inside Cover Frame */
 .portrait-media {
-  height: clamp(220px, 44vh, 390px);
+  height: clamp(320px, 54vh, 470px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -2087,7 +2076,7 @@ a {
 }
 
 .marquee-kh {
-  font-family: var(--font-khmer);
+  font-family: var(--font-sans);
   letter-spacing: 0.02em;
   font-size: 0.84rem;
   color: var(--accent-rose);
@@ -2220,8 +2209,8 @@ a {
 .cake-wrapper {
   position: relative;
   z-index: 2;
-  max-width: min(315px, 41vh);
-  margin: 0 auto 0.75rem;
+  max-width: 350px;
+  margin: 0 auto 1rem;
 }
 
 .cake-spark {
@@ -2568,7 +2557,7 @@ a {
 
 .gallery-media-box {
   position: relative;
-  height: clamp(200px, 40vh, 360px);
+  height: clamp(260px, 46vh, 400px);
   aspect-ratio: 3 / 4;
   border-radius: 5px;
   overflow: hidden;
@@ -2888,7 +2877,7 @@ a {
 
 .wish-card {
   position: relative;
-  height: clamp(146px, 21.5vh, 196px);
+  height: 224px;
   perspective: 1100px;
   background: transparent;
   border: none;
@@ -3020,8 +3009,8 @@ a {
 }
 
 .wish-card-message {
-  font-size: clamp(0.76rem, 1.1vw, 0.86rem);
-  line-height: 1.5;
+  font-size: 0.86rem;
+  line-height: 1.58;
   color: #f9f2ec;
 }
 
@@ -3318,8 +3307,8 @@ a {
 }
 
 .envelope-wrapper.is-open .letter-paper {
-  max-height: calc(100dvh - 10.5rem);
-  overflow-y: auto;
+  max-height: 2400px;
+  overflow: visible;
   opacity: 1;
   transform: translateY(0);
   margin-top: 0;
@@ -3436,7 +3425,7 @@ a {
 }
 
 .letter-ps {
-  font-family: var(--font-khmer);
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   color: var(--ink-muted);
   font-style: italic;
@@ -3720,11 +3709,11 @@ a {
   font-size: 0.85rem;
 }
 
-/* ---------- 16. Responsive (Zero-Scroll Desktop + Mobile) ---------- */
+/* ---------- 16. Responsive (Per-Step Scroll, Isolated Chapters) ---------- */
 @media (max-width: 860px) {
   .mag-spread {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 1.35rem;
     text-align: center;
   }
 
@@ -3734,29 +3723,45 @@ a {
     align-items: center;
   }
 
-  .mag-quote,
-  .mag-dedicated-line,
-  .mag-index,
-  .edition-highlights,
+  .mag-quote {
+    text-align: left;
+  }
+
+  .mag-index {
+    text-align: left;
+    width: 100%;
+    max-width: 440px;
+  }
+
   .mag-actions {
-    display: none;
+    justify-content: center;
+  }
+
+  .edition-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 440px;
   }
 
   .reel-video,
   .reel-screen,
   .portrait-media {
-    height: clamp(240px, 41vh, 340px);
+    width: min(100%, 290px);
+    height: auto;
+    aspect-ratio: 9 / 16;
   }
 
   .gallery-featured-card {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 0.65rem;
-    padding: 12px;
+    gap: 0.75rem;
+    padding: 14px;
   }
 
   .gallery-media-box {
-    height: clamp(210px, 35vh, 300px);
+    width: min(100%, 300px);
+    height: auto;
+    aspect-ratio: 3 / 4;
     margin: 0 auto;
   }
 
@@ -3776,32 +3781,22 @@ a {
   }
 }
 
-@media (max-height: 700px) and (max-width: 860px) {
-  .gallery-note {
-    display: none;
-  }
-}
-
 @media (max-width: 699px) {
   .wishes-grid {
-    display: flex;
-    justify-content: center;
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+    gap: 0.9rem;
   }
 
   .wish-card {
-    display: none;
-    height: clamp(210px, 34vh, 265px);
-    width: 100%;
-    max-width: 340px;
-    margin: 0 auto;
-  }
-
-  .wish-card.is-mobile-active {
     display: block;
+    height: 220px;
+    width: 100%;
   }
 
   .wishes-mobile-nav {
-    display: flex;
+    display: none;
   }
 }
 
@@ -3852,8 +3847,9 @@ a {
   }
 
   .magazine-deck {
-    padding-top: 3.85rem;
-    padding-bottom: 4.8rem;
+    padding-top: 5.2rem;
+    padding-bottom: 6.2rem;
+    justify-content: flex-start;
   }
 
   .mag-masthead {
@@ -3866,54 +3862,32 @@ a {
   }
 
   .mag-headline {
-    font-size: clamp(1.65rem, 6.2vw, 2.2rem);
-    margin-bottom: 0.25rem;
-  }
-
-  .mag-kh {
-    font-size: 0.84rem;
+    font-size: clamp(1.85rem, 7vw, 2.45rem);
     margin-bottom: 0.35rem;
   }
 
-  .reel-video,
-  .reel-screen,
-  .portrait-media {
-    height: clamp(220px, 37vh, 315px);
-  }
-
-  #memories-section .section-subtitle {
-    display: none;
-  }
-
-  #memories-section .section-rule-header {
-    margin-bottom: 0.45rem;
-  }
-
-  .gallery-media-box {
-    height: clamp(175px, 29vh, 245px);
-  }
-
-  .gallery-note {
-    display: none;
+  .mag-kh {
+    font-size: 0.9rem;
+    margin-bottom: 0.55rem;
   }
 
   .gallery-featured-card {
-    padding: 10px;
-    gap: 0.5rem;
+    padding: 12px;
+    gap: 0.65rem;
   }
 
   .gallery-caption {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
   }
 
   .gallery-thumbs {
-    margin-top: 0.5rem;
+    margin-top: 0.65rem;
     gap: 6px;
     padding: 2px 2px 0;
   }
 
   .gallery-thumb {
-    width: 38px;
+    width: 42px;
   }
 
   .gallery-arrow {
@@ -3925,7 +3899,7 @@ a {
   .envelope-shell { height: 224px; }
 
   .chapter-footer {
-    padding: 0.5rem 0 0;
+    padding: 0.9rem 0 0;
   }
 
   .chapter-footer .mag-issue {

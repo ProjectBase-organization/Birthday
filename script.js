@@ -744,12 +744,14 @@
      HYDRATE EDITORIAL CONTENT FROM data.js
      ========================================================================== */
   function hydrateContent() {
-    const recipient = config.recipientName || "Sophia";
-    const sender = config.senderName || "Alex";
+    const recipient = config.recipientName || "Han Chhengkeang";
+    const nickname = config.recipientNickname || recipient;
+    const sender = config.senderName || "Nov Raksa";
+    const fullWithNick = nickname && nickname !== recipient ? `${recipient} (${nickname})` : recipient;
     const birthdayDate = config.birthdayDate || "";
     const khmerLine = config.khmerGreeting || "";
 
-    document.title = `${config.mastheadTitle || "HER CELEBRATION"} — Happy Birthday, ${recipient}`;
+    document.title = `${config.mastheadTitle || "HER CELEBRATION"} — Happy Birthday, ${fullWithNick}`;
 
     // Gate
     setText("gate-eyebrow", config.intro?.eyebrow || config.issueLabel);
@@ -771,7 +773,7 @@
     setText("hero-headline-second", config.hero?.headlineSecondLine || "Always Shining.");
     setText("hero-khmer", khmerLine);
     setText("hero-quote", config.hero?.quote);
-    setText("hero-recipient-tag", recipient);
+    setText("hero-recipient-tag", fullWithNick);
     setText("hero-date-tag", birthdayDate);
     setText("fig-caption-left", config.hero?.figureCaptionLeft || "FIG. 01 — BIRTHDAY TRIBUTE");
     setText("fig-caption-right", config.hero?.figureCaptionRight || "9:16 VERTICAL FILM");
@@ -819,11 +821,11 @@
     setText("letter-title", config.letter?.sectionTitle);
     setText("letter-title-italic", config.letter?.sectionTitleItalic);
     setText("letter-subtitle", config.letter?.sectionSubtitle);
-    setText("envelope-to", recipient);
+    setText("envelope-to", fullWithNick);
     setText("envelope-from", sender);
     setText("envelope-seal-label", config.letter?.envelopeLabel || "Unseal");
     setText("letter-date", birthdayDate);
-    setText("letter-salutation", `${config.letter?.salutation || "Dearest"} ${recipient},`);
+    setText("letter-salutation", `${config.letter?.salutation || "Dearest"} ${nickname},`);
     setText("letter-closing", config.letter?.closing || "With all my love,");
     setText("letter-signature", sender);
     setText("letter-ps", config.letter?.postscript || "");
@@ -932,7 +934,7 @@
         ? `<div class="reel-card">
              <div class="reel-emoji">${s.emoji}</div>
              <div class="reel-script">${escapeHtml(s.script)}</div>
-             <div class="reel-khmer">${escapeHtml(s.khmer)}</div>
+             ${s.khmer ? `<div class="reel-khmer">${escapeHtml(s.khmer)}</div>` : ""}
              <span class="reel-mini-pill">${escapeHtml(s.pill)}</span>
            </div>`
         : `<div class="reel-card" style="padding:10px 10px 12px;">
@@ -1095,10 +1097,10 @@
     const replayIntroBtn = document.getElementById("nav-replay-intro-btn");
 
     const NEXT_LABELS = [
-      "Step 2: Make a Wish",
-      "Step 3: Captured Moments",
-      "Step 4: Notes & Wishes",
-      "Step 5: Closing Letter",
+      "Next: Make a Wish",
+      "Next: Captured Moments",
+      "Next: Notes & Wishes",
+      "Next: Closing Letter",
       "Replay From Start"
     ];
 
@@ -1131,7 +1133,7 @@
         dot.type = "button";
         dot.className = "pager-dot" + (i === 0 ? " is-active is-visited" : " is-locked");
         dot.setAttribute("role", "tab");
-        dot.setAttribute("aria-label", `Go to step ${i + 1}: ${ch.dataset.chapterTitle || ""}`);
+        dot.setAttribute("aria-label", `Go to chapter ${i + 1}: ${ch.dataset.chapterTitle || ""}`);
         dot.addEventListener("click", () => {
           const ok = goToChapter(i, { unlock: false });
           if (!ok) shakeEl(dot);
@@ -1146,7 +1148,7 @@
       const title = chapters[targetIdx]?.dataset.chapterTitle || "";
 
       if (navCounter) navCounter.textContent = numStr;
-      if (pagerLabel) pagerLabel.textContent = `Step ${targetIdx + 1} of ${total} · ${title}`;
+      if (pagerLabel) pagerLabel.textContent = `${numStr} · ${title}`;
       if (progressBar) progressBar.style.width = `${((targetIdx + 1) / total) * 100}%`;
       if (prevBtn) prevBtn.disabled = targetIdx === 0;
       if (nextText) nextText.textContent = NEXT_LABELS[targetIdx] || "Next";
@@ -1175,7 +1177,7 @@
       if (!chapters.length || targetIdx < 0 || targetIdx >= chapters.length) return false;
 
       if (targetIdx > maxUnlocked && !unlock) {
-        showLockToast(`Click the Next button below to unlock Step ${maxUnlocked + 2} ✨`);
+        showLockToast("Click the Next button below to continue ✨");
         audioManager.playPluck(0);
         return false;
       }
@@ -1205,6 +1207,7 @@
       });
 
       syncUI(targetIdx);
+      window.scrollTo({ top: 0, behavior: "auto" });
       if (!silent) audioManager.playPluck(targetIdx);
       return true;
     }
@@ -1295,19 +1298,19 @@
     const floatingNav = document.getElementById("floating-nav");
     const chapterPager = document.getElementById("chapter-pager");
 
-    const recipient = config.recipientName || "Sophia";
+    const nickname = config.recipientNickname || config.recipientName || "Z'keang";
     const fallbackSteps = [
-      { eyebrow: "PROLOGUE • BEFORE WE BEGIN", title: "It's a Little Dark in Here…", khmer: "ទីនេះរាងងងឹតបន្តិច…", subtitle: "Tap the glowing switch below to light up your birthday evening.", buttonText: "Turn On Lights 💡" },
-      { eyebrow: "STEP 01 • LET THERE BE LIGHT", title: "Now Let's Add Some Music", khmer: "បើកភ្លើងហើយ — ដាក់ភ្លេងតិចណា", subtitle: "Press play to start your birthday music box melody.", buttonText: "Play Birthday Music ♪" },
-      { eyebrow: "STEP 02 • MELODY PLAYING", title: "Let's Dress Up the Room", khmer: "តោះតុបតែងបន្ទប់ឲ្យស្អាត", subtitle: "Drop the special edition birthday banner and golden garlands.", buttonText: "Decorate the Room 🎀" },
-      { eyebrow: "STEP 03 • DECORATED", title: "Release the Balloons", khmer: "បង្ហោះប៉េងប៉ោងឡើងលើ", subtitle: "Send blush, rose, and champagne balloons floating into the air.", buttonText: "Fly the Balloons 🎈" },
-      { eyebrow: "STEP 04 • UP IN THE AIR", title: "Time for the Sweetest Part", khmer: "ដល់ពេលនំខេកពិសេសហើយ", subtitle: "Bring out your handcrafted patisserie birthday cake.", buttonText: "Bring Out the Cake 🎂" },
-      { eyebrow: "STEP 05 • MAKE IT GLOW", title: "Light Your Birthday Candles", khmer: "អុជទៀនថ្ងៃកំណើតណា", subtitle: "Spark the golden flames and get ready for your special edition.", buttonText: "Light the Candles ✨" },
-      { eyebrow: "STEP 06 • HAPPY BIRTHDAY", title: `Happy Birthday, ${recipient}!`, khmer: config.khmerGreeting || "រីករាយថ្ងៃកំណើតណា!", subtitle: "Your personal Luxury Magazine Birthday Edition is ready inside.", buttonText: "Open Your Special Edition →" }
+      { eyebrow: "PROLOGUE • BEFORE WE BEGIN", title: "It's a Little Dark in Here…", khmer: "", subtitle: "Tap the glowing switch below to light up your birthday evening.", buttonText: "Turn On Lights 💡" },
+      { eyebrow: "01 • LET THERE BE LIGHT", title: "Now Let's Add Some Music", khmer: "", subtitle: "Press play to start your birthday music box melody.", buttonText: "Play Birthday Music ♪" },
+      { eyebrow: "02 • MELODY PLAYING", title: "Let's Dress Up the Room", khmer: "", subtitle: "Drop the special edition birthday banner and golden garlands.", buttonText: "Decorate the Room 🎀" },
+      { eyebrow: "03 • DECORATED", title: "Release the Balloons", khmer: "", subtitle: "Send blush, rose, and champagne balloons floating into the air.", buttonText: "Fly the Balloons 🎈" },
+      { eyebrow: "04 • UP IN THE AIR", title: "Time for the Sweetest Part", khmer: "", subtitle: "Bring out your handcrafted patisserie birthday cake.", buttonText: "Bring Out the Cake 🎂" },
+      { eyebrow: "05 • MAKE IT GLOW", title: "Light Your Birthday Candles", khmer: "", subtitle: "Spark the golden flames and get ready for your special edition.", buttonText: "Light the Candles ✨" },
+      { eyebrow: "06 • HAPPY BIRTHDAY", title: `Happy Birthday, ${nickname}!`, khmer: "", subtitle: "Your personal Luxury Magazine Birthday Edition is ready inside.", buttonText: "Open Your Special Edition →" }
     ];
 
     const steps = Array.isArray(config.introSequence?.steps) && config.introSequence.steps.length === 7
-      ? config.introSequence.steps.map((s, i) => (i === 6 ? { ...s, title: `Happy Birthday, ${recipient}!` } : s))
+      ? config.introSequence.steps.map((s, i) => (i === 6 ? { ...s, title: `Happy Birthday, ${nickname}!` } : s))
       : fallbackSteps;
 
     if (skipBtn && config.introSequence?.skipText) {
@@ -2064,6 +2067,7 @@
         letterTimer = setTimeout(() => {
           wrapper.classList.add("is-letter-ready");
           letterSection?.classList.add("is-letter-open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
         }, beat);
       } else {
         wrapper.classList.remove("is-letter-ready");
