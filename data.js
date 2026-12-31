@@ -235,6 +235,69 @@ window.BIRTHDAY_CONFIG = {
       date: "Pure Joy",
       note: "That adorable nose-scrunch grin that instantly brightens my whole mood.",
       placeholderIcon: "sparkles"
+    },
+    {
+      src: "assets/images/memory-8.jpg",
+      caption: "Pure Daylight Radiance",
+      date: "Morning Light",
+      note: "Crisp white pleats, warm sunlight, and the softest glow that steals the whole frame.",
+      placeholderIcon: "sun"
+    },
+    {
+      src: "assets/images/memory-9.jpg",
+      caption: "Timeless Elegance",
+      date: "Classic Charm",
+      note: "White headband, soft waves, and a quiet grace that looks straight out of a magazine.",
+      placeholderIcon: "sparkles"
+    },
+    {
+      src: "assets/images/memory-10.jpg",
+      caption: "Plushie Date & Cute Pout",
+      date: "Sweet Adventure",
+      note: "Holding your little green plushie with that adorable pout — impossible not to smile at you.",
+      placeholderIcon: "heart"
+    },
+    {
+      src: "assets/images/memory-11.jpg",
+      caption: "Effortless Beauty",
+      date: "Evening Portrait",
+      note: "Soft curls and a gentle gaze that makes every ordinary moment feel unforgettable.",
+      placeholderIcon: "sparkles"
+    },
+    {
+      src: "assets/images/memory-12.jpg",
+      caption: "Cheeky Wink & Smile",
+      date: "Playful Mood",
+      note: "That playful wink and scrunched-nose grin that always brightens my whole day.",
+      placeholderIcon: "camera"
+    },
+    {
+      src: "assets/images/memory-13.jpg",
+      caption: "Playful Night Out",
+      date: "Evening Fun",
+      note: "Red gingham, hands on hips, and pure cute energy under the evening lights.",
+      placeholderIcon: "heart"
+    },
+    {
+      src: "assets/images/memory-14.jpg",
+      caption: "Shy Under the City Lights",
+      date: "Night Ride",
+      note: "Catching city lights in your glasses while playfully hiding from the camera.",
+      placeholderIcon: "sparkles"
+    },
+    {
+      src: "assets/images/memory-15.jpg",
+      caption: "Midnight Giggles",
+      date: "Starlit Night",
+      note: "Covering your laugh beneath the glowing evening trees — one of my favorite candids.",
+      placeholderIcon: "heart"
+    },
+    {
+      src: "assets/images/memory-16.jpg",
+      caption: "Up Close & Adorable",
+      date: "Sweet Candid",
+      note: "Even an unplanned close-up peek turns into a photo worth keeping forever.",
+      placeholderIcon: "camera"
     }
   ],
 

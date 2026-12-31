@@ -34,7 +34,7 @@ datasets/
 
 # Explicit exception: published birthday site photos & tribute video
 !assets/images/hero.jpg
-!assets/images/memory-[1-7].jpg
+!assets/images/memory-*.jpg
 !assets/video/birthday.mp4
 
 # Model files

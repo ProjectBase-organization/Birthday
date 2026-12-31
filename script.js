@@ -1757,6 +1757,14 @@
         b.setAttribute("aria-selected", String(i === currentGalleryIdx));
       });
 
+      if (playSound && thumbBtns[currentGalleryIdx]) {
+        thumbBtns[currentGalleryIdx].scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "nearest",
+          inline: "center"
+        });
+      }
+
       if (viewedSet.size >= 4 || currentGalleryIdx === memories.length - 1) {
         stepper?.nudgeNext();
       }
