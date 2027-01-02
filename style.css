@@ -878,16 +878,6 @@ a {
   display: none;
 }
 
-.nav-brand {
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  padding: 0.35rem 0.85rem;
-  border-right: 1px solid var(--border-linen);
-  white-space: nowrap;
-}
-
 .nav-links-group {
   display: flex;
   align-items: center;
@@ -963,6 +953,18 @@ a {
   z-index: 2;
   opacity: 0;
   transition: opacity 0.85s var(--ease-editorial);
+}
+
+.main-content::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.5rem;
+  background: linear-gradient(180deg, rgba(252, 249, 245, 0.92) 0%, rgba(252, 249, 245, 0.55) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 880;
 }
 
 .main-content.is-revealed {
@@ -1224,6 +1226,10 @@ a {
 .pager-next {
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.pager-next.is-finale .pager-next-arrow {
+  display: none;
 }
 
 .pager-next.is-nudged {
@@ -1603,7 +1609,7 @@ a {
 /* Exact Sample 5 Pastel 9:16 Birthday Reel Mockup */
 .reel-screen {
   position: relative;
-  height: clamp(320px, 54vh, 470px);
+  height: clamp(290px, 47vh, 440px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -1622,7 +1628,7 @@ a {
 }
 
 .reel-video {
-  height: clamp(320px, 54vh, 470px);
+  height: clamp(290px, 47vh, 440px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -1882,7 +1888,7 @@ a {
 
 /* Portrait View inside Cover Frame */
 .portrait-media {
-  height: clamp(320px, 54vh, 470px);
+  height: clamp(290px, 47vh, 440px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -2557,7 +2563,7 @@ a {
 
 .gallery-media-box {
   position: relative;
-  height: clamp(260px, 46vh, 400px);
+  height: clamp(235px, 40vh, 380px);
   aspect-ratio: 3 / 4;
   border-radius: 5px;
   overflow: hidden;
@@ -3539,7 +3545,7 @@ a {
 
 .letter-body p:first-child::first-letter {
   font-family: var(--font-serif);
-  font-size: 3.1rem;
+  font-size: clamp(2.35rem, 6vw, 3.1rem);
   font-weight: 600;
   line-height: 0.82;
   float: left;
@@ -3787,6 +3793,8 @@ a {
   position: relative;
   width: 100%;
   max-width: 560px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
   padding: clamp(2rem, 5vw, 3.2rem) clamp(1.5rem, 4vw, 2.8rem);
   border-radius: 10px;
   background: var(--bg-ivory);
@@ -4017,6 +4025,12 @@ a {
 }
 
 /* ---------- 16. Responsive (Per-Step Scroll, Isolated Chapters) ---------- */
+@media (max-width: 920px) {
+  .nav-brand {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .mag-spread {
     grid-template-columns: 1fr;
@@ -4167,8 +4181,8 @@ a {
   }
 
   .magazine-deck {
-    padding-top: 5.2rem;
-    padding-bottom: 6.2rem;
+    padding-top: 4.25rem;
+    padding-bottom: 7.6rem;
     justify-content: flex-start;
   }
 
@@ -4196,6 +4210,10 @@ a {
     gap: 0.65rem;
   }
 
+  .gallery-media-box {
+    width: min(100%, 285px);
+  }
+
   .gallery-caption {
     font-size: 1.35rem;
   }
@@ -4203,7 +4221,7 @@ a {
   .gallery-thumbs {
     margin-top: 0.65rem;
     gap: 6px;
-    padding: 2px 2px 0;
+    padding: 4px 4px 8px;
   }
 
   .gallery-thumb {
@@ -4211,9 +4229,7 @@ a {
   }
 
   .gallery-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 1.25rem;
+    display: none;
   }
 
   .envelope-shell { height: 224px; }
@@ -4226,9 +4242,17 @@ a {
     display: none;
   }
 
-  .lightbox-nav { position: fixed; bottom: 1.5rem; }
-  .lightbox-prev { left: 1.5rem; }
-  .lightbox-next { right: 1.5rem; }
+  .lightbox {
+    padding: 3.75rem 1rem 4.75rem;
+  }
+
+  .lightbox-media {
+    max-height: 54vh;
+  }
+
+  .lightbox-nav { position: fixed; bottom: 1.2rem; }
+  .lightbox-prev { left: 1.25rem; }
+  .lightbox-next { right: 1.25rem; }
 
   .pager-prev-label,
   .pager-label {
@@ -4245,9 +4269,9 @@ a {
   }
 
   .audio-controls {
-    top: 3.45rem;
-    right: 0.6rem;
-    bottom: auto;
+    top: auto;
+    right: 0.65rem;
+    bottom: 4.9rem;
     padding: 0.22rem 0.35rem 0.22rem 0.24rem;
     gap: 0.28rem;
   }
@@ -4270,6 +4294,18 @@ a {
 
   .audio-meta-stack {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-link {
+    padding: 0.25rem 0.38rem;
+    font-size: 0.65rem;
+  }
+
+  .pager-next {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.72rem;
   }
 }
 

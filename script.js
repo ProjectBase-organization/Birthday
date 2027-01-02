@@ -1172,6 +1172,7 @@
       if (prevBtn) prevBtn.disabled = targetIdx === 0;
       if (nextText) nextText.textContent = NEXT_LABELS[targetIdx] || "Next";
       nextBtn?.classList.remove("is-nudged");
+      nextBtn?.classList.toggle("is-finale", targetIdx === total - 1);
 
       navLinks.forEach((link) => {
         const idx = Number(link.dataset.chapter);
@@ -1782,6 +1783,16 @@
         openLightbox(currentGalleryIdx, mediaBox);
       }
     });
+    let galleryTouchStartX = 0;
+    mediaBox?.addEventListener("touchstart", (e) => {
+      galleryTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    mediaBox?.addEventListener("touchend", (e) => {
+      const deltaX = e.changedTouches[0].clientX - galleryTouchStartX;
+      if (Math.abs(deltaX) > 40) {
+        showPhoto(deltaX > 0 ? currentGalleryIdx - 1 : currentGalleryIdx + 1, true);
+      }
+    }, { passive: true });
     openLightboxBtn?.addEventListener("click", () => openLightbox(currentGalleryIdx, openLightboxBtn));
 
     const lightbox = document.getElementById("lightbox");
